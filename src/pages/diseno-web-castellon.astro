@@ -1,137 +1,374 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import heroImgAccesible from '../images/accesibilidad.svg';
-import HeroSeo from '../layouts/components/HeroSeo.astro';
-import PorqNecesitoWebSeo from '../layouts/components/PorqNecesitoWebSeo.astro';
-import AdvantagesSection from '../layouts/components/AdvantagesSection.astro';
-import Charge from '../layouts/components/icons/Charge.astro';
-import User from '../layouts/components/icons/user.astro';
-import Search from '../layouts/components/icons/search.astro';
-import Comment from '../layouts/components/icons/comment.astro';
-import Chart from '../layouts/components/icons/chart.astro';
-import BannerCta from '../layouts/components/Banners/BannerCta.astro';
-import CardPregunta from '../layouts/components/Cards/CardPregunta.astro';
-import FaqsSection from '../layouts/components/FaqsSection.astro';
-import LocalProjectsSection from '../layouts/components/LocalProjectsSection.astro';
-import { faqsSeoCastellon } from '../layouts/components/accordeon/Faqs.js';
-import { schemaLocalCastellon } from '../data/faqsSeoCastellon.js';
+import PricingPlans from '../layouts/components/PricingPlans.astro';
+import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
+import ZonaIcon from '../layouts/components/Zona/ZonaIcon.astro';
+import ZonaProyectos from '../layouts/components/Zona/ZonaProyectos.astro';
+import ZonaComun from '../layouts/components/Zona/ZonaComun.astro';
+import { schemaLocal } from '../data/schemas/paginas-locales.js';
 import lliureeDesktop from '../images/mockups/scroll-lliuree-desktop.webp';
-import lliureeTablet from '../images/mockups/scroll-lliuree-tablet.webp';
 import lliureeMobile from '../images/mockups/scroll-lliuree-mobile.webp';
 import qjubilosoDesktop from '../images/mockups/scroll-qjubiloso-desktop.webp';
-import qjubilosoTablet from '../images/mockups/scroll-qjubiloso-tablet.webp';
 import qjubilosoMobile from '../images/mockups/scroll-qjubiloso-mobile.webp';
+import '../styles/PaginasLocales.scss';
 
-const title = 'Diseño web en Castellón | AstracodeLAB';
-const description = 'Páginas web en Castellón. Con oficina local, desarrollamos webs a medida para empresas de la provincia. Consulta sin compromiso.';
+const title = 'Diseño web en Castellón | Estudio local · AstracodeLAB';
+const description =
+  'Diseñamos y desarrollamos webs a medida para negocios de Castellón. Trato cercano, sin tecnicismos y con precios claros desde 500 € + IVA. Cuéntanos tu proyecto.';
 const permalink = Astro.url.href;
 const image = 'https://astracodelab.com/og_diseño_web_ desarrollo_web _castellón.png';
 const robots = 'index, follow';
 
-const localProjects = [
+// Mientras no exista la calculadora (/calcula-tu-presupuesto/), los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+// Enlace a la ficha de Google Business: el bloque no se muestra hasta tenerlo.
+const fichaGoogle = '';
+
+const datosRapidos = [
+  { icono: 'clock', texto: 'Respuesta en menos de 24 h' },
+  { icono: 'gift', texto: 'Primera asesoría gratuita' },
+  { icono: 'euro', texto: 'Desde 500 € + IVA' },
+];
+
+const problemas = [
   {
-    id: 'lliuree',
-    name: 'Lliuree',
-    sector: 'Bienestar · Castellón',
-    year: '2024',
-    type: 'Web corporativa',
-    url: 'lliuree.com',
-    services: ['Diseño web', 'Astro', 'Branding'],
-    desc: 'Web personalizada para estudio de yoga. Diseño que transmite calma, con horarios, precios y formulario de admisión integrado.',
-    img: {
-      desktop: lliureeDesktop.src,
-      tablet: lliureeTablet.src,
-      mobile: lliureeMobile.src,
-    },
+    frase: 'No tengo web y mis clientes me buscan en Google',
+    solucion: 'Te hacemos una web a medida, pensada para que te encuentre quien busca tu servicio en Castellón.',
   },
   {
-    id: 'qjubiloso',
-    name: 'QJubiloso',
-    sector: 'Salud · Castellón',
-    year: '2025',
-    type: 'Web de servicios',
-    url: 'qjubiloso.es',
-    services: ['Diseño web', 'Astro', 'Accesibilidad'],
-    desc: 'Web para empresa de cuidados a domicilio. Diseño cálido y accesible que transmite confianza a familias.',
-    img: {
-      desktop: qjubilosoDesktop.src,
-      tablet: qjubilosoTablet.src,
-      mobile: qjubilosoMobile.src,
-    },
+    frase: 'Mi web es antigua y no se ve bien en el móvil',
+    solucion: 'La renovamos sin empezar de cero: diseño actual, rápida y adaptada a cualquier pantalla.',
+    enlace: { texto: 'Ver rediseño web', href: '/servicios/redisenio-web/' },
+  },
+  {
+    frase: 'No sé cuánto me va a costar',
+    solucion: 'Precios publicados desde 500 € + IVA, iguales para todos, y te orientamos sin compromiso.',
+    enlace: { texto: 'Ver precios', href: '#precios' },
+  },
+  {
+    frase: 'Me da miedo depender de una agencia',
+    solucion: 'La web es tuya al completar el pago, sin licencias ocultas ni permanencias.',
   },
 ];
+
+const incluye = [
+  { icono: 'bolt', titulo: 'Carga rápida', texto: 'Para que nadie se vaya antes de verla, aunque tenga poca cobertura.' },
+  { icono: 'phone', titulo: 'Pensada para el móvil', texto: 'Se ve y se usa bien en cualquier pantalla, que es desde donde te buscan.' },
+  { icono: 'search', titulo: 'Preparada para Google', texto: 'Estructurada para que Google entienda qué haces y dónde estás.' },
+  { icono: 'a11y', titulo: 'Accesible', texto: 'Que todo el mundo pueda usarla. En Impulso Web, la accesibilidad va incluida.' },
+  { icono: 'grow', titulo: 'Crece con tu negocio', texto: 'Añade reservas, idiomas o tienda online cuando lo necesites.' },
+  { icono: 'chat', titulo: 'Te acompañamos', texto: '30 días de acompañamiento después del lanzamiento.' },
+];
+
+const tiposWeb = [
+  { texto: 'Web corporativa', href: '/servicios/web-corporativa/' },
+  { texto: 'Landing page', href: '/servicios/landing-page/' },
+  { texto: 'Tienda online', href: '/servicios/tienda-online/' },
+  { texto: 'Rediseño web', href: '/servicios/redisenio-web/' },
+  { texto: 'Sistema de reservas', href: '/servicios/sistemas-de-reservas/' },
+  { texto: 'Web multilingüe', href: '/servicios/web-multilingue/' },
+];
+
+const proyectos = [
+  {
+    name: 'Lliuree',
+    url: 'lliuree.com',
+    tipo: 'Bienestar',
+    zona: 'Castellón',
+    desc: 'Web personalizada para un estudio de yoga: un diseño que transmite calma, con horarios, precios y formulario de admisión integrado.',
+    services: ['Diseño web', 'Astro', 'Branding'],
+    img: { desktop: lliureeDesktop, mobile: lliureeMobile },
+  },
+  {
+    name: 'QJubiloso',
+    url: 'qjubiloso.es',
+    tipo: 'Salud',
+    zona: 'Castellón',
+    desc: 'Web para una empresa de cuidados a domicilio, con un diseño cálido y accesible que transmite confianza a las familias.',
+    services: ['Diseño web', 'Astro', 'Accesibilidad'],
+    img: { desktop: qjubilosoDesktop, mobile: qjubilosoMobile },
+  },
+];
+
+const pasos = [
+  {
+    titulo: 'Primera reunión',
+    texto: 'En persona o por videollamada, como prefieras. Hablamos de tu negocio y tus objetivos.',
+    confirmar: '[CONFIRMAR: si la primera reunión puede ser en persona en Castellón]',
+  },
+  { titulo: 'Estructura y contenido', texto: 'Definimos juntas las páginas, las funciones y los textos clave.' },
+  { titulo: 'Diseño y desarrollo', texto: 'Te enseñamos un prototipo para revisarlo y, con tu visto bueno, desarrollamos la web.' },
+  { titulo: 'Lanzamiento y 30 días', texto: 'Publicamos tu web y te acompañamos durante los 30 días siguientes.' },
+];
+
+const equipo = [
+  { titulo: 'Trato cercano', texto: 'Te respondemos en menos de 24 horas y sin tecnicismos.' },
+  { titulo: 'Primera asesoría gratuita', texto: 'Nos cuentas tu idea y te decimos qué necesitas y qué no.' },
+  { titulo: 'Tu web es tuya', texto: 'Al completar el pago, sin licencias ocultas ni permanencias.' },
+];
+
+const faqs = [
+  {
+    q: '¿Podemos reunirnos en persona?',
+    a: 'Si lo prefieres, también trabajamos por videollamada, teléfono, email o WhatsApp.',
+    confirmar: '[CONFIRMAR: si os reunís en persona en Castellón y en qué zonas]',
+  },
+  {
+    q: '¿Cuánto cuesta una web en Castellón?',
+    a: 'Landing Page desde 500 €, Impulso Web desde 900 € y E-commerce desde 1.400 €, IVA no incluido. Los precios son los mismos estés donde estés.',
+  },
+  { q: '¿Cuánto tarda en estar lista mi web?', a: '', confirmar: '[CONFIRMAR: plazo habitual de entrega por tipo de web]' },
+  { q: '¿Me ayudáis con la ficha de Google de mi negocio?', a: '', confirmar: '[CONFIRMAR: si lo ofrecéis y qué incluye]' },
+  { q: '¿Seré propietario de mi web?', a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.' },
+  { q: '¿Los precios incluyen IVA?', a: 'No. Todos los precios indicados son sin IVA.' },
+];
+
+const schema = schemaLocal({
+  slug: 'diseno-web-castellon',
+  nombre: 'AstracodeLAB - Diseño web en Castellón',
+  descripcion: 'Estudio de diseño y desarrollo web en Castellón. Webs a medida para autónomos y pymes, con trato cercano y precios claros.',
+  ciudad: 'Castellón de la Plana',
+  region: 'Comunidad Valenciana',
+  provincia: 'Provincia de Castellón',
+  lat: '39.9864',
+  lng: '-0.0513',
+  faqs,
+});
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaLocalCastellon)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <main class='mainHome'>
-    <HeroSeo
-      title='Creamos tu página web en Castellón'
-      subtitle='Desarrollo web local para empresas de Castellón de la Plana'
-      text='Con oficina en Castellón, diseñamos páginas web a medida para el tejido empresarial de la provincia'
-      image={heroImgAccesible}
-      alt='Ilustración de un ordenador portátil con una ventana web abierta y un botón de Click Here, acompañado de un cohete despegando.'
-    />
-    <PorqNecesitoWebSeo
-      title='¿Por qué tu negocio en Castellón necesita una página web?'
-      text='Hoy, tu cliente potencial en Castellón de la Plana decide en pocos segundos si confía en una marca o la descarta, a menudo desde la pantalla de su móvil. Este veredicto se basa, casi siempre, en la primera impresión que ofrece tu sitio web. Por eso, una página web profesional para tu negocio en Castellón ya no es un lujo.'
-    />
-    <AdvantagesSection
-      titulo='Qué ganas al elegir astracodelab como tu agencia web en Castellón'
-      descripcion='Con oficina propia en Castellón de la Plana, conocemos de primera mano las necesidades del tejido empresarial de la provincia. Desde la cerámica hasta el turismo de costa, aplicamos una metodología que convierte tu web en una herramienta de captación real.'
-      advantages={[
-        {
-          iconoComponent: Charge,
-          titulo: 'Carga rápida',
-          descripcion:
-            'Garantizamos tiempos de carga mínimos para que ningún usuario abandone tu web, ni siquiera con cobertura limitada.',
-        },
-        {
-          iconoComponent: User,
-          titulo: 'Usabilidad y diseño centrados en el usuario',
-          descripcion:
-            'Diseñamos webs pensadas para el perfil del consumidor: navegación clara, información directa y un recorrido que facilita la conversión sin rodeos.',
-        },
-        {
-          iconoComponent: Search,
-          titulo: 'Contenido listo para buscadores',
-          descripcion:
-            'Aparecer en las búsquedas locales de Castellón y su provincia es esencial. Estructuramos cada página para que Google entienda tu relevancia en la zona.',
-        },
-        {
-          iconoComponent: Chart,
-          titulo: 'Proyectos escalables',
-          descripcion:
-            'Tu negocio en Castellón puede evolucionar: añade todo tipo de mejoras funcionales a tu web cuando las necesites.',
-        },
-        {
-          iconoComponent: Comment,
-          titulo: 'Acompañamiento personalizado',
-          descripcion:
-            'Al tener oficina en Castellón, nos reunimos contigo en persona siempre que lo necesites. Cada etapa del proyecto se desarrolla con comunicación directa y total transparencia.',
-        },
-      ]}
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
+
+  <main class='es-page'>
+    <!-- 1. HERO -->
+    <section class='es-hero es-hero--local' aria-labelledby='h-hero'>
+      <div class='es-wrap es-hero__inner'>
+        <div class='es-hero__text'>
+          <span class='es-pin'><ZonaIcon name='pin' size={18} />Estudio de diseño y desarrollo web en Castellón</span>
+          <h1 id='h-hero' class='es-hero__title'>
+            Diseño web en <span>Castellón</span> para negocios que quieren clientes, no solo una web bonita
+          </h1>
+          <p class='es-hero__lede'>
+            Webs a medida, con trato cercano y sin tecnicismos. Te explicamos cada paso y sabes lo que pagas desde el
+            principio.
+          </p>
+          <div class='es-actions'>
+            <a class='es-btn es-btn--primary' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <ZonaIcon name='whatsapp' size={22} />
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+          <ul class='es-pills'>
+            {
+              datosRapidos.map((d) => (
+                <li>
+                  <ZonaIcon name={d.icono} size={18} />
+                  {d.texto}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class='es-hero__art'>
+          <ZonaHeroArt label='Ilustración de una web en construcción con engranajes y un chat' />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ¿TE SUENA? -->
+    <section class='es-section' aria-labelledby='h-problemas'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>¿Te suena?</span>
+          <h2 id='h-problemas' class='es-h2'>Lo que nos cuentan los negocios de Castellón, y cómo lo resolvemos</h2>
+          <p class='es-sub'>Si te identificas con alguna de estas frases, estás en el sitio adecuado.</p>
+        </div>
+        <ul class='es-problems'>
+          {
+            problemas.map((p) => (
+              <li class='es-problem'>
+                <div class='es-problem__row es-problem__row--pain'>
+                  <span class='es-problem__badge es-problem__badge--pain'>
+                    <ZonaIcon name='x' size={16} />
+                  </span>
+                  <p>«{p.frase}»</p>
+                </div>
+                <div class='es-problem__row es-problem__row--fix'>
+                  <span class='es-problem__badge es-problem__badge--fix'>
+                    <ZonaIcon name='check' size={16} />
+                  </span>
+                  <div class='es-problem__fix'>
+                    <p>{p.solucion}</p>
+                    {p.enlace && (
+                      <a class='es-textlink' href={p.enlace.href}>
+                        {p.enlace.texto}
+                        <span aria-hidden='true'> →</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. QUÉ INCLUYE -->
+    <section class='es-section es-section--tint' aria-labelledby='h-incluye'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow es-eyebrow--white'>Qué incluye</span>
+          <h2 id='h-incluye' class='es-h2'>Todas nuestras webs vienen con lo importante</h2>
+          <p class='es-sub'>No son extras: es lo mínimo para que tu web te traiga clientes.</p>
+        </div>
+        <ul class='es-includes'>
+          {
+            incluye.map((i) => (
+              <li>
+                <span class='es-includes__icon'>
+                  <ZonaIcon name={i.icono} size={28} />
+                </span>
+                <h3 class='es-h3'>{i.titulo}</h3>
+                <p>{i.texto}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class='es-center'>
+          <p class='es-label'>¿Qué tipo de web necesitas?</p>
+          <ul class='es-chips'>
+            {
+              tiposWeb.map((t) => (
+                <li>
+                  <a href={t.href}>{t.texto}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROYECTOS -->
+    <ZonaProyectos
+      titulo='Webs que hemos hecho para negocios de Castellón'
+      subtitulo='Proyectos reales de clientes de la provincia.'
+      proyectos={proyectos}
     />
 
+    <!-- 5. PRECIOS -->
+    <section id='precios' class='es-section es-section--tint' aria-labelledby='h-precios'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow es-eyebrow--white'>Precios</span>
+          <h2 id='h-precios' class='es-h2'>Precios de diseño web en Castellón</h2>
+          <p class='es-sub'>
+            Precios publicados, iguales para todos. Todos los planes incluyen diseño responsive, configuración inicial y
+            soporte el primer mes.
+          </p>
+        </div>
+      </div>
+      <PricingPlans />
+      <div class='es-wrap es-center'>
+        <p class='es-note'>¿No sabes cuál encaja contigo? Cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <a class='es-btn es-btn--primary' href={presupuesto.href}>
+          {presupuesto.texto}
+          <ZonaIcon name='arrow' size={20} />
+        </a>
+      </div>
+    </section>
 
-    <LocalProjectsSection
-      title='Nuestros trabajos recientes en Castellón'
-      description='Una muestra de proyectos reales que hemos desarrollado para negocios de la provincia.'
-      projects={localProjects}
+    <!-- 6. PROCESO -->
+    <ZonaComun
+      bloque='proceso'
+      titulo='Así trabajamos contigo, paso a paso'
+      subtitulo='Sabes en todo momento en qué punto está tu web.'
+      pasos={pasos}
     />
 
-    <div>
-      <CardPregunta
-        title='¿Tienes una idea de negocio en Castellón que no encaja en estos servicios, o no sabes por dónde empezar tu proyecto de diseño web?'
-        text='Cuéntanos tu proyecto y te guiaremos hacia la solución digital perfecta para tu marca. Como tu agencia web local de Castellón, estamos listos para ayudarte.'
-        buttonText='¿Hablamos?'
-        buttonHref='/contacto/'
-      />
-    </div>
-    <FaqsSection
-      titulo='Preguntas frecuentes sobre nuestros servicios de diseño web en Castellón'
-      faqs={faqsSeoCastellon}
+    <!-- 7. EQUIPO LOCAL -->
+    <section class='es-section es-section--flush' aria-labelledby='h-equipo'>
+      <div class='es-wrap'>
+        <div class='es-team'>
+          <div class='es-team__text'>
+            <span class='es-team__eyebrow'>Equipo local</span>
+            <h2 id='h-equipo' class='es-h2'>Un estudio de diseño web que está en Castellón</h2>
+            <p>
+              Conocemos los negocios de la provincia porque trabajamos aquí. Hablas siempre con las personas que diseñan y
+              programan tu web.
+            </p>
+            <p class='es-confirm es-confirm--dark'>
+              [CONFIRMAR: dónde está el equipo en Castellón, a qué zonas de la provincia os desplazáis y si las reuniones
+              pueden ser en persona]
+            </p>
+          </div>
+          <ul class='es-team__list'>
+            {
+              equipo.map((e) => (
+                <li>
+                  <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
+                    <circle cx='16' cy='16' r='16' class='fl' />
+                    <path d='M9.5 16.5l4.5 4.5 8.5-9.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='sd' />
+                  </svg>
+                  <div>
+                    <p class='es-team__item-title'>{e.titulo}</p>
+                    <p>{e.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RESEÑAS -->
+    <ZonaComun bloque='resenas' titulo='Lo que dicen nuestros clientes' />
+
+    <!-- 9. PREGUNTAS FRECUENTES -->
+    <ZonaComun bloque='faqs' faqs={faqs} />
+
+    <!-- 10. FICHA DE GOOGLE (solo cuando haya enlace) -->
+    {
+      fichaGoogle && (
+        <section class='es-section es-section--flush' aria-labelledby='h-google'>
+          <div class='es-wrap'>
+            <div class='es-google'>
+              <div class='es-google__text'>
+                <h2 id='h-google' class='es-h3'>Encuéntranos en Google</h2>
+                <p>Mira nuestra ficha, las opiniones de otros clientes y cómo contactar con nosotras.</p>
+              </div>
+              <a class='es-btn es-btn--secondary' href={fichaGoogle} target='_blank' rel='noopener noreferrer'>
+                Ver nuestra ficha de Google
+              </a>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 11. LLAMADA FINAL -->
+    <ZonaComun
+      bloque='cta'
+      titulo='¿Tienes un negocio en Castellón? Hablemos'
+      texto='Pide tu presupuesto o escríbenos por WhatsApp. Te respondemos en menos de 24 horas.'
+      presupuesto={presupuesto}
     />
   </main>
 </Layout>
+
+<style>
+  .es-btn :global(.es-icon) {
+    stroke: currentColor;
+    stroke-width: 2.2;
+  }
+  .es-team .es-confirm {
+    margin-top: 0.25rem;
+  }
+</style>

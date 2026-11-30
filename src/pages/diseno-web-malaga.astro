@@ -1,115 +1,266 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import heroImgAccesible from '../images/accesibilidad.svg';
-import HeroSeo from '../layouts/components/HeroSeo.astro';
-import PorqNecesitoWebSeo from '../layouts/components/PorqNecesitoWebSeo.astro';
-import AdvantagesSection from '../layouts/components/AdvantagesSection.astro';
-import Charge from '../layouts/components/icons/Charge.astro';
-import User from '../layouts/components/icons/user.astro';
-import Search from '../layouts/components/icons/search.astro';
-import Comment from '../layouts/components/icons/comment.astro';
-import Chart from '../layouts/components/icons/chart.astro';
-import BannerCta from '../layouts/components/Banners/BannerCta.astro';
-import CardPregunta from '../layouts/components/Cards/CardPregunta.astro';
-import FaqsSection from '../layouts/components/FaqsSection.astro';
-import LocalProjectsSection from '../layouts/components/LocalProjectsSection.astro';
-import { faqsSeoMalaga } from '../layouts/components/accordeon/Faqs.js';
-import { schemaLocalMalaga } from '../data/faqsSeoMalaga.js';
+import PricingPlans from '../layouts/components/PricingPlans.astro';
+import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
+import ZonaIcon from '../layouts/components/Zona/ZonaIcon.astro';
+import ZonaProyectos from '../layouts/components/Zona/ZonaProyectos.astro';
+import ZonaComun from '../layouts/components/Zona/ZonaComun.astro';
+import { schemaLocal } from '../data/schemas/paginas-locales.js';
 import alexisDesktop from '../images/mockups/scroll-alexis-desktop.webp';
-import alexisTablet from '../images/mockups/scroll-alexis-tablet.webp';
 import alexisMobile from '../images/mockups/scroll-alexis-mobile.webp';
+import wildcaresDesktop from '../images/mockups/scroll-wildcaressp-desktop.jpg';
+import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
+import '../styles/PaginasLocales.scss';
 
-const title = 'Diseño web en Málaga | AstracodeLAB';
-const description = 'Páginas web en Málaga y Costa del Sol. Creamos webs profesionales para empresas y autónomos. Consulta sin compromiso.';
+const title = 'Diseño web en Málaga | AstracodeLAB, estudio local';
+const description =
+  'Diseño y desarrollo web en Málaga para autónomos y pymes. Webs a medida, multilingües y con reservas, con un equipo que está aquí. Desde 500 € + IVA.';
 const permalink = Astro.url.href;
 const image = 'https://astracodelab.com/og_diseño_web_desarrollo_web_malaga.png';
 const robots = 'index, follow';
 
-const localProjects = [
+// Mientras no exista la calculadora (/calcula-tu-presupuesto/), los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+const datosRapidos = [
+  { icono: 'clock', texto: 'Respuesta en menos de 24 h' },
+  { icono: 'gift', texto: 'Primera asesoría gratuita' },
+  { icono: 'euro', texto: 'Desde 500 € + IVA' },
+];
+
+const destacados = [
   {
-    id: 'alexis',
-    name: 'Alexis Navas',
-    sector: 'Legal · Málaga',
-    year: '2024',
-    type: 'Web portfolio',
-    url: 'alexisnavas.com',
-    services: ['Diseño web', 'Astro', 'SEO'],
-    desc: 'Portfolio profesional para perito judicial en tasación de obras de arte. De funcional a una web que inspira confianza.',
-    img: {
-      desktop: alexisDesktop.src,
-      tablet: alexisTablet.src,
-      mobile: alexisMobile.src,
-    },
+    icono: 'globe',
+    titulo: 'Web multilingüe',
+    texto: 'Tu web en los idiomas de tus clientes, para que entiendan qué ofreces y cómo contactar contigo.',
+    href: '/servicios/web-multilingue/',
+  },
+  {
+    icono: 'calendar',
+    titulo: 'Sistema de reservas',
+    texto: 'Que tus clientes reserven mesa, cita o actividad desde la web, a cualquier hora y sin llamarte.',
+    href: '/servicios/sistemas-de-reservas/',
+  },
+  {
+    icono: 'menu',
+    titulo: 'Carta digital',
+    texto: 'Tu carta en el móvil de tus clientes, en varios idiomas y siempre al día.',
+    href: '/servicios/cartas-digitales-restaurantes/',
   },
 ];
+
+const otrosServicios = [
+  { texto: 'Web corporativa', href: '/servicios/web-corporativa/' },
+  { texto: 'Landing page', href: '/servicios/landing-page/' },
+  { texto: 'Tienda online', href: '/servicios/tienda-online/' },
+  { texto: 'Rediseño web', href: '/servicios/redisenio-web/' },
+  { texto: 'Accesibilidad web', href: '/servicios/accesibilidad-web/' },
+];
+
+const pasos = [
+  {
+    titulo: 'Primera reunión',
+    texto: 'Nos vemos en Málaga o por videollamada y hablamos de tu negocio, tus clientes y tus objetivos.',
+    confirmar: '[CONFIRMAR: si la primera reunión puede ser en persona en Málaga y en qué zonas]',
+  },
+  { titulo: 'Estructura y contenido', texto: 'Definimos las páginas, los idiomas y las funciones que necesitas, como reservas o carta digital.' },
+  { titulo: 'Diseño y desarrollo', texto: 'Te enseñamos un prototipo para revisarlo y, con tu visto bueno, desarrollamos la web.' },
+  { titulo: 'Lanzamiento y 30 días', texto: 'Publicamos tu web y te acompañamos durante los 30 días siguientes.' },
+];
+
+const proyectos = [
+  {
+    name: 'Alexis Navas',
+    url: 'alexisnavas.com',
+    tipo: 'Legal',
+    zona: 'Málaga',
+    desc: 'Portfolio profesional para un perito judicial en tasación de obras de arte: de una web funcional a una que inspira confianza.',
+    services: ['Diseño web', 'Astro', 'SEO'],
+    img: { desktop: alexisDesktop, mobile: alexisMobile },
+  },
+  {
+    name: 'WildCares SP',
+    url: 'wildcaressp.org',
+    tipo: 'ONG',
+    zona: 'Málaga',
+    desc: 'Web para una asociación dedicada al rescate de aves heridas, con guía de actuación, donaciones y voluntariado.',
+    services: ['Diseño web', 'Landing page', 'Donaciones', 'Voluntariado'],
+    img: { desktop: wildcaresDesktop, mobile: wildcaresMobile },
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Podéis hacer mi web en varios idiomas?',
+    a: 'Sí. Diseñamos webs multilingües para que tus clientes extranjeros entiendan qué ofreces y puedan contactar contigo o reservar en su idioma.',
+  },
+  {
+    q: '¿Mis clientes pueden reservar desde la web?',
+    a: 'Sí. Podemos integrar un sistema de reservas para mesas, citas o actividades, para que reserven a cualquier hora sin llamarte.',
+  },
+  {
+    q: '¿Podemos reunirnos en persona en Málaga?',
+    a: 'Si lo prefieres, también trabajamos por videollamada, teléfono, email o WhatsApp.',
+    confirmar: '[CONFIRMAR: si os reunís en persona en Málaga y en qué zonas]',
+  },
+  {
+    q: '¿Cuánto cuesta una web en Málaga?',
+    a: 'Landing Page desde 500 €, Impulso Web desde 900 € y E-commerce desde 1.400 €, IVA no incluido.',
+  },
+  { q: '¿Cuánto tarda en estar lista mi web?', a: '', confirmar: '[CONFIRMAR: plazo habitual de entrega por tipo de web]' },
+  { q: '¿Seré propietario de mi web?', a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.' },
+];
+
+const schema = schemaLocal({
+  slug: 'diseno-web-malaga',
+  nombre: 'AstracodeLAB - Diseño web en Málaga',
+  descripcion: 'Estudio de diseño y desarrollo web en Málaga. Webs a medida, multilingües y con reservas para autónomos y pymes.',
+  ciudad: 'Málaga',
+  region: 'Andalucía',
+  provincia: 'Provincia de Málaga',
+  lat: '36.7213',
+  lng: '-4.4214',
+  faqs,
+});
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaLocalMalaga)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <main class='mainHome'>
-    <HeroSeo
-      title='Diseño de páginas web en Málaga'
-      subtitle='Diseño web en Málaga para negocios que quieren crecer online'
-      text='Con equipo en Málaga, creamos webs profesionales para una de las ciudades con mayor crecimiento digital de España. Trabajamos con negocios de la Costa del Sol, empresas del Parque Tecnológico de Andalucía (PTA) y comercios del centro  histórico malagueño.'
-      image={heroImgAccesible}
-      alt='Ilustración de un ordenador portátil con una ventana web abierta y un botón de Click Here, acompañado de un cohete despegando.'
-    />
-    <PorqNecesitoWebSeo
-      title='¿Por qué tu negocio en Málaga necesita una página web?'
-      text='Hoy, tu cliente potencial en Málaga decide en pocos segundos si confía en una marca o la descarta, a menudo desde la pantalla de su móvil. Este veredicto se basa, casi siempre, en la primera impresión que ofrece tu sitio web. Por eso, una página web profesional para tu negocio en Málaga ya no es un lujo.'
-    />
-    <AdvantagesSection
-      titulo='Qué ganas al elegir astracodelab como tu agencia web en Málaga'
-      descripcion='Con equipo en Málaga y presencia en el Parque Tecnológico de Andalucía, combinamos creatividad mediterránea con rigor técnico. Diseñamos webs que conectan con el turista internacional y el cliente local por igual.'
-      advantages={[
-        {
-          iconoComponent: Charge,
-          titulo: 'Carga rápida',
-          descripcion:
-            'El turista que busca tu negocio en la Costa del Sol decide en milisegundos. Optimizamos la velocidad de tu web para captar a ese visitante impaciente que compara opciones desde su smartphone.',
-        },
-        {
-          iconoComponent: User,
-          titulo: 'Diseño centrado en el usuario',
-          descripcion:
-            'Málaga recibe visitantes de todo el mundo. Diseñamos interfaces multilingües e intuitivas que funcionan igual de bien para el malagueño de toda la vida que para el nómada digital recién llegado.',
-        },
-        {
-          iconoComponent: Search,
-          titulo: 'Contenido listo para buscadores',
-          descripcion:
-            'En una ciudad con tanta oferta como Málaga, la visibilidad en Google marca la diferencia. Trabajamos el SEO local para que tu negocio aparezca cuando un potencial cliente busca tus servicios en la zona.',
-        },
-        {
-          iconoComponent: Chart,
-          titulo: 'Proyectos escalables y adaptables',
-          descripcion:
-            'Desde una carta digital para tu restaurante en el centro hasta un sistema de reservas para tu hotel en la Costa, tu web se adapta a las necesidades cambiantes del mercado malagueño.',
-        },
-        {
-          iconoComponent: Comment,
-          titulo: 'Acompañamiento cercano y personalizado',
-          descripcion:
-            'Nuestro equipo en Málaga está disponible para reuniones presenciales y seguimiento cercano. Te acompañamos desde la idea inicial hasta mucho después del lanzamiento de tu web.',
-        },
-      ]}
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
+
+  <main class='es-page'>
+    <!-- 1. HERO -->
+    <section class='es-hero es-hero--local' aria-labelledby='h-hero'>
+      <div class='es-wrap es-hero__inner'>
+        <div class='es-hero__text'>
+          <span class='es-pin'><ZonaIcon name='pin' size={18} />Estudio de diseño y desarrollo web en Málaga</span>
+          <h1 id='h-hero' class='es-hero__title'>Diseño web en <span>Málaga</span>, con un equipo que está aquí</h1>
+          <p class='es-hero__lede'>
+            Diseñamos y desarrollamos webs a medida para autónomos y pymes de Málaga. Si tus clientes hablan otros
+            idiomas, tu web también.
+          </p>
+          <div class='es-actions'>
+            <a class='es-btn es-btn--primary' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <ZonaIcon name='whatsapp' size={22} />
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+          <ul class='es-pills'>
+            {
+              datosRapidos.map((d) => (
+                <li>
+                  <ZonaIcon name={d.icono} size={18} />
+                  {d.texto}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class='es-hero__art'>
+          <ZonaHeroArt label='Ilustración de una web en construcción con engranajes y un chat' />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUÉ HACEMOS PARA NEGOCIOS DE MÁLAGA -->
+    <section class='es-section' aria-labelledby='h-servicios'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>Para negocios de Málaga</span>
+          <h2 id='h-servicios' class='es-h2'>Qué hacemos para negocios de Málaga</h2>
+          <p class='es-sub'>
+            Muchos negocios de Málaga atienden cada día a clientes que no hablan español. Por eso empezamos por aquí:
+          </p>
+        </div>
+        <ul class='es-includes'>
+          {
+            destacados.map((d) => (
+              <li>
+                <span class='es-includes__icon'>
+                  <ZonaIcon name={d.icono} size={28} />
+                </span>
+                <h3 class='es-h3'>{d.titulo}</h3>
+                <p>{d.texto}</p>
+                <a class='es-card__link' href={d.href}>
+                  Ver {d.titulo.toLowerCase()}
+                  <span aria-hidden='true'> →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class='es-center'>
+          <p class='es-label'>También hacemos:</p>
+          <ul class='es-chips'>
+            {
+              otrosServicios.map((t) => (
+                <li>
+                  <a href={t.href}>{t.texto}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRECIOS -->
+    <section id='precios' class='es-section es-section--tint' aria-labelledby='h-precios'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow es-eyebrow--white'>Precios</span>
+          <h2 id='h-precios' class='es-h2'>Precios claros</h2>
+          <p class='es-sub'>Todos los planes incluyen diseño responsive, configuración inicial y soporte el primer mes.</p>
+        </div>
+      </div>
+      <PricingPlans />
+      <div class='es-wrap es-center'>
+        <p class='es-note'>¿No sabes cuál encaja contigo? Cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <a class='es-btn es-btn--primary' href={presupuesto.href}>
+          {presupuesto.texto}
+          <ZonaIcon name='arrow' size={20} />
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. PROCESO -->
+    <ZonaComun
+      bloque='proceso'
+      titulo='Cómo trabajamos contigo'
+      subtitulo='En persona en Málaga o a distancia, como te resulte más cómodo.'
+      pasos={pasos}
     />
 
-    <LocalProjectsSection
-      title='Nuestros trabajos recientes en Málaga'
-      description='Una muestra de proyectos reales que hemos desarrollado para profesionales y negocios de la zona.'
-      projects={localProjects}
+    <!-- 5. PROYECTOS -->
+    <ZonaProyectos
+      titulo='Webs que hemos hecho en Málaga'
+      subtitulo='Proyectos reales de clientes de Málaga.'
+      proyectos={proyectos}
     />
 
-    <div>
-      <CardPregunta
-        title='¿Tienes una idea de negocio en Málaga que no encaja en estos servicios, o no sabes por dónde empezar tu proyecto de diseño web?'
-        text='Cuéntanos tu proyecto y te guiaremos hacia la solución digital perfecta para tu marca. Como tu agencia web local de Málaga, estamos listos para ayudarte.'
-        buttonText='¿Hablamos?'
-        buttonHref='/contacto/'
-      />
-    </div>
-    <FaqsSection titulo='Preguntas frecuentes sobre nuestros servicios de diseño web en Málaga' faqs={faqsSeoMalaga} />
+    <!-- 6. RESEÑAS -->
+    <ZonaComun bloque='resenas' titulo='Lo que dicen nuestros clientes' />
+
+    <!-- 7. PREGUNTAS FRECUENTES -->
+    <ZonaComun bloque='faqs' faqs={faqs} />
+
+    <!-- 8. LLAMADA FINAL -->
+    <ZonaComun
+      bloque='cta'
+      titulo='¿Tienes un negocio en Málaga? Hablemos'
+      texto='Pide tu presupuesto o escríbenos por WhatsApp. Te respondemos en menos de 24 horas.'
+      presupuesto={presupuesto}
+    />
   </main>
 </Layout>
+
+<style>
+  .es-btn :global(.es-icon) {
+    stroke: currentColor;
+    stroke-width: 2.2;
+  }
+</style>

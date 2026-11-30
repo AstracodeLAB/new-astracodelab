@@ -44,17 +44,9 @@ AstracodeLAB ofrece servicios de desarrollo web profesional orientados a pymes y
 
 ## Diseño Web por Ciudades
 
-- [Diseño Web en Alicante](https://astracodelab.com/diseno-web-alicante/)
-- [Diseño Web en Barcelona](https://astracodelab.com/diseno-web-barcelona/)
+- [Diseño Web para toda España](https://astracodelab.com/diseno-web-espana/)
 - [Diseño Web en Castellón](https://astracodelab.com/diseno-web-castellon/)
-- [Diseño Web en Granada](https://astracodelab.com/diseno-web-granada/)
-- [Diseño Web en Madrid](https://astracodelab.com/diseno-web-madrid/)
 - [Diseño Web en Málaga](https://astracodelab.com/diseno-web-malaga/)
-- [Diseño Web en Orense](https://astracodelab.com/diseno-web-orense/)
-- [Diseño Web en Oviedo](https://astracodelab.com/diseno-web-oviedo/)
-- [Diseño Web en Sevilla](https://astracodelab.com/diseno-web-sevilla/)
-- [Diseño Web en Valencia](https://astracodelab.com/diseno-web-valencia/)
-- [Diseño Web en Zaragoza](https://astracodelab.com/diseno-web-zaragoza/)
 
 ## Contacto
 

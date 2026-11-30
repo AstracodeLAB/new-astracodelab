@@ -47,3 +47,23 @@
 /servicios/sitios-web-corporativos/ /servicios/web-corporativa/ 301!
 /servicios/web-reservas-de-citas-online /servicios/sistemas-de-reservas/ 301!
 /servicios/web-reservas-de-citas-online/ /servicios/sistemas-de-reservas/ 301!
+
+# Páginas locales dadas de baja: redirigen a la página nacional
+/diseno-web-alicante /diseno-web-espana/ 301
+/diseno-web-alicante/ /diseno-web-espana/ 301
+/diseno-web-barcelona /diseno-web-espana/ 301
+/diseno-web-barcelona/ /diseno-web-espana/ 301
+/diseno-web-granada /diseno-web-espana/ 301
+/diseno-web-granada/ /diseno-web-espana/ 301
+/diseno-web-madrid /diseno-web-espana/ 301
+/diseno-web-madrid/ /diseno-web-espana/ 301
+/diseno-web-orense /diseno-web-espana/ 301
+/diseno-web-orense/ /diseno-web-espana/ 301
+/diseno-web-oviedo /diseno-web-espana/ 301
+/diseno-web-oviedo/ /diseno-web-espana/ 301
+/diseno-web-sevilla /diseno-web-espana/ 301
+/diseno-web-sevilla/ /diseno-web-espana/ 301
+/diseno-web-valencia /diseno-web-espana/ 301
+/diseno-web-valencia/ /diseno-web-espana/ 301
+/diseno-web-zaragoza /diseno-web-espana/ 301
+/diseno-web-zaragoza/ /diseno-web-espana/ 301

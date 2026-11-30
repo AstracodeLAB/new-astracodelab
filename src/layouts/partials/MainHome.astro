@@ -15,9 +15,7 @@ import Contact from '../components/Contact.astro';
 import backgroundWhiteB from '../../images/backgroundWhiteB.jpg';
 import landing from '../../images/landing.jpg';
 import { faqs } from '../../data/faqsHome.js';
-import avatar1 from '../../images/avatar1.jpg';
-import avatar2 from '../../images/avatar2.jpg';
-import avatar3 from '../../images/avatar3.jpg';
+import { resenas, googleReviewsUrl } from '../../data/resenas.js';
 import { schemaMainHome } from '../../data/schemas/main-home.js';
 ---
 
@@ -134,51 +132,8 @@ import { schemaMainHome } from '../../data/schemas/main-home.js';
   <TestimonialGrid
     titulo='Lo que dicen quienes ya han confiado en AstracodeLAB'
     subtitulo='Reseñas reales de clientes que han trabajado con nosotras en proyectos web.'
-    testimonials={[
-      {
-        imagen: avatar1,
-        nombre: 'Roji M',
-        rating: 5,
-        fecha: 'Hace 11 meses',
-        testimonial:
-          'Muy contenta con el trabajo de esta empresa. Les di el contacto para un familiar y ha quedado encantado. Estuvieron en todo momento en contacto, supieron plasmar sus ideas y, además, aportaron mucha creatividad al proyecto. También me dice que son encantadoras y que, desde el primer momento, ya sabía que estaba en buenas manos. Las volveré a recomendar sin duda.',
-        alt: 'Avatar de usuario. Ilustración 3D de un personaje con cabello morado en coletas, chaqueta amarilla y gafas de sol en la cabeza, sobre un fondo verde.',
-      },
-      {
-        imagen: avatar2,
-        nombre: 'Helena Heras',
-        rating: 5,
-        testimonial:
-          'Ha sido genial trabajar con el equipo AstraCodeLab. Desde el principio han mostrado una gran profesionalidad y han cumplido con todo lo acordado y plazos propuestos.Su implicación en el proyecto ha hecho obtener un diseño de la web maravilloso. Nos encanta el resultado.Sin duda cuento con ellas para futuros trabajos.',
-        alt: 'Avatar de usuario. Ilustración 3D de un personaje con gorra celeste y camiseta azul, sobre un fondo verde.',
-      },
-      {
-        imagen: avatar3,
-        nombre: 'Alex N',
-        rating: 5,
-        fecha: 'Hace 11 meses',
-        testimonial:
-          'Muy satisfecho con el resultado obtenido, la web que me han diseñado funciona estupendamente y a un precio muy competitivo. El trato recibido estupendo, no se puede ser más profesional.',
-        alt: 'Avatar de usuario. Ilustración 3D de un personaje con cabello pelirrojo y sudadera morada, sobre un fondo azul oscuro. ',
-      },
-      {
-        imagen: avatar1,
-        nombre: 'Thais Hidalgo',
-        rating: 5,
-        fecha: 'Hace 4 meses',
-        testimonial:
-          'Las chicas son estupendas. Atentas y profesionales. Adaptan perfectamente tus ideas a la web. 100% recomendables!!',
-        alt: 'Avatar de usuario. Ilustración 3D de un personaje con cabello pelirrojo y sudadera morada, sobre un fondo azul oscuro. ',
-      },
-      {
-        imagen: avatar3,
-        nombre: 'Elisa Martin-Caro Zapardiel',
-        rating: 5,
-        testimonial:
-          'La experiencia con Astracodelab está siendo fantástica. Acompañan tu proyecto con una gran atención, flexibilidad, disponibilidad, haciendo propuestas interesantes y buscando responder de la mejor manera a las exigencias del proyecto. El hecho de que propongan un servicio de accesibilidad web me parece algo fundamental.',
-        alt: 'Avatar de usuario. Ilustración 3D de un personaje con cabello pelirrojo y sudadera morada, sobre un fondo azul oscuro. ',
-      },
-    ]}
+    testimonials={resenas}
+    googleReviewsUrl={googleReviewsUrl}
   />
 
   <WorkSection titulo='¿Quieres ver nuestros trabajos?' />

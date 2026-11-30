@@ -1,0 +1,68 @@
+---
+// Proyectos reales mostrados en un portátil con un móvil superpuesto.
+import { Image } from 'astro:assets';
+import ZonaIcon from './ZonaIcon.astro';
+
+const { titulo, subtitulo, proyectos = [] } = Astro.props;
+---
+
+{
+  proyectos.length > 0 && (
+    <section class='es-section' aria-labelledby='h-proyectos'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>Proyectos</span>
+          <h2 id='h-proyectos' class='es-h2'>{titulo}</h2>
+          {subtitulo && <p class='es-sub'>{subtitulo}</p>}
+        </div>
+        <ul class='es-projects'>
+          {proyectos.map((p) => (
+            <li class='es-project'>
+              <div class='es-project__media'>
+                <div class='es-device'>
+                  <div class='es-device__laptop'>
+                    <div class='es-device__bar' aria-hidden='true'>
+                      <span class='es-device__dot' />
+                      <span class='es-device__dot' />
+                      <span class='es-device__dot' />
+                      <span class='es-device__url'>{p.url}</span>
+                    </div>
+                    <div class='es-device__screen'>
+                      <Image src={p.img.desktop} alt={`Web de ${p.name} vista en un ordenador`} width={900} loading='lazy' />
+                    </div>
+                  </div>
+                  <div class='es-device__base' aria-hidden='true' />
+                  <div class='es-device__phone'>
+                    <div class='es-device__phone-screen'>
+                      <Image src={p.img.mobile} alt={`Web de ${p.name} vista en un móvil`} width={240} loading='lazy' />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class='es-project__info'>
+                <span class='es-project__meta'>{p.tipo} · {p.zona}</span>
+                <h3 class='es-project__title'>{p.name}</h3>
+                <p class='es-project__desc'>{p.desc}</p>
+                <ul class='es-project__tags' aria-label='Servicios'>
+                  {p.services.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+                <a class='es-btn es-btn--secondary' href={`https://${p.url}`} target='_blank' rel='noopener noreferrer'>
+                  Visitar {p.url}
+                  <ZonaIcon name='arrow' size={18} />
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .es-btn--secondary :global(.es-icon) {
+    stroke: currentColor;
+  }
+</style>

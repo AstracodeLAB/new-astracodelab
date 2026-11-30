@@ -1,0 +1,418 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PricingPlans from '../layouts/components/PricingPlans.astro';
+import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
+import { resenas, googleReviewsUrl } from '../data/resenas.js';
+import { schemaDisenoWebEspana } from '../data/schemas/diseno-web-espana.js';
+import '../styles/PaginasLocales.scss';
+
+const title = 'Diseño web para toda España, en remoto | AstracodeLAB';
+const description =
+  'Estudio de diseño y desarrollo web que trabaja en remoto con negocios de toda España. Webs a medida, sin plantillas y sin tecnicismos. Desde 500 € + IVA.';
+const permalink = Astro.url.href;
+const robots = 'index, follow';
+
+// Mientras no exista la calculadora (/calcula-tu-presupuesto/), los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+const pasos = [
+  {
+    titulo: 'Primera reunión',
+    texto: 'Una videollamada, o el canal que prefieras, para conocer tu negocio, tus objetivos y lo que necesitas. La primera asesoría es gratuita.',
+  },
+  {
+    titulo: 'Estructura y contenido',
+    texto: 'Definimos juntas las páginas, las funciones y los contenidos clave de tu web.',
+  },
+  {
+    titulo: 'Diseño y desarrollo',
+    texto: 'Te enseñamos un prototipo para que lo revises y, con tu visto bueno, desarrollamos una web adaptada a todos los dispositivos.',
+  },
+  {
+    titulo: 'Lanzamiento y 30 días de soporte',
+    texto: 'Probamos y publicamos tu web, y te acompañamos durante los 30 días siguientes.',
+  },
+];
+
+const servicios = [
+  { icono: 'corporativa', titulo: 'Web corporativa', texto: 'Tu negocio presentado con claridad y confianza.', href: '/servicios/web-corporativa/' },
+  { icono: 'landing', titulo: 'Landing page', texto: 'Una página pensada para convertir visitas en contactos.', href: '/servicios/landing-page/' },
+  { icono: 'rediseno', titulo: 'Rediseño web', texto: 'Renovamos tu web actual sin empezar de cero.', href: '/servicios/redisenio-web/' },
+  { icono: 'tienda', titulo: 'Tienda online', texto: 'Vende tus productos desde tu propia web.', href: '/servicios/tienda-online/' },
+  { icono: 'multilingue', titulo: 'Web multilingüe', texto: 'Llega a clientes en varios idiomas.', href: '/servicios/web-multilingue/' },
+  { icono: 'reservas', titulo: 'Sistema de reservas', texto: 'Que tus clientes reserven sin tener que llamarte.', href: '/servicios/sistemas-de-reservas/' },
+  { icono: 'accesibilidad', titulo: 'Accesibilidad web', texto: 'Una web que todo el mundo pueda usar.', href: '/servicios/accesibilidad-web/' },
+  { icono: 'carta', titulo: 'Carta digital', texto: 'Tu carta siempre al día, en el móvil de tus clientes.', href: '/servicios/cartas-digitales-restaurantes/' },
+];
+
+const ventajas = [
+  { titulo: 'Sin licencias', texto: 'No pagas cuotas por usar tu propia web.' },
+  { titulo: 'Sin permanencias', texto: 'No hay contrato que te ate a nosotras.' },
+  { titulo: 'Tuya al completar el pago', texto: 'Desde ese momento, la web es de tu negocio.' },
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Trabajáis con negocios de cualquier ciudad?',
+    a: 'Sí. Trabajamos en remoto, así que no importa en qué ciudad o provincia esté tu negocio. Si estás en la zona de <a href="/diseno-web-castellon/">Castellón</a> o de <a href="/diseno-web-malaga/">Málaga</a>, también tenemos equipo allí.',
+    aText: 'Sí. Trabajamos en remoto, así que no importa en qué ciudad o provincia esté tu negocio. Si estás en la zona de Castellón o de Málaga, también tenemos equipo allí.',
+  },
+  {
+    q: '¿Cómo son las reuniones si trabajamos a distancia?',
+    a: 'Por videollamada, teléfono, email o WhatsApp: el canal que te resulte más cómodo. Te respondemos en menos de 24 horas.',
+  },
+  {
+    q: '¿Cuánto cuesta una web?',
+    a: 'Landing Page desde 500 €, Impulso Web desde 900 € y E-commerce desde 1.400 €, IVA no incluido. Todos los planes incluyen diseño responsive, configuración inicial y soporte el primer mes.',
+  },
+  {
+    q: '¿Qué pasa cuando la web ya está publicada?',
+    a: 'Tienes 30 días de acompañamiento incluidos después del lanzamiento. Si más adelante necesitas <a href="/servicios/mantenimiento-web/">mantenimiento</a>, también podemos ayudarte.',
+    aText: 'Tienes 30 días de acompañamiento incluidos después del lanzamiento. Si más adelante necesitas mantenimiento, también podemos ayudarte.',
+  },
+  {
+    q: '¿Seré propietario de mi web?',
+    a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.',
+  },
+  {
+    q: '¿Los precios incluyen IVA?',
+    a: 'No. Todos los precios indicados son sin IVA.',
+  },
+].map((f) => ({ ...f, aText: f.aText ?? f.a }));
+
+const schema = schemaDisenoWebEspana(faqs);
+---
+
+<Layout title={title} description={description} permalink={permalink} robots={robots}>
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
+
+  <main class='es-page'>
+    <!-- 1. HERO -->
+    <section class='es-hero' aria-labelledby='h-hero'>
+      <div class='es-wrap es-hero__inner'>
+        <div class='es-hero__text'>
+          <h1 id='h-hero' class='es-hero__title'>Diseño web para negocios de <span>toda España</span></h1>
+          <p class='es-hero__lede'>
+            Da igual dónde esté tu negocio: trabajamos en remoto y te acompañamos desde la primera idea hasta que tu web
+            está publicada.
+          </p>
+          <div class='es-actions'>
+            <a class='es-btn es-btn--primary' href={presupuesto.href}>
+              {presupuesto.texto}
+              <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'></path></svg>
+            </a>
+            <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z'></path></svg>
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class='es-hero__art'>
+          <ZonaHeroArt />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CÓMO TRABAJAMOS A DISTANCIA -->
+    <section class='es-section es-section--tint' aria-labelledby='h-pasos'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow es-eyebrow--white'>Proceso</span>
+          <h2 id='h-pasos' class='es-h2'>Cómo trabajamos a distancia sin que lo notes</h2>
+          <p class='es-sub'>Todo el proceso es online, con un prototipo para revisar y respuesta en menos de 24 horas.</p>
+        </div>
+        <ol class='es-steps'>
+          {
+            pasos.map((p, i) => (
+              <li class='es-step'>
+                <span class='es-step__num' aria-hidden='true'>{i + 1}</span>
+                <h3 class='es-h3'>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. QUÉ PODEMOS HACER POR TU NEGOCIO -->
+    <section class='es-section' aria-labelledby='h-servicios'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>Servicios</span>
+          <h2 id='h-servicios' class='es-h2'>Qué podemos hacer por tu negocio</h2>
+          <p class='es-sub'>Desde una web sencilla hasta una tienda online con funciones a medida.</p>
+        </div>
+        <ul class='es-services'>
+          {
+            servicios.map((s) => (
+              <li class='es-card'>
+                <div class='es-card__icon'>
+                  <svg width='40' height='40' viewBox='0 0 48 48' aria-hidden='true'>
+                    {s.icono === 'corporativa' && (
+                      <Fragment>
+                        <rect x='5' y='9' width='38' height='30' rx='5' class='f5' />
+                        <path d='M5 14a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v3H5z' class='f4' />
+                        <rect x='10' y='22' width='14' height='12' rx='2' class='fw' />
+                        <rect x='28' y='22' width='10' height='4' rx='2' class='fw' />
+                        <rect x='28' y='29' width='10' height='4' rx='2' class='f2' />
+                      </Fragment>
+                    )}
+                    {s.icono === 'landing' && (
+                      <Fragment>
+                        <rect x='11' y='4' width='26' height='40' rx='6' class='f5' />
+                        <rect x='16' y='10' width='16' height='5' rx='2.5' class='fw' />
+                        <rect x='16' y='19' width='16' height='3' rx='1.5' class='f2' />
+                        <rect x='16' y='25' width='11' height='3' rx='1.5' class='f2' />
+                        <rect x='16' y='32' width='16' height='7' rx='3.5' class='f4' />
+                      </Fragment>
+                    )}
+                    {s.icono === 'rediseno' && (
+                      <Fragment>
+                        <rect x='4' y='8' width='30' height='24' rx='5' class='f5' />
+                        <path d='M4 13a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v2H4z' class='f4' />
+                        <rect x='9' y='20' width='10' height='7' rx='2' class='fw' />
+                        <circle cx='35' cy='33' r='11' class='f4' />
+                        <path d='M40 30.5A5.5 5.5 0 0 0 30 31M30 35.5A5.5 5.5 0 0 0 40 35' fill='none' stroke='#fff' stroke-width='2.4' stroke-linecap='round' />
+                        <path d='M40.5 27.5v4h-4M29.5 38.5v-4h4' fill='none' stroke='#fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' />
+                      </Fragment>
+                    )}
+                    {s.icono === 'tienda' && (
+                      <Fragment>
+                        <path d='M8 17h32l-2.4 25H10.4z' class='f5' />
+                        <path d='M16 17v-3a8 8 0 0 1 16 0v3' fill='none' class='s4' stroke-width='4' stroke-linecap='round' />
+                        <rect x='18' y='26' width='12' height='9' rx='2.5' class='fw' />
+                      </Fragment>
+                    )}
+                    {s.icono === 'multilingue' && (
+                      <Fragment>
+                        <circle cx='22' cy='26' r='17' class='f5' />
+                        <ellipse cx='22' cy='26' rx='7' ry='17' fill='none' stroke='#fff' stroke-width='2' />
+                        <path d='M5 26h34M8 17h28M8 35h28' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' />
+                        <rect x='28' y='4' width='17' height='12' rx='5' class='f4' />
+                        <path d='M33 15l-1 5 5-5z' class='f4' />
+                        <circle cx='33' cy='10' r='1.6' class='fw' />
+                        <circle cx='36.5' cy='10' r='1.6' class='fw' />
+                        <circle cx='40' cy='10' r='1.6' class='fw' />
+                      </Fragment>
+                    )}
+                    {s.icono === 'reservas' && (
+                      <Fragment>
+                        <rect x='6' y='10' width='36' height='32' rx='6' class='f5' />
+                        <path d='M6 17a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v3H6z' class='f4' />
+                        <rect x='14' y='5' width='4' height='10' rx='2' class='fd' />
+                        <rect x='30' y='5' width='4' height='10' rx='2' class='fd' />
+                        <circle cx='16' cy='28' r='2.4' class='fw' />
+                        <circle cx='24' cy='28' r='2.4' class='fw' />
+                        <circle cx='32' cy='28' r='2.4' class='fw' />
+                        <circle cx='16' cy='36' r='2.4' class='fw' />
+                        <circle cx='24' cy='36' r='2.4' class='f2' />
+                      </Fragment>
+                    )}
+                    {s.icono === 'accesibilidad' && (
+                      <Fragment>
+                        <circle cx='24' cy='24' r='20' class='f5' />
+                        <circle cx='24' cy='14' r='3.2' class='fw' />
+                        <path d='M14 20.5h20M24 20.5V29M24 29l-5 8M24 29l5 8' fill='none' stroke='#fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' />
+                      </Fragment>
+                    )}
+                    {s.icono === 'carta' && (
+                      <Fragment>
+                        <rect x='12' y='4' width='24' height='40' rx='6' class='f5' />
+                        <rect x='16' y='10' width='16' height='26' rx='3' class='fw' />
+                        <circle cx='24' cy='21' r='5.5' class='f4' />
+                        <circle cx='24' cy='21' r='2.4' class='f1' />
+                        <rect x='19' y='29' width='10' height='3' rx='1.5' class='f2' />
+                        <circle cx='24' cy='40' r='1.5' class='f2' />
+                      </Fragment>
+                    )}
+                  </svg>
+                </div>
+                <h3 class='es-h3'>{s.titulo}</h3>
+                <p>{s.texto}</p>
+                <a class='es-card__link' href={s.href}>
+                  Ver {s.titulo.toLowerCase()}<span aria-hidden='true'> →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. PRECIOS CLAROS -->
+    <section id='precios' class='es-section es-section--tint' aria-labelledby='h-precios'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow es-eyebrow--white'>Precios</span>
+          <h2 id='h-precios' class='es-h2'>Precios claros</h2>
+          <p class='es-sub'>
+            Todos los planes incluyen diseño responsive, configuración inicial y soporte durante el primer mes.
+          </p>
+        </div>
+      </div>
+      <PricingPlans />
+      <div class='es-wrap es-center'>
+        <p class='es-note'>¿No sabes cuál encaja contigo? Cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <a class='es-btn es-btn--primary' href={presupuesto.href}>
+          {presupuesto.texto}
+          <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'></path></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. TU WEB ES TUYA -->
+    <section class='es-section' aria-labelledby='h-tuya'>
+      <div class='es-wrap'>
+        <div class='es-owned'>
+          <div class='es-owned__text'>
+            <h2 id='h-tuya' class='es-h2'>Tu web es tuya</h2>
+            <p class='es-owned__lede'>
+              La web que construimos es de tu negocio, sin licencias que pagar y sin contratos de permanencia.
+            </p>
+            <ul class='es-owned__list'>
+              {
+                ventajas.map((v) => (
+                  <li>
+                    <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
+                      <circle cx='16' cy='16' r='16' class='fl' />
+                      <path d='M9.5 16.5l4.5 4.5 8.5-9.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='sd' />
+                    </svg>
+                    <div>
+                      <p class='es-owned__item-title'>{v.titulo}</p>
+                      <p>{v.texto}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class='es-owned__art'>
+            <svg viewBox='0 0 420 320' width='100%' role='img' aria-label='Una web y una llave: la web es tuya'>
+              <circle cx='210' cy='160' r='150' fill='#fff' fill-opacity='.07'></circle>
+              <rect x='76' y='82' width='256' height='184' rx='20' class='f4'></rect>
+              <rect x='64' y='70' width='256' height='184' rx='20' class='fw'></rect>
+              <path d='M64 90a20 20 0 0 1 20-20h216a20 20 0 0 1 20 20v18H64z' class='f5'></path>
+              <circle cx='86' cy='89' r='4.5' class='fw'></circle>
+              <circle cx='102' cy='89' r='4.5' class='fw' fill-opacity='.7'></circle>
+              <circle cx='118' cy='89' r='4.5' class='fw' fill-opacity='.45'></circle>
+              <rect x='92' y='128' width='110' height='12' rx='6' class='f5'></rect>
+              <rect x='92' y='148' width='80' height='12' rx='6' class='f5'></rect>
+              <rect x='92' y='172' width='104' height='7' rx='3.5' class='f2'></rect>
+              <rect x='92' y='186' width='90' height='7' rx='3.5' class='f2'></rect>
+              <rect x='222' y='124' width='76' height='66' rx='12' class='f1'></rect>
+              <circle cx='246' cy='146' r='9' class='f4'></circle>
+              <path d='M222 190v-14c14-12 26-8 36-2 14 8 26 4 40-6v22z' class='f3'></path>
+              <circle cx='100' cy='226' r='22' class='f5'></circle>
+              <path d='M90 226l8 8 14-16' fill='none' stroke='#fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'></path>
+              <g transform='translate(266 210) rotate(18)'>
+                <circle r='30' fill='none' stroke-width='14' class='sl'></circle>
+                <rect x='28' y='-7' width='108' height='14' rx='7' class='fl'></rect>
+                <rect x='96' y='6' width='14' height='22' rx='5' class='fl'></rect>
+                <rect x='118' y='6' width='14' height='15' rx='5' class='fl'></rect>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESEÑAS DE GOOGLE -->
+    {
+      resenas.length > 0 && (
+        <section class='es-section es-section--tint' aria-labelledby='h-resenas'>
+          <div class='es-wrap'>
+            <div class='es-head'>
+              <span class='es-eyebrow es-eyebrow--white'>Opiniones</span>
+              <h2 id='h-resenas' class='es-h2'>Lo que dicen quienes ya han confiado en AstracodeLAB</h2>
+            </div>
+            <ul class='es-reviews'>
+              {resenas.slice(0, 3).map((r) => (
+                <li class='es-review'>
+                  <div class='es-review__head'>
+                    <div class='es-review__avatar' aria-hidden='true'>
+                      <svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke-linecap='round' class='sa'>
+                        <circle cx='12' cy='8.5' r='3.5' />
+                        <path d='M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6' />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class='es-review__name'>{r.nombre}</p>
+                      {r.fecha && <p class='es-review__date'>{r.fecha}</p>}
+                    </div>
+                  </div>
+                  {r.rating && (
+                    <p class='es-review__stars' aria-label={`Valoración: ${r.rating} de 5`}>
+                      <span aria-hidden='true'>{'★'.repeat(Number(r.rating))}</span>
+                    </p>
+                  )}
+                  <blockquote class='es-review__text'>
+                    <p>{r.testimonial}</p>
+                  </blockquote>
+                  <p class='es-review__source'>Reseña de Google</p>
+                </li>
+              ))}
+            </ul>
+            <div class='es-center'>
+              <a class='es-textlink' href={googleReviewsUrl} target='_blank' rel='noopener noreferrer'>
+                Ver todas las reseñas en Google<span aria-hidden='true'> →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 7. PREGUNTAS FRECUENTES -->
+    <section class='es-section' aria-labelledby='h-faq'>
+      <div class='es-wrap es-wrap--narrow'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>FAQ</span>
+          <h2 id='h-faq' class='es-h2'>Preguntas frecuentes</h2>
+        </div>
+        <div class='es-faqs'>
+          {
+            faqs.map((f, i) => (
+              <details class='es-faq' open={i === 0}>
+                <summary>
+                  <h3 class='es-faq__q'>{f.q}</h3>
+                  <span class='es-faq__icon' aria-hidden='true'>
+                    <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                      <path class='es-faq__v' d='M12 5v14' />
+                      <path d='M5 12h14' />
+                    </svg>
+                  </span>
+                </summary>
+                <div class='es-faq__a'>
+                  <p set:html={f.a} />
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LLAMADA A LA ACCIÓN FINAL -->
+    <section class='es-section es-section--flush' aria-labelledby='h-final'>
+      <div class='es-wrap'>
+        <div class='es-final'>
+          <h2 id='h-final' class='es-h2'>Cuéntanos tu proyecto, estés donde estés</h2>
+          <p>Pide tu presupuesto o escríbenos por WhatsApp y empezamos con una primera videollamada.</p>
+          <div class='es-actions es-actions--center'>
+            <a class='es-btn es-btn--white' href={presupuesto.href}>
+              {presupuesto.texto}
+              <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'></path></svg>
+            </a>
+            <a class='es-btn es-btn--outline' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z'></path></svg>
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
