@@ -1,13 +1,16 @@
 ---
+import SchemaBreadcrumb from '../layouts/components/SchemaBreadcrumb.astro';
+import { ciudadesEquipoTexto } from '../data/sitio.js';
 import Layout from '../layouts/Layout.astro';
 import SocialIcons from '../layouts/components/SocialIcons.astro';
 import '../styles/SobreNosotras.scss';
 import keyboard from '../images/keyboard.png';
 import team from '../images/team.png';
+import Breadcrumb from '../layouts/components/Breadcrumb.astro';
 
-const title = 'Sobre Nosotras | AstracodeLAB - Agencia de Diseño Web en España';
+const title = 'Sobre nosotras: estudio de diseño y desarrollo web | AstracodeLAB';
 const description =
-  'Equipo de desarrolladoras en Barcelona, Málaga y Valencia especializado en diseño web profesional. Soluciones digitales a medida con cercanía, rendimiento y experiencia de usuario excepcional.';
+  `Somos un estudio de diseño y desarrollo web con equipo en ${ciudadesEquipoTexto}. Webs a medida, con trato cercano y pensadas para tus clientes.`;
 const permalink = Astro.url.href;
 const robots = 'index, follow';
 
@@ -59,9 +62,11 @@ const steps = [
 ---
 
 <Layout title={title} description={description} permalink={permalink} robots={robots}>
+  <SchemaBreadcrumb items={[{ name: 'Sobre nosotras', path: '/sobre-nosotras/' }]} />
   <main class='about-page'>
     <section class='about-hero'>
       <div class='about-container'>
+        <Breadcrumb items={[{ name: 'Sobre nosotras', path: '/sobre-nosotras/' }]} />
         <div class='about-hero__media'>
           <img src={keyboard.src} alt='Teclado de ordenador sobre una mesa de trabajo' class='about-hero__image' />
           <div class='about-hero__overlay'></div>
@@ -231,7 +236,7 @@ const steps = [
             </p>
           </div>
           <a href='https://calendly.com/astracodelab' target='_blank' rel='noopener noreferrer'>
-            Contacta con nosotras
+            Agenda una llamada gratis
             <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
               <path d='M5 12h14M13 5l7 7-7 7'></path>
             </svg>

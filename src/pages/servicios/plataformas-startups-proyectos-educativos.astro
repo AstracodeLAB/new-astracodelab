@@ -1,457 +1,610 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import HeroSecondary from '../../layouts/components/HeroSecondary.astro';
-import heroImg from '../../images/Startup.svg';
-import TitleSecondary from '../../layouts/components/Titles/TitleSecondary.astro';
-import BenefitsSection from '../../layouts/components/BenefitsSection.astro';
-import QueIncluye from '../../layouts/components/QueIncluye.astro';
-import BannerCta from '../../layouts/components/Banners/BannerCta.astro';
-import FaqsSection from '../../layouts/components/FaqsSection.astro';
+import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
+import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
-import plataformasImg from '../../images/disenioydesarrollo.jpg';
-import desktopImg from '../../images/desktopImg.jpg';
+import Breadcrumb from '../../layouts/components/Breadcrumb.astro';
+import { ciudadesEquipoTexto } from '../../data/sitio.js';
+import { schemaPlataformas } from '../../data/schemas/plataformas-startups.js';
+import steamDesktop from '../../images/mockups/scroll-steam-desktop.webp';
+import steamMobile from '../../images/mockups/scroll-steam-mobile.webp';
+import '../../styles/PaginasLocales.scss';
+import '../../styles/ServicioPagina.scss';
 import '../../styles/plataformas-startups-proyectos-educativos.scss';
-import Subtitle from '../../layouts/components/Titles/Subtitle.astro';
-import SimpleNumber from '../../layouts/components/Timeline/SimpleNumber.astro';
-import PuntosEstrategicos from '../../layouts/components/PuntosEstrategicos.astro';
-import ProjectCaseCarousel from '../../layouts/components/ProjectCaseCarousel.astro';
-import yosoysteam from '../../images/yosoysteam.jpg';
-import admin from '../../images/admin.png';
-import steam1 from '../../images/steam1.png'; 
 
-
-
-const benefits = [
-  {
-    titulo: 'Arquitectura pensada para producto',
-    descripcion:
-      'Una plataforma no se limita a mostrar información: debe soportar flujos, roles, accesos, automatizaciones e integraciones sin romperse cuando el proyecto crece.',
-  },
-  {
-    titulo: 'Escalabilidad desde el inicio',
-    descripcion:
-      'Diseñamos soluciones que permiten lanzar una primera versión funcional sin hipotecar la evolución futura del producto ni acumular deuda técnica innecesaria.',
-  },
-  {
-    titulo: 'Enfoque funcional y estratégico',
-    descripcion:
-      'Antes de desarrollar, analizamos qué necesita hacer la plataforma, quién la usará y qué lógica de negocio debe sostener para que la tecnología responda al modelo real.',
-  },
-  {
-    titulo: 'Experiencia clara para cada perfil',
-    descripcion:
-      'Startups, alumnado, docentes, administración o equipos internos no usan la plataforma del mismo modo. Diseñamos flujos diferenciados para que cada perfil tenga una experiencia coherente.',
-  },
-  {
-    titulo: 'Implementación útil, no solo código',
-    descripcion:
-      'El objetivo final es que tengas una herramienta que puedas enseñar, validar, usar y mejorar con seguridad, no una base técnica difícil de mantener.',
-  },
-];
-
-const faqs = [
-  {
-    titulo: '¿Cuánto cuesta desarrollar una plataforma web para una startup o un proyecto educativo?',
-    contenido:
-      'El coste de una plataforma digital a medida depende del número de funcionalidades, los perfiles de usuario implicados y las integraciones necesarias. La mejor forma de obtener una estimación ajustada es contarnos tu proyecto en una primera llamada sin compromiso.',
-  },
-  {
-    titulo: '¿Qué diferencia hay entre una web corporativa y una plataforma digital?',
-    contenido:
-      'Una web corporativa presenta tu marca, tus servicios y tu información de contacto. Una <b>plataforma digital</b> es un producto funcional: permite a los usuarios registrarse, acceder a contenido o servicios, interactuar y gestionar información. La diferencia no es solo estética, sino de arquitectura técnica, lógica de negocio y complejidad de desarrollo.',
-  },
-  {
-    titulo: '¿Qué es un MVP y tiene sentido para mi proyecto?',
-    contenido:
-      'Un <b>MVP</b> (Minimum Viable Product) es la versión mínima funcional de tu producto digital: incluye las funcionalidades esenciales para que usuarios reales puedan usarlo y darte retroalimentación antes de invertir en el desarrollo completo. Para startups en fase de validación, suele ser la decisión más inteligente. Te ayudamos a definir qué entra en el MVP y qué puede esperar.',
-  },
-  {
-    titulo: '¿Puedo lanzar primero con funcionalidades básicas y añadir más adelante?',
-    contenido:
-      'Sí. Diseñamos la arquitectura de la plataforma pensando en la escalabilidad desde el inicio, para que las funcionalidades nuevas puedan integrarse sin rehacer lo que ya está construido.',
-  },
-  {
-    titulo: '¿Trabajáis con proyectos educativos sin ánimo de lucro o con financiación pública?',
-    contenido:
-      'Sí. Tenemos experiencia trabajando con proyectos educativos de distinta naturaleza, incluyendo proyectos colaborativos entre instituciones. Si tu proyecto tiene una estructura de financiación particular o plazos condicionados por convocatorias, cuéntanoslo en la primera reunión y lo tendremos en cuenta.',
-  },
-  {
-    titulo: '¿Dónde prestáis este servicio?',
-    contenido:
-      'AstracodeLAB tiene equipo en Barcelona, Málaga y Valencia, pero trabajamos con proyectos de toda España. El trabajo en remoto forma parte de cómo operamos.',
-  },
-];
-
-const title = 'Plataformas web para startups y proyectos educativos | AstracodeLAB';
+const title = 'Plataformas web para startups y EdTech | AstracodeLAB';
 const description =
   'Desarrollamos plataformas web y herramientas digitales a medida para startups, proyectos EdTech y academias. Soluciones escalables con enfoque estratégico.';
 const permalink = Astro.url.href;
-const image = 'https://astracodelab.com/og_diseno_web.png';
+const image = 'https://astracodelab.com/og_desarrollo_a_medida.png';
 const robots = 'index, follow';
 
-const yoSoySteamImages = [
-  {
-    src: yosoysteam.src,
-    alt: 'Mockup de interfaz web usado como ejemplo visual del caso de estudio Yo Soy STEAM.',
-  },
-  {
-    src: admin.src,
-    alt: 'Pantalla de referencia visual integrada en la presentación del caso de estudio Yo Soy STEAM.',
-  },
-  {
-    src: steam1.src,
-    alt: 'Pantalla de referencia visual integrada en la presentación del caso de estudio Yo Soy STEAM.',
-  }
-]
+// Igual que en las páginas de zona: mientras no exista la calculadora, los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Cuéntanos tu proyecto' };
+const whatsapp = 'https://wa.me/34623752940';
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Service',
-      name: 'Desarrollo de plataformas web y herramientas digitales para startups y proyectos educativos',
-      description,
-      provider: {
-        '@type': 'Organization',
-        name: 'AstracodeLAB',
-        url: 'https://astracodelab.com',
-      },
-      areaServed: {
-        '@type': 'Country',
-        name: 'Spain',
-      },
-      serviceType: 'Desarrollo de plataformas web a medida',
-      url: permalink,
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.titulo,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.contenido.replace(/<[^>]+>/g, ''),
-        },
-      })),
-    },
-  ],
+// Iconos de línea propios de esta página (mismo trazo que ZonaIcon).
+const iconos = {
+  layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  grow: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M17 4a4 4 0 0 1 0 8M19 14c1.9.9 3 2.8 3 5"/>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
 };
+
+// Web corporativa frente a plataforma web
+const comparativa = [
+  { web: 'Responde a «¿quiénes somos?»', plataforma: 'Responde a «¿cómo funciona esto?»' },
+  {
+    web: 'Presenta tu marca, tus servicios y tu información de contacto',
+    plataforma: 'Permite registrarse, acceder a contenido privado, completar procesos e interactuar',
+  },
+  { web: 'Se centra en el contenido', plataforma: 'Exige arquitectura técnica, lógica de negocio y más desarrollo' },
+];
+
+// Por qué lo abordamos de forma diferente (el schema lo lee de aquí)
+const beneficios = [
+  {
+    icono: 'layers',
+    titulo: 'Arquitectura pensada para producto',
+    texto:
+      'Una plataforma no solo muestra información: tiene que soportar flujos, perfiles, accesos, automatizaciones e integraciones sin romperse cuando el proyecto crece.',
+  },
+  {
+    icono: 'grow',
+    titulo: 'Escalable desde el inicio',
+    texto:
+      'Lanzas una primera versión que funciona sin hipotecar la evolución del producto ni acumular deuda técnica innecesaria.',
+  },
+  {
+    icono: 'target',
+    titulo: 'Enfoque funcional y estratégico',
+    texto:
+      'Antes de desarrollar, analizamos qué tiene que hacer la plataforma, quién la usará y qué lógica de negocio debe sostener, para que la tecnología responda a tu modelo real.',
+  },
+  {
+    icono: 'users',
+    titulo: 'Una experiencia clara para cada perfil',
+    texto:
+      'Startups, alumnado, docentes, administración o equipos internos no usan la plataforma igual. Diseñamos recorridos distintos para que cada perfil tenga una experiencia coherente.',
+  },
+  {
+    icono: 'tool',
+    titulo: 'Una herramienta útil, no solo código',
+    texto: 'El objetivo es que tengas una herramienta que puedas enseñar, validar, usar y mejorar con seguridad, no una base técnica difícil de mantener.',
+  },
+];
+
+// Qué desarrollamos
+const desarrollos = [
+  {
+    titulo: 'Plataformas digitales para startups',
+    texto:
+      'MVP funcionales para probar con usuarios reales, herramientas internas que automatizan procesos y plataformas SaaS con gestión de usuarios, accesos y paneles de administración. Una herramienta que puedes usar, enseñar a inversores y escalar cuando llegue el momento.',
+  },
+  {
+    titulo: 'Plataformas educativas y EdTech',
+    texto:
+      'Plataformas de formación online que gestionan al alumnado, organizan el contenido en itinerarios, controlan el progreso, certifican lo completado y ofrecen una experiencia coherente en cualquier dispositivo.',
+  },
+  {
+    titulo: 'Soluciones EdTech a medida',
+    texto:
+      'Campus virtuales y plataformas de cursos, matriculación y gestión de alumnado, áreas privadas por perfil o nivel, integración con videoconferencia y evaluación, y plataformas para proyectos colaborativos entre varios participantes.',
+  },
+  {
+    titulo: 'Herramientas para academias y centros de formación',
+    texto:
+      'Gestión de alumnado y grupos, calendarios y reservas de clases, áreas privadas con materiales y comunicación entre docentes y alumnado, adaptadas a cómo trabaja tu centro y no al revés.',
+  },
+];
+
+// Proceso en cinco fases (el schema lo lee de aquí)
+const pasos = [
+  {
+    titulo: 'Análisis y definición funcional',
+    texto:
+      'Antes de escribir código, definimos contigo qué debe hacer la plataforma, quién la usará, cómo se relacionan los perfiles y qué integraciones hacen falta. Así dimensionamos bien el proyecto y evitamos sorpresas.',
+  },
+  {
+    titulo: 'Arquitectura y prototipo',
+    texto:
+      'Diseñamos la estructura y creamos un prototipo navegable para validar los flujos principales antes de desarrollarlos. Es el momento de cambiar cosas sin coste.',
+  },
+  {
+    titulo: 'Desarrollo por bloques',
+    texto:
+      'Construimos por bloques y te entregamos versiones parciales que puedes revisar y usar mientras avanzamos. Menos riesgo y más margen para ajustar prioridades.',
+  },
+  {
+    titulo: 'Pruebas y lanzamiento',
+    texto: 'Antes de publicar, probamos rendimiento, seguridad, compatibilidad y accesibilidad. Lanzamos cuando todo funciona como debe.',
+  },
+  {
+    titulo: 'Documentación y soporte',
+    texto:
+      'Te entregamos documentación técnica clara y te acompañamos en los primeros meses tras el lanzamiento. Si el proyecto crece, crecemos contigo.',
+  },
+];
+
+// Por qué AstracodeLAB (bloque oscuro)
+const porque = [
+  {
+    titulo: 'Tecnología sin plantillas',
+    texto: 'No forzamos soluciones estándar: diseñamos a partir del modelo real de tu producto.',
+  },
+  {
+    titulo: 'Análisis antes de proponer',
+    texto: 'Estudiamos tu público, tu lógica de negocio y tus objetivos antes de proponer cualquier arquitectura o tecnología.',
+  },
+  {
+    titulo: 'Contacto directo',
+    texto: 'Te respondemos nosotras, sin intermediarios, desde el primer contacto hasta el soporte tras el lanzamiento.',
+  },
+];
+
+// Caso real: Yo Soy STEAM
+const caso = [
+  {
+    titulo: 'Un proyecto educativo con propósito',
+    texto:
+      'Nació para cerrar la brecha de género en el ámbito STEAM: una plataforma respaldada por el IES Villaverde y el CIPFP Valle de Elda donde las alumnas de FP encuentran su primera oportunidad profesional y las empresas, talento emergente.',
+  },
+  {
+    titulo: 'Diseñada para quienes la usan',
+    texto:
+      'Las empresas exploran perfiles de alumnas, ven sus currículums y publican ofertas; las alumnas filtran las oportunidades que encajan con su perfil. Con más del 50 % del tráfico desde el móvil, priorizamos la velocidad y una navegación fluida, con un panel de gestión para mantenerla al día sin fricción.',
+  },
+  {
+    titulo: 'Preparada para crecer',
+    texto:
+      'Diseñamos la arquitectura pensando en la evolución del proyecto: nuevas empresas, nuevos centros y nuevas funcionalidades pueden incorporarse sin rehacer lo construido.',
+  },
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Cuánto cuesta desarrollar una plataforma web para una startup o un proyecto educativo?',
+    a: 'Depende de las funcionalidades, los perfiles de usuario y las integraciones que necesites. La mejor forma de tener una estimación ajustada es contarnos tu proyecto en una primera llamada, sin coste ni compromiso.',
+  },
+  {
+    q: '¿Qué diferencia hay entre una web corporativa y una plataforma digital?',
+    a: 'Una web corporativa presenta tu marca, tus servicios y tu información de contacto. Una plataforma digital es un producto: los usuarios se registran, acceden a contenido o servicios, interactúan y gestionan información. La diferencia no es solo estética, sino de arquitectura técnica, lógica de negocio y complejidad de desarrollo.',
+  },
+  {
+    q: '¿Qué es un MVP y tiene sentido para mi proyecto?',
+    a: 'Un MVP (producto mínimo viable) es la versión más sencilla de tu producto que ya funciona: lo esencial para que usuarios reales lo usen y te den su opinión antes de invertir en el desarrollo completo. Para una startup que está validando su idea suele ser la decisión más inteligente. Te ayudamos a decidir qué entra en el MVP y qué puede esperar.',
+  },
+  {
+    q: '¿Puedo lanzar primero con lo básico y añadir funcionalidades más adelante?',
+    a: 'Sí. Diseñamos la arquitectura pensando en que crezca, para que las funcionalidades nuevas se integren sin rehacer lo que ya está construido.',
+  },
+  {
+    q: '¿Trabajáis con proyectos educativos sin ánimo de lucro o con financiación pública?',
+    a: 'Sí. Tenemos experiencia con proyectos educativos de distinta naturaleza, también colaborativos entre instituciones. Si tu proyecto tiene una financiación particular o plazos que dependen de convocatorias, cuéntanoslo en la primera reunión y lo tendremos en cuenta.',
+  },
+  {
+    q: '¿Dónde prestáis este servicio?',
+    a: `Tenemos equipo en ${ciudadesEquipoTexto}, pero trabajamos con proyectos de <a href="/diseno-web-espana/">toda España</a>. El trabajo en remoto forma parte de nuestra forma de trabajar.`,
+    aText: `Tenemos equipo en ${ciudadesEquipoTexto}, pero trabajamos con proyectos de toda España. El trabajo en remoto forma parte de nuestra forma de trabajar.`,
+  },
+];
+
+const schema = schemaPlataformas({ description, beneficios, desarrollos, pasos, faqs });
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schema)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <div class='container_main_services'>
-    <HeroSecondary
-      title='Desarrollo digital'
-      subtitle='para startups y proyectos educativos'
-      text='Soluciones funcionales, escalables y pensadas para crecer. Cuando una idea va más allá de tener presencia online, necesita una plataforma. Una web corporativa comunica quién eres; una plataforma digital hace posible lo que quieres construir: un producto, un servicio, una comunidad o una experiencia educativa. En AstracodeLAB desarrollamos soluciones digitales a medida para startups en fase de validación y crecimiento, proyectos EdTech, academias y centros de formación que necesitan tecnología funcional, escalable y bien construida desde el primer día.'
-      image={heroImg}
-      alt='Ilustración de lanzamiento de producto digital para startups y proyectos educativos.'
-    />
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-    <article class='startups'>
-      <TitleSecondary
-        text='¿Cuándo necesitas una plataforma web y no una web corporativa?'
-        description='Una web corporativa responde bien a la pregunta "¿quiénes somos?". Una plataforma web responde a la pregunta "¿cómo funciona esto?". Si tu proyecto requiere que los usuarios se registren, accedan a contenido privado, completen un proceso, interactúen entre ellos o gestionen información en tiempo real, estás hablando de una plataforma, no de una web. Esa distinción técnica tiene un impacto directo en la arquitectura, el desarrollo y el presupuesto. Y es exactamente el tipo de proyecto en el que trabajamos.'
-      />
-      <div class='beneficios'>
-        <BenefitsSection
-          titulo='Por qué AstracodeLAB aborda este tipo de proyecto de forma diferente'
-          benefits={benefits}
-        />
-      </div>
-    </article>
-
-    <QueIncluye
-      title='Qué desarrollamos'
-      intro='En AstracodeLAB desarrollamos plataformas web y herramientas digitales
-a medida para modelos de negocio y contextos formativos que necesitan algo
-más que una página informativa.'
-      paragraphs={[
-        '<b>Plataformas digitales para startups:</b> Desarrollamos MVPs funcionales que permiten iterar con usuarios reales, herramientas internas para automatizar procesos operativos, plataformas SaaS con lógica de usuario, gestión de accesos y paneles de administración. El objetivo no es entregar código: es entregarte una herramienta que puedas usar, mostrar a inversores y escalar cuando llegue el momento.',
-        '<b>Plataformas educativas y herramientas para proyectos EdTech:</b> El sector educativo tiene necesidades tecnológicas muy específicas que las soluciones genéricas no resuelven bien. Una plataforma de formación online necesita gestionar alumnos, organizar contenido en itinerarios de aprendizaje, controlar el progreso, certificar completados y ofrecer una experiencia coherente en cualquier dispositivo.',
-        '<b>Soluciones EdTech a medida:</b> Desarrollamos campus virtuales y plataformas de cursos online a medida, sistemas de matriculación y gestión de alumnos, áreas privadas con acceso diferenciado por perfil o nivel, integraciones con herramientas de videoconferencia y evaluación, y plataformas para proyectos educativos colaborativos que requieren comunicación y gestión de contenido entre múltiples participantes.',
-        '<b>Herramientas digitales para academias y centros de formación:</b> Las academias y centros de formación presencial o semipresencial necesitan digitalizar procesos que hoy resuelven de forma manual o con herramientas que no encajan con su modelo. Desarrollamos soluciones que se adaptan a cómo trabaja tu centro, no al revés: sistemas de gestión de alumnos y grupos, calendarios y herramientas de reserva de clases, áreas privadas para acceso a materiales, herramientas de comunicación entre docentes y alumnado.',
-      ]}
-      image={plataformasImg.src}
-      alt='Pantallas de desarrollo web y arquitectura digital para plataformas de startups y proyectos educativos.'
-    />
-
-    <article class='startups'>
-      <TitleSecondary
-        text='Cómo trabajamos en proyectos avanzados'
-        description='Los proyectos de plataforma tienen una complejidad diferente a la de una web corporativa. Requieren más tiempo de análisis, decisiones técnicas con consecuencias a largo plazo y una comunicación estrecha a lo largo de todo el proceso.'
-      />
-      <article class='beneficios'>
-        <Subtitle text='Nuestro proceso en este tipo de proyectos se estructura en cinco fases' />
-        <SimpleNumber
-          number={1}
-          title='Reunión inicial de análisis
-          y
-          definición
-          funcional'
-          ,
-          text='Antes
-          de
-          escribir
-          una
-          línea
-          de
-          código,
-          definimos
-          contigo
-          qué
-          debe
-          hacer
-          la
-          plataforma,
-          quién
-          la
-          va
-          a
-          usar,
-          cómo
-          se
-          van
-          a
-          relacionar
-          entre
-          sí
-          los
-          diferentes
-          perfiles
-          de
-          usuario
-          y
-          qué
-          integraciones
-          son
-          necesarias.
-          Esta
-          fase
-          nos
-          permite
-          dimensionar
-          el
-          proyecto
-          con
-          precisión
-          y
-          evitar
-          sorpresas
-          a
-          mitad
-          de
-          desarrollo.'
-          ,
-        />
-        <SimpleNumber
-          number={2}
-          title='Arquitectura
-          y
-          prototipo'
-          ,
-          text='Diseñamos
-          la
-          estructura
-          de
-          la
-          plataforma
-          y
-          creamos
-          un
-          prototipo
-          navegable
-          que
-          permite
-          validar
-          los
-          flujos
-          principales
-          antes
-          de
-          desarrollarlos.
-          Es
-          el
-          momento
-          de
-          cambiar
-          cosas
-          sin
-          coste.'
-          ,
-        />
-        <SimpleNumber
-          number={3}
-          title='Desarrollo
-          iterativo'
-          ,
-          text='Construimos
-          por
-          bloques
-          funcionales,
-          entregando
-          versiones
-          parciales
-          que
-          puedes
-          revisar
-          y
-          usar
-          mientras
-          avanzamos.
-          Esto
-          reduce
-          el
-          riesgo
-          y
-          permite
-          ajustar
-          el
-          alcance
-          si
-          cambian
-          las
-          prioridades.'
-          ,
-        />
-        <SimpleNumber
-          number={4}
-          title='Revisión,
-          pruebas
-          y
-          lanzamiento'
-          ,
-          text='Antes
-          de
-          publicar,
-          probamos
-          rendimiento,
-          seguridad,
-          compatibilidad
-          y
-          accesibilidad.
-          Lanzamos
-          cuando
-          todo
-          funciona
-          como
-          debe.'
-          ,
-        />
-        <SimpleNumber
-          number={5}
-          title='Documentación
-          y
-          soporte'
-          ,
-          text='Entregamos
-          documentación
-          técnica
-          clara
-          y
-          te
-          acompañamos
-          en
-          los
-          primeros
-          meses
-          tras
-          el
-          lanzamiento.
-          Si
-          el
-          proyecto
-          crece,
-          también
-          podemos
-          crecer
-          contigo.'
-          ,
-        />
-      </article>
-    </article>
-
-    <PuntosEstrategicos
-      title='Por qué AstracodeLAB para tu proyecto de plataforma'
-      text='Muchos proyectos con potencial real se frenan por dos motivos: presupuestos de gran agencia que no encajan en la fase en la que está el proyecto, o soluciones de bajo coste que generan problemas técnicos que después son caros de resolver. AstracodeLAB ocupa un espacio diferente: la capacidad técnica para construir bien, con la agilidad y el trato directo de un equipo pequeño y comprometido.'
-      subtitle='Cómo trabajamos ese punto intermedio'
-      sections={[
-        {
-          image: desktopImg.src,
-          alt: 'Pantallas de desarrollo web y arquitectura digital para plataformas de startups y proyectos educativos.',
-          items: [
-            {
-              label: 'Tecnología sin plantillas:',
-              description:
-                'No trabajamos con plantillas ni soluciones estándar que forzamos a encajar en cada proyecto. Diseñamos la solución a partir del modelo real del producto.',
-            },
-            {
-              label: 'Análisis antes de proponer:',
-              description:
-                'Analizamos tu usuario, tu lógica de negocio y tus objetivos antes de proponer cualquier arquitectura o stack tecnológico.',
-            },
-            {
-              label: 'Contacto directo:',
-              description:
-                'Respondemos nosotras directamente, sin intermediarios, desde el primer contacto hasta el soporte post-lanzamiento.',
-            },
-          ],
-        },
-      ]}
-    />
-
-    <article class='startups startups--case-study'>
-      <div class='startups__case-layout'>
-        <div class='startups__case-copy'>
-          <TitleSecondary
-            text='Un proyecto real: Yo Soy STEAM'
-            description='yo soy STEAM es un proyecto educativo enfocado en cerrar la brecha de género en el ámbito STEAM, desarrollado en colaboración con el IES Villaverde y el CIPFP Valle de Elda. AstracodeLAB diseñó y desarrolló la plataforma digital completa: arquitectura, front-end, back-end y panel de gestión, creando el espacio donde la misión del proyecto toma forma y conecta alumnas con empresas.'
-          />
-          <div class='startups__case-visual'>
-            <ProjectCaseCarousel images={yoSoySteamImages} regionLabel='Imágenes del caso de estudio Yo Soy STEAM' />
+  <main class='rw'>
+    <div class='es-page'>
+      <!-- 1. HERO, con el esquema de una plataforma -->
+      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+        <div class='es-wrap es-hero__inner'>
+          <div class='es-hero__text'>
+            <Breadcrumb
+              items={[
+                { name: 'Diseño y desarrollo web', path: '/servicios/diseno-web/' },
+                { name: 'Plataformas para startups y proyectos educativos', path: '/servicios/plataformas-startups-proyectos-educativos/' },
+              ]}
+            />
+            <h1 id='h-hero' class='es-hero__title'>Plataformas web para startups y <span>proyectos educativos</span></h1>
+            <p class='es-hero__lede'>
+              Cuando una idea va más allá de tener presencia online, necesita una plataforma: un producto, un servicio, una
+              comunidad o una experiencia educativa. La desarrollamos a medida, funcional y escalable desde el primer día, para
+              startups, proyectos EdTech, academias y centros de formación.
+            </p>
+            <p class='rw-hero__price'><strong>Primera llamada</strong> sin coste ni compromiso</p>
+            <div class='es-actions'>
+              <a class='es-btn es-btn--primary' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+            <ul class='es-pills rw-hero__pills' aria-label='Lo que desarrollamos'>
+              <li><ZonaIcon name='check' size={18} />MVP para validar tu idea</li>
+              <li><ZonaIcon name='check' size={18} />Paneles de administración</li>
+              <li><ZonaIcon name='check' size={18} />Acceso por perfiles</li>
+            </ul>
           </div>
-          <div class='startups__case-points'>
-            <Subtitle text='Qué aporta este caso' />
-            <ul class='startups__case-points-list'>
-              <li class='startups__case-points-item'>
-                <strong>Proyecto educativo con propósito.</strong> Yo Soy STEAM nació para cerrar la brecha de género en el
-                ámbito STEAM: una plataforma respaldada por el IES Villaverde y el CIPFP Valle de Elda donde las alumnas de
-                FP encuentran su primera oportunidad profesional y las empresas acceden a talento emergente.
-              </li>
-              <li class='startups__case-points-item'>
-                <strong>Diseñada para quienes la usan.</strong> La plataforma permite a las compañías explorar perfiles de
-                alumnas, visualizar sus currículums y publicar ofertas de trabajo. Las alumnas, por su parte, pueden filtrar
-                y buscar las oportunidades que mejor se ajustan a su perfil e intereses.Con más del 50% del tráfico desde
-                móvil, priorizamos velocidad de carga y navegación fluida en cualquier dispositivo, combinando usabilidad
-                centrada en el usuario con un panel de gestión que permite mantener la plataforma actualizada sin fricción
-                y un diseño visual, atractivo y coherente con la identidad del proyecto.
-              </li>
-              <li class='startups__case-points-item'>
-                <strong>Base para crecimiento futuro.</strong> AstracodeLAB diseñó la arquitectura de la plataforma pensando
-                en la evolución del proyecto: nuevas empresas, nuevos centros de formación y nuevas funcionalidades pueden
-                incorporarse sin rehacer lo construido, con la misma solidez técnica desde el primer día.
-              </li>
+
+          <div class='rw-hero__art'>
+            <figure class='pl-anatomy'>
+              <svg
+                viewBox='0 0 600 420'
+                role='img'
+                aria-label='Esquema de una plataforma web: acceso de usuarios, perfiles con permisos, panel de administración y módulos que se pueden añadir'>
+                <path d='M574 16q4 14 18 18-14 4-18 18-4-14-18-18 14-4 18-18z' class='fl'></path>
+                <circle cx='590' cy='404' r='6' class='f2'></circle>
+                <!-- ventana -->
+                <rect x='34' y='40' width='440' height='316' rx='22' class='f3'></rect>
+                <rect x='24' y='28' width='440' height='316' rx='22' class='fw'></rect>
+                <path d='M24 50a22 22 0 0 1 22-22h396a22 22 0 0 1 22 22v8H24z' class='f5'></path>
+                <circle cx='46' cy='43' r='4.5' class='fw'></circle>
+                <circle cx='62' cy='43' r='4.5' class='fw' fill-opacity='.7'></circle>
+                <circle cx='78' cy='43' r='4.5' class='fw' fill-opacity='.45'></circle>
+                <rect x='120' y='36' width='160' height='14' rx='7' class='fw' fill-opacity='.28'></rect>
+                <!-- menú lateral del panel -->
+                <path d='M24 58h92v286H46a22 22 0 0 1-22-22z' class='fd'></path>
+                <rect x='34' y='76' width='74' height='22' rx='8' class='fl'></rect>
+                <rect x='44' y='84' width='46' height='6' rx='3' class='fd'></rect>
+                {[110, 132, 154, 176, 198].map((y) => <rect x='44' y={y} width='54' height='6' rx='3' class='fw' fill-opacity='.35' />)}
+                <!-- cabecera del panel -->
+                <rect x='134' y='72' width='150' height='20' rx='10' class='f1'></rect>
+                <circle cx='436' cy='82' r='10' class='f4'></circle>
+                <!-- tarjetas -->
+                {
+                  [134, 242, 350].map((x, i) => (
+                    <Fragment>
+                      <rect x={x} y='106' width='98' height='70' rx='12' class='f1' />
+                      {i === 2 ? (
+                        [0, 1, 2, 3].map((b) => <rect x={x + 16 + b * 18} y={150 - b * 8} width='10' height={14 + b * 8} rx='3' class='f5' />)
+                      ) : (
+                        <Fragment>
+                          <circle cx={x + 20} cy='126' r='8' class='f4' />
+                          <rect x={x + 14} y='144' width='60' height='8' rx='4' class='f5' />
+                          <rect x={x + 14} y='158' width='40' height='5' rx='2.5' class='f3' />
+                        </Fragment>
+                      )}
+                    </Fragment>
+                  ))
+                }
+                <!-- usuarios con su perfil -->
+                <rect x='134' y='190' width='314' height='140' rx='12' class='f1' fill-opacity='.5'></rect>
+                {
+                  [
+                    { y: 204, rol: 'fl' },
+                    { y: 234, rol: 'f4' },
+                    { y: 264, rol: 'f2' },
+                    { y: 294, rol: 'fl' },
+                  ].map((u) => (
+                    <Fragment>
+                      <circle cx='154' cy={u.y + 10} r='9' class='f3' />
+                      <rect x='172' y={u.y + 6} width='90' height='8' rx='4' class='f5' />
+                      <rect x='336' y={u.y + 2} width='60' height='16' rx='8' class={u.rol} />
+                      <rect x='412' y={u.y + 8} width='20' height='4' rx='2' class='f3' />
+                    </Fragment>
+                  ))
+                }
+                <!-- acceso -->
+                <rect x='8' y='344' width='190' height='68' rx='16' class='f2'></rect>
+                <rect x='4' y='340' width='190' height='68' rx='16' class='fw'></rect>
+                <circle cx='30' cy='374' r='13' class='fl'></circle>
+                <path d='M25 372v-3a5 5 0 0 1 10 0v3M23 372h14v9H23z' fill='none' class='sd' stroke-width='2' stroke-linejoin='round'></path>
+                <rect x='52' y='358' width='120' height='12' rx='6' class='f1'></rect>
+                <rect x='52' y='376' width='120' height='12' rx='6' class='f1'></rect>
+                <rect x='52' y='393' width='60' height='9' rx='4.5' class='f5'></rect>
+                <!-- módulos que se añaden -->
+                <rect x='482' y='158' width='118' height='118' rx='16' class='f2'></rect>
+                <rect x='478' y='154' width='118' height='118' rx='16' class='fw'></rect>
+                <rect x='494' y='170' width='40' height='40' rx='10' class='f4'></rect>
+                <rect x='540' y='170' width='40' height='40' rx='10' class='f1'></rect>
+                <rect x='494' y='216' width='40' height='40' rx='10' class='fl'></rect>
+                <rect x='541' y='217' width='38' height='38' rx='10' fill='none' class='s4' stroke-width='2' stroke-dasharray='4 4'></rect>
+                <path d='M560 228v16M552 236h16' fill='none' class='sa' stroke-width='2.6' stroke-linecap='round'></path>
+                <!-- números de la leyenda -->
+                {
+                  [
+                    { n: 1, x: 194, y: 342 },
+                    { n: 2, x: 404, y: 196 },
+                    { n: 3, x: 116, y: 64 },
+                    { n: 4, x: 596, y: 156 },
+                  ].map((m) => (
+                    <Fragment>
+                      <circle cx={m.x} cy={m.y} r='13' class='f5' stroke='#fff' stroke-width='3' />
+                      <text x={m.x} y={m.y} dy='.35em' text-anchor='middle'>
+                        {m.n}
+                      </text>
+                    </Fragment>
+                  ))
+                }
+              </svg>
+              <figcaption>
+                <ol class='pl-anatomy__legend'>
+                  <li><span class='pl-anatomy__num' aria-hidden='true'>1</span>Registro y acceso</li>
+                  <li><span class='pl-anatomy__num' aria-hidden='true'>2</span>Perfiles con sus permisos</li>
+                  <li><span class='pl-anatomy__num' aria-hidden='true'>3</span>Panel de administración</li>
+                  <li><span class='pl-anatomy__num' aria-hidden='true'>4</span>Crece por módulos</li>
+                </ol>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ¿WEB O PLATAFORMA? -->
+      <section class='es-section' aria-labelledby='h-cuando'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>¿Web o plataforma?</span>
+            <h2 id='h-cuando' class='es-h2'>¿Cuándo necesitas una plataforma web y no una web corporativa?</h2>
+            <p class='es-sub'>
+              Si tus usuarios tienen que registrarse, acceder a contenido privado, completar un proceso, interactuar entre
+              ellos o gestionar información en tiempo real, necesitas una plataforma. Y esa diferencia cambia la arquitectura,
+              el desarrollo y el presupuesto.
+            </p>
+          </div>
+          <table class='rw-vs'>
+            <caption>Diferencias entre una web corporativa y una plataforma web</caption>
+            <thead>
+              <tr>
+                <th scope='col'>Web corporativa</th>
+                <th scope='col'>Plataforma web</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                comparativa.map((c) => (
+                  <tr>
+                    <td>
+                      <span class='rw-vs__cell'>
+                        <span class='rw-vs__mark rw-vs__mark--dot' aria-hidden='true' />
+                        {c.web}
+                      </span>
+                    </td>
+                    <td>
+                      <span class='rw-vs__cell'>
+                        <span class='rw-vs__mark rw-vs__mark--si' aria-hidden='true'>
+                          <ZonaIcon name='check' size={14} />
+                        </span>
+                        {c.plataforma}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <p class='pl-note'>
+            ¿Solo necesitas presentar tu negocio? Mira nuestra <a href='/servicios/web-corporativa/'>web corporativa</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. QUÉ DESARROLLAMOS: lista con marcas en dos columnas -->
+      <section class='es-section es-section--tint' aria-labelledby='h-desarrollamos'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Qué desarrollamos</span>
+            <h2 id='h-desarrollamos' class='es-h2'>Qué desarrollamos</h2>
+            <p class='es-sub'>
+              Plataformas web y herramientas digitales a medida para modelos de negocio y proyectos formativos que necesitan
+              algo más que una página informativa.
+            </p>
+          </div>
+          <ul class='rw-checks'>
+            {
+              desarrollos.map((d) => (
+                <li>
+                  <span class='rw-checks__mark' aria-hidden='true'>
+                    <ZonaIcon name='check' size={16} />
+                  </span>
+                  <div>
+                    <h3 class='rw-checks__title'>{d.titulo}</h3>
+                    <p>{d.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. CÓMO LO ABORDAMOS: columnas con líneas -->
+      <section class='es-section' aria-labelledby='h-porque'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Nuestro enfoque</span>
+            <h2 id='h-porque' class='es-h2'>Por qué abordamos este tipo de proyecto de forma diferente</h2>
+          </div>
+          <ul class='rw-keeps rw-keeps--filas'>
+            {
+              beneficios.map((b) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[b.icono]} />
+                  <h3 class='rw-keep__title'>{b.titulo}</h3>
+                  <p>{b.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. PROCESO EN CINCO FASES -->
+      <section class='es-section es-section--tint' aria-labelledby='h-proceso'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Proceso</span>
+            <h2 id='h-proceso' class='es-h2'>Cómo trabajamos en proyectos de plataforma</h2>
+            <p class='es-sub'>
+              Necesitan más análisis, decisiones técnicas con consecuencias a largo plazo y una comunicación estrecha durante
+              todo el proceso. Por eso lo organizamos en cinco fases:
+            </p>
+          </div>
+          <ol class='rw-steps'>
+            {
+              pasos.map((p, i) => (
+                <li class='es-step rw-step'>
+                  <span class='es-step__num' aria-hidden='true'>
+                    {i + 1}
+                  </span>
+                  <h3 class='rw-step__title'>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. POR QUÉ ASTRACODELAB: bloque oscuro -->
+      <section class='es-section' aria-labelledby='h-astracodelab'>
+        <div class='es-wrap'>
+          <div class='es-team'>
+            <div class='es-team__text'>
+              <span class='es-team__eyebrow'>Por qué AstracodeLAB</span>
+              <h2 id='h-astracodelab' class='es-h2'>El punto intermedio que tu proyecto necesita</h2>
+              <p>
+                Muchos proyectos con potencial se frenan por presupuestos de gran agencia que no encajan en su fase, o por
+                soluciones baratas que generan problemas técnicos caros de resolver. Nosotras ofrecemos la capacidad técnica
+                para construir bien, con la agilidad y el trato directo de un equipo pequeño y comprometido.
+              </p>
+            </div>
+            <ul class='es-team__list'>
+              {
+                porque.map((p) => (
+                  <li>
+                    <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
+                      <circle cx='16' cy='16' r='16' class='fl' />
+                      <path d='M9.5 16.5l4.5 4.5 8.5-9.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='sd' />
+                    </svg>
+                    <div>
+                      <p class='es-team__item-title'>{p.titulo}</p>
+                      <p>{p.texto}</p>
+                    </div>
+                  </li>
+                ))
+              }
             </ul>
           </div>
         </div>
-      </div>
-    </article>
+      </section>
 
-    <BannerCta
-      titulo='¿Tienes un proyecto de plataforma en mente?'
-      descripcion='Cuéntanoslo. Hacemos una primera llamada sin coste para entender tu idea, valorar el alcance y orientarte sobre el mejor punto de partida, sin compromisos y sin tecnicismos innecesarios.'
-      texto='Agendar llamada →'
-    />
+      <!-- 7. CASO REAL: YO SOY STEAM -->
+      <section class='es-section es-section--tint pl-case' aria-labelledby='h-caso'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Caso real</span>
+            <h2 id='h-caso' class='es-h2'>Un proyecto real: Yo Soy STEAM</h2>
+            <p class='es-sub'>
+              Diseñamos y desarrollamos la plataforma completa: arquitectura, front-end, back-end y panel de gestión, el
+              espacio donde el proyecto conecta a alumnas con empresas.
+            </p>
+          </div>
+          <ul class='es-projects'>
+            <li class='es-project'>
+              <div class='es-project__media'>
+                <div class='es-device'>
+                  <div class='es-device__laptop'>
+                    <div class='es-device__bar' aria-hidden='true'>
+                      <span class='es-device__dot'></span>
+                      <span class='es-device__dot'></span>
+                      <span class='es-device__dot'></span>
+                      <span class='es-device__url'>yosoysteam.es</span>
+                    </div>
+                    <div class='es-device__screen'>
+                      <Image src={steamDesktop} alt='Plataforma Yo Soy STEAM vista en un ordenador' width={900} loading='lazy' />
+                    </div>
+                  </div>
+                  <div class='es-device__base' aria-hidden='true'></div>
+                  <div class='es-device__phone'>
+                    <div class='es-device__phone-screen'>
+                      <Image src={steamMobile} alt='Plataforma Yo Soy STEAM vista en un móvil' width={240} loading='lazy' />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class='es-project__info'>
+                <span class='es-project__meta'>Plataforma web · Educación</span>
+                <h3 class='es-project__title'>Yo Soy STEAM</h3>
+                <p class='es-project__desc'>
+                  Un proyecto educativo para cerrar la brecha de género en el ámbito STEAM, desarrollado en colaboración con el
+                  IES Villaverde y el CIPFP Valle de Elda.
+                </p>
+                <ul class='es-project__tags' aria-label='Qué hicimos'>
+                  <li>Arquitectura</li>
+                  <li>Front-end</li>
+                  <li>Back-end</li>
+                  <li>Panel de gestión</li>
+                </ul>
+                <a class='es-btn es-btn--secondary' href='https://yosoysteam.es' target='_blank' rel='noopener noreferrer'>
+                  Visitar yosoysteam.es
+                  <ZonaIcon name='arrow' size={18} />
+                </a>
+              </div>
+            </li>
+          </ul>
+          <ul class='rw-keeps pl-case-points'>
+            {
+              caso.map((c) => (
+                <li class='rw-keep'>
+                  <h3 class='rw-keep__title'>{c.titulo}</h3>
+                  <p>{c.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
 
-    <section class='preguntas'>
-      <FaqsSection
-        titulo='Preguntas frecuentes sobre desarrollo de plataformas digitales'
-        description='Esta sección está estructurada en formato FAQ para responder dudas habituales sobre plataformas para startups, proyectos EdTech, academias y centros de formación.'
-        faqs={faqs}
+      <!-- 8. PREGUNTAS FRECUENTES -->
+      <section class='es-section' aria-labelledby='h-faq'>
+        <div class='es-wrap es-wrap--narrow'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>FAQ</span>
+            <h2 id='h-faq' class='es-h2'>Preguntas frecuentes sobre desarrollo de plataformas digitales</h2>
+            <p class='es-sub'>Dudas habituales sobre plataformas para startups, proyectos EdTech, academias y centros de formación.</p>
+          </div>
+          <div class='es-faqs'>
+            {
+              faqs.map((f, i) => (
+                <details class='es-faq' open={i === 0}>
+                  <summary>
+                    <h3 class='es-faq__q'>{f.q}</h3>
+                    <span class='es-faq__icon' aria-hidden='true'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                        <path class='es-faq__v' d='M12 5v14' />
+                        <path d='M5 12h14' />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class='es-faq__a'>
+                    <p set:html={f.a} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. LLAMADA FINAL -->
+      <ZonaComun
+        bloque='cta'
+        titulo='¿Tienes un proyecto de plataforma en mente?'
+        texto='Cuéntanoslo. Hacemos una primera llamada sin coste para entender tu idea, valorar el alcance y orientarte sobre el mejor punto de partida, sin compromiso y sin tecnicismos.'
+        presupuesto={presupuesto}
       />
-    </section>
+    </div>
+
+    <!-- 10. CONTACTO -->
     <Contact />
-  </div>
+  </main>
 </Layout>

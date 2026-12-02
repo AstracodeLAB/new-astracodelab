@@ -1,88 +1,470 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import '../../styles/web-corporativa.scss';
-import HeroSecondary from '../../layouts/components/HeroSecondary.astro';
-import HeroWebCorporativa from '../../images/HeroWebCorporativa.svg';
-import TitleSecondary from '../../layouts/components/Titles/TitleSecondary.astro';
-import BenefitsSection from '../../layouts/components/BenefitsSection.astro';
-import Estrategia from '../../layouts/components/Estrategia.astro';
-import Conector from '../../layouts/components/Conector.astro';
-import QueIncluye from '../../layouts/components/QueIncluye.astro';
-import FaqsSection from '../../layouts/components/FaqsSection.astro';
+import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
+import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
-import { faqsWebCorporate } from '../../layouts/components/accordeon/Faqs.js';
-import BannerCta from '../../layouts/components/Banners/BannerCta.astro';
-import webCorporativa from '../../images/web-corporativa3.jpg';
+import Breadcrumb from '../../layouts/components/Breadcrumb.astro';
+import { planes, eur, listaIncluidos } from '../../data/precios.js';
 import { schemaWebCorporativa } from '../../data/schemas/web-corporativa.js';
+import '../../styles/PaginasLocales.scss';
+import '../../styles/ServicioPagina.scss';
+import '../../styles/web-corporativa.scss';
 
-const title = 'Diseño de Web Corporativa Profesional | Presencia Digital para Empresas';
-const description =
-  'Web corporativa profesional a medida: diseño exclusivo, estructura optimizada, responsive, integración de funcionalidades y soporte post-lanzamiento. Refuerza tu presencia digital.';
+const precio = eur(planes.impulso.precio);
+const paginas = planes.impulso.paginasIncluidas;
+// "Accesibilidad, SEO técnico y ficha de Google" → empieza en minúscula para ir en mitad de una frase
+const incluidos = listaIncluidos(planes.impulso).replace(/^./, (c) => c.toLowerCase());
+
+const title = 'Diseño de web corporativa profesional | AstracodeLAB';
+const description = `Web corporativa a medida para tu empresa: diseño exclusivo, hasta ${paginas} páginas, adaptada al móvil y con accesibilidad y SEO técnico incluidos. Desde ${precio} + IVA.`;
 const permalink = Astro.url.href;
-const image ='https://astracodelab.com/og_web_corporativa.png';
+const image = 'https://astracodelab.com/og_web_corporativa.png';
 const robots = 'index, follow';
+
+// Igual que en las páginas de zona: mientras no exista la calculadora, los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+// Iconos de línea propios de esta página (mismo trazo que ZonaIcon).
+const iconos = {
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  grow: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M17 4a4 4 0 0 1 0 8M19 14c1.9.9 3 2.8 3 5"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+
+// Ejemplo de estructura para el mapa del hero (hasta 6 páginas en el plan Impulso Web)
+const mapa = [
+  { lado: 'izq', y: 66, icono: 'grid', texto: 'Servicios' },
+  { lado: 'izq', y: 200, icono: 'users', texto: 'Nosotros' },
+  { lado: 'izq', y: 334, icono: 'briefcase', texto: 'Proyectos' },
+  { lado: 'der', y: 66, icono: 'star', texto: 'Opiniones' },
+  { lado: 'der', y: 200, icono: 'help', texto: 'Preguntas' },
+  { lado: 'der', y: 334, icono: 'mail', texto: 'Contacto' },
+];
+
+// Por qué una web corporativa (el schema lo lee de aquí)
+const beneficios = [
+  {
+    icono: 'shield',
+    titulo: 'Refuerza la credibilidad y la confianza',
+    texto:
+      'Una web profesional transmite seriedad, estabilidad y confianza. Tus clientes buscan información antes de decidir, y una web bien estructurada y cuidada es sinónimo de profesionalidad.',
+  },
+  {
+    icono: 'grow',
+    titulo: 'Genera oportunidades de negocio',
+    texto:
+      'No es un simple catálogo: guía a cada visita hacia una acción, como pedir presupuesto, llamar, suscribirse a tu newsletter o descargar un recurso.',
+  },
+  {
+    icono: 'chat',
+    titulo: 'Atiende mejor a tus clientes',
+    texto:
+      'Puedes integrar preguntas frecuentes, formularios de contacto u otras herramientas de soporte que mejoran la experiencia y te ahorran tiempo en consultas.',
+  },
+];
+
+// Web corporativa y redes sociales
+const web = [
+  {
+    titulo: 'Autonomía y control',
+    texto:
+      'En tu web decides tú la estructura, el estilo y el mensaje, sin depender de los cambios de algoritmo ni de las limitaciones de otras plataformas. Es tu espacio y tus reglas.',
+  },
+  {
+    titulo: 'La base de tu SEO',
+    texto:
+      'Google valora la información detallada y bien estructurada sobre tus servicios, tus casos de éxito y tus datos de contacto. Una web bien optimizada es clave para aparecer cuando te buscan.',
+  },
+  {
+    titulo: 'Credibilidad inmediata',
+    texto: 'Un dominio propio y una web cuidada transmiten profesionalidad, estabilidad y seriedad desde el primer momento.',
+  },
+  {
+    titulo: 'Análisis y datos propios',
+    texto: 'Accedes a tus propias métricas de visitas y de comportamiento, para tomar decisiones con datos y ajustar tu estrategia.',
+  },
+];
+
+const redes = [
+  {
+    titulo: 'Interacción inmediata',
+    texto:
+      'Instagram, LinkedIn o Facebook son perfectas para hablar en tiempo real, resolver dudas, crear comunidad y compartir contenido que humaniza tu marca.',
+  },
+  {
+    titulo: 'Alcance',
+    texto: 'Tienen mucho potencial para campañas de publicidad y para que tu contenido llegue a mucha gente.',
+  },
+  {
+    titulo: 'Tráfico hacia tu web',
+    texto: 'Cada publicación puede llevar un enlace a tu web, donde amplías la información y muestras tus servicios en detalle.',
+  },
+];
+
+// Qué incluye
+const incluye = [
+  { titulo: 'Diseño exclusivo y personalizado', texto: 'Tu web reflejará la esencia de tu marca con un diseño único, sin plantillas.' },
+  {
+    titulo: 'Estructura optimizada',
+    texto: 'Navegación intuitiva y contenidos organizados pensando en tus visitas y en los buscadores.',
+  },
+  { titulo: 'Adaptada a todos los dispositivos', texto: 'Se ve y funciona bien en ordenadores, tablets y móviles.' },
+  { titulo: 'Funcionalidades clave', texto: 'Formularios de contacto, mapas interactivos y lo que necesite tu negocio.' },
+  {
+    titulo: 'Soporte tras el lanzamiento',
+    texto:
+      'Te acompañamos durante el primer mes después de publicar la web. Y si quieres olvidarte de la parte técnica, tenemos planes de mantenimiento continuo.',
+  },
+];
+
+// Lo que trae el plan Impulso Web (mismo contenido que la tarjeta de precios)
+const incluyePrecio = [
+  `Hasta ${paginas} páginas`,
+  'Adaptada a todos los dispositivos',
+  'Activación o migración de dominio',
+  `${listaIncluidos(planes.impulso)} incluidos`,
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Qué diferencia hay entre una web corporativa y una landing page?',
+    a: `Una web corporativa presenta todo tu negocio en varias páginas (hasta ${paginas} en el plan Impulso Web). Una <a href="/servicios/landing-page/">landing page</a> es una sola página con un único objetivo, pensada sobre todo para campañas de marketing.`,
+    aText: `Una web corporativa presenta todo tu negocio en varias páginas (hasta ${paginas} en el plan Impulso Web). Una landing page es una sola página con un único objetivo, pensada sobre todo para campañas de marketing.`,
+  },
+  {
+    q: '¿Cuánto cuesta una web corporativa?',
+    a: `Nuestro plan Impulso Web parte de ${precio} + IVA e incluye hasta ${paginas} páginas, con ${incluidos} incluidos.`,
+  },
+  {
+    q: '¿La web estará adaptada a móviles y tablets?',
+    a: 'Sí. Todas nuestras webs corporativas tienen diseño responsive: se ven y funcionan bien en ordenadores, tablets y móviles, algo que también ayuda a tu posicionamiento.',
+  },
+  {
+    q: '¿El servicio incluye dominio y hosting?',
+    a: 'Sí, incluye la configuración inicial de tu dominio y tu hosting. Si ya tienes dominio, nos ocupamos de migrarlo; si necesitas uno nuevo, te asesoramos y lo registramos a tu nombre. Tu web se aloja en servidores optimizados para que cargue rápido, sin que tengas que buscar proveedores ni encargarte de la parte técnica. Más información en <a href="/servicios/hosting-dominio/">hosting y dominio</a>.',
+    aText:
+      'Sí, incluye la configuración inicial de tu dominio y tu hosting. Si ya tienes dominio, nos ocupamos de migrarlo; si necesitas uno nuevo, te asesoramos y lo registramos a tu nombre. Tu web se aloja en servidores optimizados para que cargue rápido, sin que tengas que buscar proveedores ni encargarte de la parte técnica.',
+  },
+  {
+    q: '¿Qué pasa si necesito soporte después del lanzamiento?',
+    a: 'Tienes un mes de soporte gratuito tras el lanzamiento y, si quieres, <a href="/servicios/mantenimiento-web/">planes de mantenimiento continuo</a> para que tu web esté siempre actualizada y funcionando bien.',
+    aText:
+      'Tienes un mes de soporte gratuito tras el lanzamiento y, si quieres, planes de mantenimiento continuo para que tu web esté siempre actualizada y funcionando bien.',
+  },
+  {
+    q: '¿Por qué es tan importante el mantenimiento web?',
+    a: 'Piensa en tu web como en tu coche: si no le haces revisiones, tarde o temprano falla o no rinde como debería. Con un plan de mantenimiento, tu web está siempre segura, actualizada y funcionando a pleno rendimiento.',
+  },
+  {
+    q: '¿Podéis integrar funcionalidades específicas en mi web?',
+    a: 'Sí: formularios personalizados, chat, integración con redes sociales y lo que necesite tu negocio. Mira nuestras <a href="/servicios/funcionalidades-optimizacion-web/">funcionalidades y optimización web</a>.',
+    aText: 'Sí: formularios personalizados, chat, integración con redes sociales y lo que necesite tu negocio.',
+  },
+];
+
+const schema = schemaWebCorporativa({ beneficios, web, redes, incluye, faqs });
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaWebCorporativa)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <div class='container_main_services'>
-    <HeroSecondary
-      title='Web corporativa profesional'
-      subtitle='La base digital para el éxito de tu marca'
-      text='En el panorama empresarial actual, una web corporativa es mucho más que una simple tarjeta de presentación online. Es un pilar fundamental para tener presencia digital, conectar con tu audiencia y generar oportunidades de negocio. En AstracodeLAB, nos especializamos en el diseño y desarrollo de webs corporativas profesionales y a medida que reflejan la esencia de tu marca y comunican tu mensaje con claridad.'
-      image={HeroWebCorporativa}
-      alt='Ilustración conceptual de diseño UI/UX con elementos de interfaz, tipografía, programación y un personaje trabajando en su laptop.'
-    />
-    <section class='why-web-corporativa-section'>
-      <TitleSecondary
-        text='¿Por qué tu empresa necesita una web corporativa profesional y optimizada?'
-        description='En un mercado tan competitivo, la primera impresión de tu web es crucial. Tu web corporativa tiene que ser intuitiva y accesible, pensada específicamente para guiar a tus visitantes hacía la acción que aporte más valor a tu negocio:  ya sea solicitar más información, agendar una llamada o convertir esos servicios que ofreces en oportunidades.'
-      />
-      <BenefitsSection
-        titulo='La importancia de una web corporativa estratégica'
-        benefits={[
-          {
-            titulo: 'Refuerza la credibilidad y confianza',
-            descripcion:
-              'Una web corporativa profesional transmite seriedad, estabilidad y confianza. Los clientes potenciales buscan información y validación online; un sitio bien estructurado y con un diseño cuidado es sinónimo de profesionalidad.',
-          },
-          {
-            titulo: 'Genera oportunidades de negocio',
-            descripcion:
-              'Va más allá de ser un simple catálogo. Una web corporativa efectiva está diseñada para guiar al visitante hacia la acción, ya sea una solicitud de presupuesto, una llamada, una suscripción a tu newsletter o la descarga de un recurso, convirtiendo visitas en leads cualificados.',
-          },
-          {
-            titulo: 'Soporte al cliente y comunicación eficaz',
-            descripcion:
-              'Una buena web permite integrar funcionalidades de soporte, secciones de preguntas frecuentes o formularios de contacto que mejoran la experiencia del usuario y optimizan la gestión de consultas, liberando un tiempo valioso para que puedas invertir en otras tareas.',
-          },
-        ]}
-      />
-    </section>
-    <Estrategia />
-    <Conector />
-    <QueIncluye
-      title='¿Qué incluye nuestro servicio de creación de web corporativa?'
-      intro='En AstracodeLAB, nos encargamos de cada etapa del proceso para que no tengas que preocuparte por los aspectos técnicos. Te ofrecemos un servicio profesional y completo que asegurará tu presencia digital: '
-      paragraphs={[
-        '<b>Diseño Exclusivo y Personalizado:</b> Tu web corporativa reflejará la esencia de tu marca con un diseño único, sin plantillas.',
-        '<b>Estructura Web Optimada:</b> Navegación intuitiva y arquitectura de contenidos pensada para el usuario y los motores de búsqueda.',
-        '<b>Diseño para todos los dispositivos:</b> Tu web corporativa se verá y funcionará perfectamente en ordenadores, tablets y móviles.',
-        '<b>Integración de Funcionalidades Clave:</b> Formularios de contacto, mapas interactivos, y más, según tus necesidades.',
-        '<b>Soporte Post-Lanzamiento:</b> Tu tranquilidad es clave. Por eso, te acompañamos y  ofrecemos asistencia durante el primer mes tras la publicación de tu web, con planes de mantenimiento  continuo disponibles, si quieres olvidarte de la parte técnica a largo plazo.',
-      ]}
-      image={webCorporativa.src}
-      alt='Persona trabajando en una laptop sobre una mesa blanca, con objetos de oficina como una planta, cuaderno, gafas, lápiz y teléfono móvil.'
-    />
-    <BannerCta
-      titulo='¿Listo para impulsar tu marca con una web corporativa?'
-      descripcion='En AstracodeLAB, somos tu agencia de diseño web. Nos especializamos en transformar tus ideas en una realidad digital.'
-      texto='¿Quieres una web corporativa? Agenda tu reunión gratuita'
-    />
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-    <FaqsSection titulo='Preguntas frecuentes sobre la creación de webs corporativas' faqs={faqsWebCorporate} />
+  <main class='rw'>
+    <div class='es-page'>
+      <!-- 1. HERO, con un mapa de secciones de ejemplo -->
+      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+        <div class='es-wrap es-hero__inner'>
+          <div class='es-hero__text'>
+            <Breadcrumb
+              items={[
+                { name: 'Diseño y desarrollo web', path: '/servicios/diseno-web/' },
+                { name: 'Web corporativa', path: '/servicios/web-corporativa/' },
+              ]}
+            />
+            <h1 id='h-hero' class='es-hero__title'>
+              Web corporativa profesional, <span>la base digital</span> de tu marca
+            </h1>
+            <p class='es-hero__lede'>
+              Tu web corporativa es mucho más que una tarjeta de presentación: es la base de tu presencia digital para
+              conectar con tu público y generar oportunidades. La diseñamos a medida para que refleje la esencia de tu marca
+              y comunique tu mensaje con claridad.
+            </p>
+            <p class='rw-hero__price'>Desde <strong>{precio}</strong> + IVA</p>
+            <div class='es-actions'>
+              <a class='es-btn es-btn--primary' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+            <!-- Lo que el plan Impulso Web incluye sin coste extra (precios.js: planes.impulso.incluyeGratis) -->
+            <ul class='es-pills rw-hero__pills' aria-label='Incluido en la web corporativa'>
+              <li><ZonaIcon name='check' size={18} />Accesibilidad incluida</li>
+              <li><ZonaIcon name='check' size={18} />SEO técnico incluido</li>
+              <li><ZonaIcon name='check' size={18} />Ficha de Google incluida</li>
+            </ul>
+          </div>
 
+          <div class='rw-hero__art'>
+            <figure class='wc-map'>
+              <svg
+                viewBox='0 0 640 400'
+                role='img'
+                aria-label='Ejemplo de estructura de una web corporativa: la página de inicio conectada con Servicios, Nosotros, Proyectos, Opiniones, Preguntas y Contacto'>
+                <path d='M612 8q3 12 15 15-12 3-15 15-3-12-15-15 12-3 15-15z' class='fl'></path>
+                <circle cx='626' cy='384' r='6' class='f2'></circle>
+                <circle cx='14' cy='388' r='5' class='fl'></circle>
+                <!-- conexiones -->
+                {
+                  mapa.map((s) =>
+                    s.lado === 'izq' ? (
+                      <path class='wc-map__link' d={`M240 200 C215 200 215 ${s.y} 190 ${s.y}`} />
+                    ) : (
+                      <path class='wc-map__link' d={`M400 200 C425 200 425 ${s.y} 450 ${s.y}`} />
+                    )
+                  )
+                }
+                <!-- inicio -->
+                <rect x='248' y='138' width='160' height='140' rx='16' class='f3'></rect>
+                <rect x='240' y='130' width='160' height='140' rx='16' class='fw'></rect>
+                <path d='M240 146a16 16 0 0 1 16-16h128a16 16 0 0 1 16 16v6H240z' class='f5'></path>
+                <circle cx='254' cy='141' r='3.5' class='fw'></circle>
+                <circle cx='266' cy='141' r='3.5' class='fw' fill-opacity='.7'></circle>
+                <circle cx='278' cy='141' r='3.5' class='fw' fill-opacity='.45'></circle>
+                <circle cx='256' cy='168' r='5' class='f5'></circle>
+                <rect x='330' y='165' width='52' height='5' rx='2.5' class='f2'></rect>
+                <rect x='254' y='182' width='62' height='9' rx='4.5' class='f5'></rect>
+                <rect x='254' y='196' width='46' height='9' rx='4.5' class='f5'></rect>
+                <rect x='254' y='212' width='58' height='4' rx='2' class='f2'></rect>
+                <rect x='254' y='220' width='48' height='4' rx='2' class='f2'></rect>
+                <rect x='254' y='234' width='50' height='16' rx='8' class='fl'></rect>
+                <rect x='324' y='180' width='62' height='50' rx='8' class='f1'></rect>
+                <circle cx='340' cy='194' r='6' class='f4'></circle>
+                <path d='M324 230V214c8-8 16-6 22-1 7 6 14 5 22-4 8-8 14-4 18 0v21z' class='f3'></path>
+                <text x='320' y='300' text-anchor='middle'>Inicio</text>
+                <!-- secciones -->
+                {
+                  mapa.map((s) => {
+                    const x = s.lado === 'izq' ? 10 : 450;
+                    return (
+                      <Fragment>
+                        <rect class='wc-map__card' x={x} y={s.y - 36} width='180' height='72' rx='16' />
+                        <circle cx={x + 34} cy={s.y} r='18' class='f1' />
+                        <g class='wc-map__icon' transform={`translate(${x + 25} ${s.y - 9}) scale(.75)`} set:html={iconos[s.icono]} />
+                        <text x={x + 62} y={s.y} dy='.35em'>
+                          {s.texto}
+                        </text>
+                      </Fragment>
+                    );
+                  })
+                }
+              </svg>
+              <figcaption>
+                Ejemplo de estructura: hasta {paginas} páginas, organizadas para que tus visitas encuentren lo que buscan.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. POR QUÉ UNA WEB CORPORATIVA: columnas con líneas -->
+      <section class='es-section' aria-labelledby='h-porque'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Por qué una web corporativa</span>
+            <h2 id='h-porque' class='es-h2'>¿Por qué tu empresa necesita una web corporativa profesional?</h2>
+            <p class='es-sub'>
+              La primera impresión cuenta. Tu web tiene que ser intuitiva y accesible, y llevar a cada visita hacia la
+              acción que más valor aporta a tu negocio: pedir información, agendar una llamada o contratar tus servicios.
+            </p>
+          </div>
+          <ul class='rw-keeps'>
+            {
+              beneficios.map((b) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[b.icono]} />
+                  <h3 class='rw-keep__title'>{b.titulo}</h3>
+                  <p>{b.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. WEB CORPORATIVA Y REDES SOCIALES -->
+      <section class='es-section es-section--tint' aria-labelledby='h-redes'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Web y redes sociales</span>
+            <h2 id='h-redes' class='es-h2'>Web corporativa y redes sociales: una estrategia integral</h2>
+            <p class='es-sub'>
+              Las redes sociales son esenciales para la visibilidad y la interacción, pero tu web y tus perfiles cumplen
+              papeles distintos y complementarios. La estrategia más potente une los dos canales.
+            </p>
+          </div>
+          <div class='wc-vs'>
+            <div class='wc-vs__col wc-vs__col--web'>
+              <p class='wc-vs__label'>Tu web corporativa</p>
+              <h3 class='wc-vs__title'>El centro de operaciones digital</h3>
+              <ul class='wc-vs__list'>
+                {
+                  web.map((w) => (
+                    <li>
+                      <span class='wc-vs__mark' aria-hidden='true'>
+                        <ZonaIcon name='check' size={14} />
+                      </span>
+                      <div>
+                        <p class='wc-vs__item-title'>{w.titulo}</p>
+                        <p>{w.texto}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div class='wc-vs__col'>
+              <p class='wc-vs__label'>Las redes sociales</p>
+              <h3 class='wc-vs__title'>El conector social</h3>
+              <ul class='wc-vs__list'>
+                {
+                  redes.map((r) => (
+                    <li>
+                      <span class='wc-vs__mark' aria-hidden='true'>
+                        <ZonaIcon name='check' size={14} />
+                      </span>
+                      <div>
+                        <p class='wc-vs__item-title'>{r.titulo}</p>
+                        <p>{r.texto}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+          <p class='wc-vs__summary'>
+            <strong>En resumen:</strong> las redes sociales captan la atención y la dirigen. Tu web es donde consolidas la confianza,
+            conviertes esa atención en negocio y construyes una relación duradera con tus clientes.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. QUÉ INCLUYE: lista con marcas en dos columnas -->
+      <section class='es-section' aria-labelledby='h-incluye'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Qué incluye</span>
+            <h2 id='h-incluye' class='es-h2'>Qué incluye nuestro servicio de web corporativa</h2>
+            <p class='es-sub'>
+              Nos encargamos de cada etapa para que no tengas que preocuparte de la parte técnica. Un servicio completo para
+              tu presencia digital:
+            </p>
+          </div>
+          <ul class='rw-checks'>
+            {
+              incluye.map((e) => (
+                <li>
+                  <span class='rw-checks__mark' aria-hidden='true'>
+                    <ZonaIcon name='check' size={16} />
+                  </span>
+                  <div>
+                    <h3 class='rw-checks__title'>{e.titulo}</h3>
+                    <p>{e.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. PRECIO: banda de color a todo el ancho -->
+      <section class='rw-price' aria-labelledby='h-precio'>
+        <div class='es-wrap rw-price__inner'>
+          <div class='rw-price__text'>
+            <span class='es-team__eyebrow'>Precio</span>
+            <h2 id='h-precio' class='es-h2'>¿Cuánto cuesta una web corporativa?</h2>
+            <p>
+              Nuestro plan Impulso Web es ideal para webs corporativas o portfolios profesionales. Cuéntanos tu proyecto y te
+              orientamos sin compromiso: la primera asesoría es gratuita. ¿Solo necesitas una página para una campaña? Mira
+              nuestras <a href='/servicios/landing-page/'>landing pages</a>.
+            </p>
+            <ul class='rw-price__list'>
+              {
+                incluyePrecio.map((item) => (
+                  <li>
+                    <ZonaIcon name='check' size={20} />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class='rw-price__offer'>
+            <span class='rw-price__badge'>El plan más vendido</span>
+            <p class='rw-price__from'>Impulso Web desde</p>
+            <p class='rw-price__amount'>
+              {precio} <span class='rw-price__tax'>+ IVA</span>
+            </p>
+            <a class='es-btn es-btn--white' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='rw-price__wa' href='/calcula-tu-presupuesto/'>Calcula tu precio en un minuto</a>
+            <a class='rw-price__wa' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              O escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RESEÑAS -->
+      <ZonaComun bloque='resenas' titulo='Lo que dicen quienes ya han confiado en AstracodeLAB' />
+
+      <!-- 7. PREGUNTAS FRECUENTES -->
+      <section class='es-section' aria-labelledby='h-faq'>
+        <div class='es-wrap es-wrap--narrow'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>FAQ</span>
+            <h2 id='h-faq' class='es-h2'>Preguntas frecuentes sobre webs corporativas</h2>
+            <p class='es-sub'>Las dudas más habituales antes de encargar la web de tu empresa.</p>
+          </div>
+          <div class='es-faqs'>
+            {
+              faqs.map((f, i) => (
+                <details class='es-faq' open={i === 0}>
+                  <summary>
+                    <h3 class='es-faq__q'>{f.q}</h3>
+                    <span class='es-faq__icon' aria-hidden='true'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                        <path class='es-faq__v' d='M12 5v14' />
+                        <path d='M5 12h14' />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class='es-faq__a'>
+                    <p set:html={f.a} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 8. CONTACTO -->
     <Contact />
-  </div>
+  </main>
 </Layout>

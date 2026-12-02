@@ -1,30 +1,176 @@
-@use 'sass:map';
 @use './variables.scss' as *;
 
-.cartasDigitales {
+// Página /servicios/cartas-digitales-restaurantes/: solo lo propio de esta página
+// (carta de ejemplo dentro de un móvil y comparativa con el PDF).
+// Hero, columnas con líneas, proceso y precio están en ServicioPagina.scss.
+
+// ------------------------------------------------------------------
+// Carta de ejemplo dentro de un móvil
+// La carta (public/ejemplos/carta-digital/) se pinta a 390 × 844 px, como un móvil real,
+// y se reduce con scale() para que quepa en el marco.
+// ------------------------------------------------------------------
+.cd-demo {
+  max-width: 22rem;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  &__intro {
-    padding: 1.875rem 1.25rem 0 1.25rem;
+  gap: 1rem;
 
-    @media (min-width: 48rem) {
-      padding: 3.75rem 7.5rem 0 7.5rem;
+  &__caption {
+    max-width: 20rem;
+    text-align: center;
+    font-size: $fs-sm;
+    line-height: 1.5;
+    color: var(--mut);
+
+    strong {
+      color: var(--ink);
     }
-    @media (min-width: 64rem) {
-      padding: 7.5rem 0 0 0;
-      max-width: 56.5rem;
-      margin: 0 auto;
-    }
-    @media (min-width: 90rem) {
-      max-width: 64rem;
+  }
+
+  &__colors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: $fs-sm;
+    font-weight: 500;
+    color: var(--mut);
+
+    // En móvil, el texto encima y los cuatro colores en una sola fila
+    > span {
+      flex-basis: 100%;
+      text-align: center;
+
+      @media (min-width: 30rem) {
+        flex-basis: auto;
+      }
     }
   }
 }
-.cartasDigitalesFinal {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+
+.cd-phone {
+  --cd-w: 280px;
+  --cd-s: 0.7179; // 280 / 390
+
+  position: relative;
+  padding: 12px;
+  border-radius: 3rem;
+  background: var(--ink);
+  box-shadow:
+    0 40px 80px -30px rgba($title-color, 0.55),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+
+  @media (max-width: 23.5rem) {
+    --cd-w: 250px;
+    --cd-s: 0.641; // 250 / 390
+  }
+
+  // Formas de fondo, detrás del móvil
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    right: -3.5rem;
+    bottom: 3rem;
+    width: 9rem;
+    height: 9rem;
+    background: var(--lime);
+  }
+
+  &::after {
+    top: 2rem;
+    left: -4rem;
+    width: 11rem;
+    height: 11rem;
+    border: 2px dashed var(--t3);
+  }
+
+  &__notch {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    z-index: 2;
+    width: 34%;
+    height: 22px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: var(--ink);
+    pointer-events: none;
+  }
+
+  &__screen {
+    position: relative;
+    width: var(--cd-w);
+    height: calc(var(--cd-w) * 844 / 390);
+    overflow: hidden;
+    border-radius: 2.25rem;
+    background: #f6f3ea;
+  }
+
+  iframe {
+    display: block;
+    width: 390px;
+    height: 844px;
+    border: 0;
+    transform: scale(var(--cd-s));
+    transform-origin: 0 0;
+  }
+}
+
+// Botones de colores de la carta de ejemplo
+.cd-swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw) 0 55%, var(--sw2) 55% 100%);
+  box-shadow: 0 0 0 1px var(--bd);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--ac);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ac);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-swatch {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+// Enlace a la guía del blog debajo de las preguntas frecuentes
+.cd-guia {
+  margin: 2rem 0 0;
+  text-align: center;
+
+  a {
+    color: var(--ac);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }

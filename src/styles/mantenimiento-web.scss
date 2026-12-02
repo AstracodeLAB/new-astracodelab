@@ -1,21 +1,178 @@
-.why-web-mantenimiento {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.875rem 1.25rem 0 1.25rem;
+@use './variables.scss' as *;
 
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0 7.5rem;
+// Página /servicios/mantenimiento-web/: solo lo propio de esta página
+// (panel «Estado de tu web» con revisión de ejemplo en el hero).
+// Hero, columnas con líneas, lista con marcas y precio están en ServicioPagina.scss.
+// Los «.mt-panel &…» ganan a «.es-page p / ul», que ponen margin: 0 y el color gris.
+
+.mt-panel {
+  max-width: 28rem;
+  margin: 0 auto;
+
+  figcaption {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: $fs-sm;
+    color: var(--mut);
   }
 
-  @media (min-width: 64rem) {
-    padding: 7.5rem 0 0 0;
-    max-width: 56.5rem;
-    margin: 0px auto;
+  &__card {
+    padding: 1.5rem;
+    border: 1px solid var(--bd);
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow: 0 30px 60px -24px rgba($title-color, 0.35);
   }
 
-  @media (min-width: 90rem) {
-    max-width: 64rem;
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--bd);
+  }
+
+  .mt-panel &__title {
+    font-size: $fs-lg;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .mt-panel &__when {
+    margin-top: 0.125rem;
+    font-size: $fs-xs;
+    color: var(--mut);
+  }
+
+  &__tag {
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--tl);
+    color: var(--ac);
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  // Filas del panel
+  .mt-panel &__rows {
+    display: flex;
+    flex-direction: column;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid var(--bd);
+    }
+  }
+
+  &__icon {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+    background: var(--tl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mt-panel &__name {
+    flex: 1;
+    min-width: 0;
+    font-size: $fs-sm;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  // Estado de cada fila: «Al día» (verde lima) o «Revisando…» (con un círculo que gira)
+  &__status {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem 0.25rem 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lime) 35%, #fff);
+    color: var(--dk);
+    font-size: $fs-xs;
+    font-weight: 700;
+
+    &[data-estado='revisando'] {
+      background: var(--t0);
+      color: var(--mut);
+    }
+
+    // Antes del mantenimiento: aviso en naranja
+    &[data-estado='mal'] {
+      background: #fff1e8;
+      color: #a33c08;
+    }
+  }
+
+  &__dot {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .es-icon {
+      stroke: var(--dk);
+      stroke-width: 3;
+    }
+
+    // Un icono para cada estado: ✓ (al día) o ! (aviso)
+    .mt-panel__alert {
+      display: none;
+    }
+
+    [data-estado='mal'] & {
+      background: #f26b1d;
+
+      .mt-panel__ok {
+        display: none;
+      }
+
+      .mt-panel__alert {
+        display: block;
+        stroke: #fff;
+      }
+    }
+
+    [data-estado='revisando'] & {
+      background: transparent;
+      border: 2px solid var(--t2);
+      border-top-color: var(--ac);
+      animation: mt-gira 0.8s linear infinite;
+
+      .es-icon {
+        display: none;
+      }
+    }
+  }
+
+  &__run {
+    width: 100%;
+    margin-top: 1.25rem;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
+    }
+  }
+}
+
+
+@keyframes mt-gira {
+  to {
+    transform: rotate(360deg);
   }
 }

@@ -1,0 +1,126 @@
+@use 'sass:map';
+@use './variables.scss' as *;
+
+// Mixins del sistema de botones (ver Buttons.scss). Este archivo no genera CSS:
+// se puede usar desde cualquier componente con  @use './button-mixins' as *;
+
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  min-height: 2.75rem; // 44px: área táctil mínima recomendada
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: $font-primary;
+  font-size: map.get($Button-mobile, 'font-size');
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  @media (min-width: 64rem) {
+    padding: 0.875rem 1.75rem;
+    font-size: map.get($Button-desktop, 'font-size');
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $blue-primary;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  color: #fff;
+  background: $gradientButton;
+  box-shadow: 0 8px 24px rgba($blue-primary, 0.28);
+
+  &:hover {
+    color: $blue-dark;
+    background: $green;
+    box-shadow: 0 12px 28px rgba($green, 0.34);
+  }
+}
+
+@mixin btn-on-dark {
+  @include btn-base;
+  color: $blue-dark;
+  background: $green;
+  box-shadow: 0 8px 24px rgba($green, 0.28);
+
+  &:hover {
+    color: $blue-dark;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(#000, 0.22);
+  }
+
+  &:focus-visible {
+    outline-color: $green;
+  }
+}
+
+@mixin btn-secondary {
+  @include btn-base;
+  color: $blue-primary;
+  background: #fff;
+  border-color: $blue-primary;
+
+  &:hover {
+    color: #fff;
+    background: $blue-primary;
+    box-shadow: 0 10px 22px rgba($blue-primary, 0.2);
+  }
+}
+
+@mixin btn-secondary-on-dark {
+  @include btn-base;
+  color: #fff;
+  background: transparent;
+  border-color: #fff;
+
+  &:hover {
+    color: $blue-dark;
+    background: #fff;
+  }
+
+  &:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+// Foco visible para enlaces de texto
+@mixin link-focus {
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}

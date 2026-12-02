@@ -19,7 +19,7 @@ const { titulo, subtitulo, proyectos = [] } = Astro.props;
           {proyectos.map((p) => (
             <li class='es-project'>
               <div class='es-project__media'>
-                <div class='es-device'>
+                <div class={`es-device ${p.img.fit === 'width' ? 'es-device--fit' : ''}`}>
                   <div class='es-device__laptop'>
                     <div class='es-device__bar' aria-hidden='true'>
                       <span class='es-device__dot' />

@@ -1,18 +1,20 @@
 ---
+import { desdeTexto, desdeTextoMinus, resumenPlanes } from '../data/precios.js';
 import Layout from '../layouts/Layout.astro';
 import PricingPlans from '../layouts/components/PricingPlans.astro';
 import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
+import ZonaFondo from '../layouts/components/Zona/ZonaFondo.astro';
 import { resenas, googleReviewsUrl } from '../data/resenas.js';
 import { schemaDisenoWebEspana } from '../data/schemas/diseno-web-espana.js';
 import '../styles/PaginasLocales.scss';
+import Breadcrumb from '../layouts/components/Breadcrumb.astro';
 
 const title = 'Diseño web para toda España, en remoto | AstracodeLAB';
 const description =
-  'Estudio de diseño y desarrollo web que trabaja en remoto con negocios de toda España. Webs a medida, sin plantillas y sin tecnicismos. Desde 500 € + IVA.';
+  `Estudio de diseño y desarrollo web que trabaja en remoto con negocios de toda España. Webs a medida, sin plantillas y sin tecnicismos. ${desdeTexto}.`;
 const permalink = Astro.url.href;
 const robots = 'index, follow';
 
-// Mientras no exista la calculadora (/calcula-tu-presupuesto/), los botones llevan a contacto.
 const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
 const whatsapp = 'https://wa.me/34623752940';
 
@@ -65,7 +67,7 @@ const faqs = [
   },
   {
     q: '¿Cuánto cuesta una web?',
-    a: 'Landing Page desde 500 €, Impulso Web desde 900 € y E-commerce desde 1.400 €, IVA no incluido. Todos los planes incluyen diseño responsive, configuración inicial y soporte el primer mes.',
+    a: `${resumenPlanes}, IVA no incluido. Todos los planes incluyen diseño responsive, configuración inicial y soporte el primer mes.`,
   },
   {
     q: '¿Qué pasa cuando la web ya está publicada?',
@@ -88,11 +90,13 @@ const schema = schemaDisenoWebEspana(faqs);
 <Layout title={title} description={description} permalink={permalink} robots={robots}>
   <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-  <main class='es-page'>
+  <main class='es-page es-page--fondo'>
+    <ZonaFondo />
     <!-- 1. HERO -->
     <section class='es-hero' aria-labelledby='h-hero'>
       <div class='es-wrap es-hero__inner'>
         <div class='es-hero__text'>
+          <Breadcrumb items={[{ name: 'Diseño web para toda España', path: '/diseno-web-espana/' }]} />
           <h1 id='h-hero' class='es-hero__title'>Diseño web para negocios de <span>toda España</span></h1>
           <p class='es-hero__lede'>
             Da igual dónde esté tu negocio: trabajamos en remoto y te acompañamos desde la primera idea hasta que tu web
@@ -255,11 +259,14 @@ const schema = schemaDisenoWebEspana(faqs);
       </div>
       <PricingPlans />
       <div class='es-wrap es-center'>
-        <p class='es-note'>¿No sabes cuál encaja contigo? Cuéntanos tu proyecto y te orientamos sin compromiso.</p>
-        <a class='es-btn es-btn--primary' href={presupuesto.href}>
-          {presupuesto.texto}
-          <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'></path></svg>
-        </a>
+        <p class='es-note'>¿No sabes cuál encaja contigo? Calcula tu precio en un minuto o cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <div class='es-actions es-actions--center'>
+          <a class='es-btn es-btn--primary' href='/calcula-tu-presupuesto/'>
+            Calcula tu presupuesto
+            <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'></path></svg>
+          </a>
+          <a class='es-btn es-btn--secondary' href={presupuesto.href}>{presupuesto.texto}</a>
+        </div>
       </div>
     </section>
 

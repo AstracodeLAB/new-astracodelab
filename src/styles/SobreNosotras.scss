@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use './variables.scss' as *;
+@use './button-mixins' as *;
 
 .about-page {
   width: 100%;
@@ -33,7 +34,7 @@
   align-items: center;
   gap: 0.625rem;
   margin: 0 0 1.125rem;
-  font-size: 0.72rem;
+  font-size: $fs-xs;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.22em;
@@ -70,20 +71,10 @@
 }
 
 .about-page h2 {
+  @include type(h2);
   color: $title-color;
-  font-size: map.get($H2-mobile, 'font-size');
-  line-height: 1.08;
   font-weight: 700;
-  letter-spacing: 0;
   text-wrap: balance;
-
-  @media (min-width: 48rem) {
-    font-size: map.get($H2-tablet, 'font-size');
-  }
-
-  @media (min-width: 64rem) {
-    font-size: 2.5rem;
-  }
 }
 
 .about-text {
@@ -98,20 +89,20 @@
   }
 
   @media (min-width: 64rem) {
-    font-size: 1rem;
+    font-size: $fs-base;
   }
 }
 
 .about-lead {
   margin-bottom: 1rem;
   color: $title-color;
-  font-size: 1.05rem;
+  font-size: $fs-base;
   line-height: 1.45;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0;
 
   @media (min-width: 64rem) {
-    font-size: 1.3rem;
+    font-size: $fs-lg;
   }
 }
 
@@ -131,7 +122,7 @@
     min-height: 23.75rem;
     overflow: hidden;
     border-radius: 1.375rem;
-    box-shadow: 0 30px 80px rgba(30, 14, 98, 0.28);
+    box-shadow: 0 30px 80px rgba($blue-dark, 0.28);
 
     @media (min-width: 48rem) {
       min-height: 27.5rem;
@@ -156,7 +147,7 @@
   &__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(30, 14, 98, 0.2) 0%, rgba(30, 14, 98, 0.75) 100%);
+    background: linear-gradient(180deg, rgba($blue-dark, 0.2) 0%, rgba($blue-dark, 0.75) 100%);
   }
 
   &__copy {
@@ -179,23 +170,13 @@
     }
 
     h1 {
+      @include type(h1);
       max-width: 56rem;
       margin: 0;
       color: #fff;
-      font-size: 1.85rem;
       font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: 0;
       text-wrap: balance;
-      text-shadow: 0 2px 14px rgba(30, 14, 98, 0.32);
-
-      @media (min-width: 48rem) {
-        font-size: 2.5rem;
-      }
-
-      @media (min-width: 64rem) {
-        font-size: 3.5rem;
-      }
+      text-shadow: 0 2px 14px rgba($blue-dark, 0.32);
 
       span {
         color: $green;
@@ -206,12 +187,12 @@
       max-width: 38.75rem;
       margin: 1.125rem 0 0;
       color: rgba(255, 255, 255, 0.84);
-      font-size: 0.95rem;
+      font-size: $fs-base;
       line-height: 1.55;
       text-wrap: pretty;
 
       @media (min-width: 64rem) {
-        font-size: 1.08rem;
+        font-size: $fs-md;
       }
     }
   }
@@ -226,7 +207,7 @@
     background: #fff;
     border: 1px solid rgba($blue-primary, 0.08);
     border-radius: 1.125rem;
-    box-shadow: 0 16px 50px rgba(42, 17, 96, 0.16);
+    box-shadow: 0 16px 50px rgba($title-color, 0.16);
 
     @media (min-width: 48rem) {
       grid-template-columns: repeat(3, 1fr);
@@ -259,19 +240,19 @@
 
   strong {
     color: $title-color;
-    font-size: 1.75rem;
+    font-size: $fs-2xl;
     font-weight: 700;
     line-height: 1;
 
     @media (min-width: 64rem) {
-      font-size: 2.25rem;
+      font-size: $fs-4xl;
     }
   }
 
   span {
     color: $text-bg-white;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: $fs-xs;
+    font-weight: 700;
     line-height: 1.35;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -328,7 +309,7 @@
   color: $blue-primary;
   background: $blue-secondary;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: $fs-sm;
   font-weight: 700;
   line-height: 1;
 }
@@ -364,7 +345,7 @@
     overflow: hidden;
     aspect-ratio: 16 / 10;
     border-radius: 1.25rem;
-    box-shadow: 0 20px 50px rgba(42, 17, 96, 0.2);
+    box-shadow: 0 20px 50px rgba($title-color, 0.2);
 
     @media (min-width: 64rem) {
       aspect-ratio: 5 / 4;
@@ -428,7 +409,7 @@
     color: $blue-primary;
     background: $blue-secondary;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: $fs-xs;
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.22em;
@@ -448,7 +429,7 @@
   background: #fff;
   border: 1px solid rgba($blue-primary, 0.1);
   border-radius: 1.25rem;
-  box-shadow: 0 1px 24px rgba(42, 17, 96, 0.05);
+  box-shadow: 0 1px 24px rgba($title-color, 0.05);
 
   @media (min-width: 64rem) {
     padding: 1.75rem;
@@ -466,22 +447,17 @@
   }
 
   h3 {
+    @include type(h4);
     margin: 0;
     color: $title-color;
-    font-size: 1.05rem;
-    line-height: 1.25;
     font-weight: 700;
     text-wrap: balance;
-
-    @media (min-width: 64rem) {
-      font-size: 1.15rem;
-    }
   }
 
   p {
     margin: 0;
     color: $text-bg-color;
-    font-size: 0.92rem;
+    font-size: $fs-sm;
     line-height: 1.6;
   }
 }
@@ -521,11 +497,11 @@
       max-width: 28.75rem;
       margin: 0;
       color: rgba(255, 255, 255, 0.72);
-      font-size: 0.92rem;
+      font-size: $fs-sm;
       line-height: 1.6;
 
       @media (min-width: 64rem) {
-        font-size: 1rem;
+        font-size: $fs-base;
       }
     }
   }
@@ -570,12 +546,12 @@
     span {
       color: $green;
       font-family: monospace;
-      font-size: 1.25rem;
+      font-size: $fs-lg;
       font-weight: 700;
       line-height: 1;
 
       @media (min-width: 64rem) {
-        font-size: 1.5rem;
+        font-size: $fs-xl;
       }
     }
 
@@ -590,20 +566,15 @@
   }
 
   h3 {
+    @include type(h4);
     margin: 0;
     color: #fff;
-    font-size: 1.05rem;
-    line-height: 1.25;
-
-    @media (min-width: 64rem) {
-      font-size: 1.2rem;
-    }
   }
 
   p {
     margin: 0;
     color: rgba(255, 255, 255, 0.72);
-    font-size: 0.9rem;
+    font-size: $fs-sm;
     line-height: 1.55;
   }
 }
@@ -641,58 +612,31 @@
     }
 
     h2 {
+      @include type(h2);
       margin-bottom: 0.75rem;
       color: #fff;
-      font-size: 1.55rem;
-
-      @media (min-width: 48rem) {
-        font-size: 2rem;
-      }
-
-      @media (min-width: 64rem) {
-        font-size: 2.5rem;
-      }
     }
 
     p {
       max-width: 35rem;
       margin: 0;
       color: rgba(255, 255, 255, 0.84);
-      font-size: 0.95rem;
+      font-size: $fs-base;
       line-height: 1.55;
 
       @media (min-width: 64rem) {
-        font-size: 1.05rem;
+        font-size: $fs-base;
       }
     }
 
     a {
+      @include btn-on-dark;
       position: relative;
       z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.625rem;
       width: fit-content;
-      padding: 0.875rem 1.5rem;
-      color: $blue-dark;
-      background: $green;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px rgba($green, 0.32);
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      transition: transform 0.2s ease;
 
       @media (min-width: 64rem) {
         justify-self: end;
-        padding: 1rem 1.75rem;
-      }
-
-      &:hover {
-        transform: translateY(-2px);
       }
     }
   }
@@ -730,26 +674,18 @@
   }
 
   h2 {
+    @include type(h2);
     margin-bottom: 0.875rem;
-    font-size: 1.55rem;
-
-    @media (min-width: 48rem) {
-      font-size: 1.875rem;
-    }
-
-    @media (min-width: 64rem) {
-      font-size: 2.25rem;
-    }
   }
 
   p {
     margin: 0 0 2rem;
     color: $text-bg-color;
-    font-size: 0.92rem;
+    font-size: $fs-sm;
     line-height: 1.55;
 
     @media (min-width: 64rem) {
-      font-size: 1rem;
+      font-size: $fs-base;
     }
   }
 

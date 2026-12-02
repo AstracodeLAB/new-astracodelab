@@ -1,111 +1,572 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import HeroServicesA from '../../layouts/components/HeroServicesA.astro';
-import PorqNecesitoWeb from '../../layouts/components/PorqNecesitoWeb.astro';
-import AdvantagesSection from '../../layouts/components/AdvantagesSection.astro';
-import NuestrosServicios from '../../layouts/components/NuestrosServicios.astro';
-import Buscas from '../../layouts/components/Buscas.astro';
-import TitleSecondary from '../../layouts/components/Titles/TitleSecondary.astro';
-import TimelineWrapper from '../../layouts/components/Timeline/TimelineWrapper.astro';
-import PasoProceso from '../../layouts/components/Timeline/PasoProceso.astro';
-import Listo from '../../layouts/components/Listo.astro';
+import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
+import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
-import Charge from '../../layouts/components/icons/Charge.astro';
-import User from '../../layouts/components/icons/user.astro';
-import Search from '../../layouts/components/icons/search.astro';
-import Comment from '../../layouts/components/icons/comment.astro';
-import Chart from '../../layouts/components/icons/chart.astro';
+import Breadcrumb from '../../layouts/components/Breadcrumb.astro';
+import { planes, extras, eur, desdeTexto, resumenPlanes } from '../../data/precios.js';
+import { ciudadesEquipoTexto, dondeTrabajamosHtml, dondeTrabajamosTexto } from '../../data/sitio.js';
 import { schemaDisenoWeb } from '../../data/schemas/diseno-web.js';
+import '../../styles/PaginasLocales.scss';
+import '../../styles/ServicioPagina.scss';
+import '../../styles/diseno-web.scss';
 
-const title = 'Agencia de Diseño Web en España | Páginas Rápidas y Accesibles';
-const description =
-  'Diseño y desarrollo web a medida en Barcelona, Málaga y Valencia. Webs rápidas, accesibles y optimizadas para SEO. Consultoria gratuita. Agencia con servicio en toda España.';
+const title = 'Diseño y desarrollo web a medida en España | AstracodeLAB';
+const description = `Estudio de diseño y desarrollo web: webs corporativas, landing pages y tiendas online a medida, rápidas y accesibles. ${desdeTexto}.`;
 const permalink = Astro.url.href;
 const image = 'https://astracodelab.com/og_desarrollo_a_medida.png';
 const robots = 'index, follow';
+
+// Igual que en las páginas de zona: mientras no exista la calculadora, los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+// «¿Qué web necesitas?» del hero: cada opción lleva a su plan (precios.js)
+const opciones = [
+  {
+    opcion: 'Una página para una campaña',
+    plan: planes.landing.nombre,
+    desc: 'Ideal para campañas, eventos y webs promocionales.',
+    precio: eur(planes.landing.precio),
+    href: planes.landing.url,
+    enlace: 'Ver landing page',
+  },
+  {
+    opcion: 'Presentar mi negocio',
+    plan: planes.impulso.nombre,
+    desc: `Ideal para webs corporativas o portfolios profesionales, con hasta ${planes.impulso.paginasIncluidas} páginas.`,
+    precio: eur(planes.impulso.precio),
+    href: planes.impulso.url,
+    enlace: 'Ver web corporativa',
+  },
+  {
+    opcion: 'Vender online',
+    plan: planes.ecommerce.nombre,
+    desc: 'Tienda online ideal para pymes y emprendedores.',
+    precio: eur(planes.ecommerce.precio),
+    href: planes.ecommerce.url,
+    enlace: 'Ver tienda online',
+  },
+  {
+    opcion: 'Renovar mi web',
+    plan: planes.rediseno.nombre,
+    desc: 'Renovamos tu web actual sin empezar de cero.',
+    precio: eur(planes.rediseno.precio),
+    href: planes.rediseno.url,
+    enlace: 'Ver rediseño web',
+  },
+];
+const opcionInicial = 1; // web corporativa, el plan más vendido
+
+// Iconos de línea propios de esta página (mismo trazo que ZonaIcon).
+const iconos = {
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  grow: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>',
+  building: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  refresh:
+    '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  rocket: '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/>',
+};
+
+// Por qué una página web (el schema lo lee de aquí)
+const beneficios = [
+  {
+    icono: 'eye',
+    titulo: 'Primeras impresiones',
+    texto:
+      'Tus clientes deciden en pocos segundos, a menudo desde el móvil, si confían en una marca. Un diseño profesional y cuidado comunica seriedad, calidad y confianza desde el primer clic.',
+  },
+  {
+    icono: 'shield',
+    titulo: 'Credibilidad y confianza',
+    texto:
+      'Una web funcional, segura y bien estructurada refuerza la fiabilidad de tu marca. El cuidado en el desarrollo se nota en una experiencia fluida que genera confianza.',
+  },
+  {
+    icono: 'grow',
+    titulo: 'Oportunidades reales',
+    texto:
+      'Una web optimizada convierte visitas en contactos y, después, en ventas. Del contenido a las llamadas a la acción, todo lleva a la persona hacia el objetivo.',
+  },
+];
+
+// Los tres pilares de una web eficaz (bloque oscuro)
+const pilares = [
+  {
+    titulo: 'Velocidad y claridad',
+    texto:
+      'Si una página tarda en cargar o confunde, la gente se va antes de conocer tu propuesta. Priorizamos la velocidad y una navegación intuitiva en cualquier dispositivo.',
+  },
+  {
+    titulo: 'Visibilidad en buscadores',
+    texto: 'Un código optimizado y un contenido bien estructurado ayudan a que Google te muestre por delante de tu competencia.',
+  },
+  {
+    titulo: 'Preparada para crecer',
+    texto:
+      'Tu negocio cambia. Hacemos webs que crecen contigo: añades funcionalidades, idiomas o secciones cuando las necesitas, sin empezar de cero.',
+  },
+];
+
+// Servicios (tarjetas con enlace y precio de partida)
+const servicios = [
+  {
+    icono: 'building',
+    titulo: 'Web corporativa',
+    texto: 'Una web que refuerza la identidad de tu marca y presenta tus servicios de forma clara y atractiva.',
+    precio: `Desde ${eur(planes.impulso.precio)} + IVA`,
+    href: '/servicios/web-corporativa/',
+    enlace: 'Ver web corporativa',
+  },
+  {
+    icono: 'target',
+    titulo: 'Landing page',
+    texto: 'Una página optimizada para convertir, ideal para campañas concretas, que saca partido a cada visita.',
+    precio: `Desde ${eur(planes.landing.precio)} + IVA`,
+    href: '/servicios/landing-page/',
+    enlace: 'Ver landing page',
+  },
+  {
+    icono: 'cart',
+    titulo: 'Tienda online',
+    texto: 'Vende a cualquier hora: lanzamos tu catálogo de productos con una tienda online a medida.',
+    precio: `Desde ${eur(planes.ecommerce.precio)} + IVA`,
+    href: '/servicios/tienda-online/',
+    enlace: 'Ver tienda online',
+  },
+  {
+    icono: 'refresh',
+    titulo: 'Rediseño web',
+    texto: 'Si tu web se ha quedado anticuada o no cumple tus expectativas, la renovamos sin empezar de cero.',
+    precio: `Desde ${eur(planes.rediseno.precio)} + IVA`,
+    href: '/servicios/redisenio-web/',
+    enlace: 'Ver rediseño web',
+  },
+  {
+    icono: 'image',
+    titulo: 'Portfolios para creativos',
+    texto: 'Tu portfolio es mucho más que una galería: partimos de tu estilo y de tu objetivo para diseñar la propuesta que necesitas.',
+    precio: `Desde ${eur(planes.impulso.precio)} + IVA`,
+    href: '/servicios/web-corporativa/',
+    enlace: 'Ver plan Impulso Web',
+  },
+  {
+    icono: 'pen',
+    titulo: 'Blogs y revistas online',
+    texto: 'Compartir tu conocimiento en un blog o una revista digital atrae visitas de forma constante y te conecta con tu público.',
+    precio: `Blog: ${eur(extras.blog.precio)} + IVA`,
+  },
+  {
+    icono: 'rocket',
+    titulo: 'Plataformas a medida',
+    texto: 'Para startups, proyectos educativos y academias que necesitan algo más que una web: un producto que funcione.',
+    href: '/servicios/plataformas-startups-proyectos-educativos/',
+    enlace: 'Ver plataformas',
+  },
+];
+
+// Qué ganas (el schema lo lee de aquí)
+const ventajas = [
+  {
+    icono: 'bolt',
+    titulo: 'Carga rápida',
+    texto: 'Tu web carga en segundos para que nadie se vaya antes de ver tu mensaje. El rendimiento es clave.',
+  },
+  {
+    icono: 'user',
+    titulo: 'Diseño centrado en las personas',
+    texto: 'Navegación sencilla y lectura cómoda. Webs accesibles para que la experiencia sea buena para todo el mundo.',
+  },
+  {
+    icono: 'search',
+    titulo: 'Contenido listo para buscadores',
+    texto: 'Más visibilidad en Google sin trucos: estructuramos el contenido y desarrollamos con un código optimizado.',
+  },
+  {
+    icono: 'layers',
+    titulo: 'Escalable y adaptable',
+    texto: 'Añade una tienda online, reservas o varios idiomas cuando lo necesites, y tu inversión seguirá siendo útil.',
+  },
+  {
+    icono: 'chat',
+    titulo: 'Acompañamiento cercano',
+    texto: 'Del primer contacto al lanzamiento y el soporte, te acompañamos en cada etapa y te respondemos siempre.',
+  },
+];
+
+// Proceso (el schema lo lee de aquí)
+const pasos = [
+  {
+    titulo: 'Reunión inicial',
+    texto: 'Hablamos de tu idea, tus objetivos y las referencias que te inspiran, para definir un alcance realista y alineado con tus plazos.',
+  },
+  {
+    titulo: 'Estructura y contenidos',
+    texto:
+      'Antes de hablar de colores, trazamos un mapa con las secciones, el recorrido de las visitas y los contenidos. Analizamos tu mercado y las palabras clave para definir una buena arquitectura web.',
+  },
+  {
+    titulo: 'Diseño y prototipo',
+    texto:
+      'Trabajamos el estilo visual de tu marca: colores, tipografías y elementos gráficos. En el prototipo puedes ajustar el diseño hasta que digas «ahora sí».',
+  },
+  {
+    titulo: 'Desarrollo',
+    texto: 'Convertimos el diseño en una web funcional, accesible, rápida y adaptada a móviles, tablets y ordenadores.',
+  },
+  {
+    titulo: 'Lanzamiento y acompañamiento',
+    texto:
+      'Publicamos tu web, te damos un manual básico y te acompañamos durante el primer mes. Si quieres olvidarte de la parte técnica, tienes nuestro mantenimiento mensual.',
+  },
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Qué tipo de webs hacéis?',
+    a: 'Webs corporativas, landing pages, tiendas online, portfolios profesionales, rediseños de webs existentes y plataformas a medida para startups y proyectos educativos.',
+  },
+  {
+    q: '¿Cuánto cuesta una página web?',
+    a: `${resumenPlanes}, IVA no incluido. El rediseño de una web existente parte de ${eur(planes.rediseno.precio)} + IVA.`,
+  },
+  {
+    q: '¿Qué diferencia hay entre una web corporativa y una landing page?',
+    a: 'Una web corporativa es un sitio completo que refleja la imagen de tu marca, con secciones como «Quiénes somos», «Servicios» o «Contacto». Una landing page es una sola página enfocada en una acción concreta, con un mensaje muy directo.',
+  },
+  {
+    q: '¿Mi web se verá bien en el móvil?',
+    a: 'Sí. Todas nuestras webs están adaptadas para verse bien en móviles, tablets y ordenadores (diseño responsive).',
+  },
+  {
+    q: '¿Quién escribe los textos de la web?',
+    a: `En el plan ${planes.landing.nombre} la redacción de los textos está incluida. En el resto, puedes darnos tus propios textos e imágenes o pedirnos que los redactemos aparte.`,
+  },
+  {
+    q: '¿Seré propietario de mi web?',
+    a: 'Sí. Al completar el pago, la web es tuya, sin licencias ocultas ni permanencias.',
+  },
+  {
+    q: '¿Ofrecéis mantenimiento después de la entrega?',
+    a: 'Sí. Tienes un mes de acompañamiento incluido y, después, nuestros <a href="/servicios/mantenimiento-web/">planes de mantenimiento</a> si quieres olvidarte de la parte técnica.',
+    aText: 'Sí. Tienes un mes de acompañamiento incluido y, después, nuestros planes de mantenimiento si quieres olvidarte de la parte técnica.',
+  },
+  {
+    q: '¿Dónde trabajáis?',
+    a: dondeTrabajamosHtml,
+    aText: dondeTrabajamosTexto,
+  },
+];
+
+const schema = schemaDisenoWeb({ servicios, beneficios, ventajas, pasos, faqs });
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaDisenoWeb)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <HeroServicesA
-    title='Diseño web y desarrollo a medida'
-    subtitle='Tu estrategia digital con AstracodeLAB'
-    text='En la era digital actual, tener una presencia online profesional no es solo una opción; es la base para el crecimiento y la visibilidad de cualquier negocio o proyecto. Tu página web es tu embajador digital, operando 24/7 para captar la atención, generar confianza y convertir visitantes en clientes fieles. En AstracodeLAB, vamos más allá de lo estético: diseñamos y desarrollamos soluciones web a medida que no solo lucen impecables, sino que también son herramientas estratégicas, ágiles y accesibles, pensadas para impulsar tus objetivos de negocio.'
-  />
-  <div class='container_main_services'>
-    <PorqNecesitoWeb />
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-    <AdvantagesSection
-      titulo='Qué ganas al elegir astracodelab como tu agencia web'
-      descripcion='AstracodeLAB es una agencia de diseño y desarrollo web, con equipo repartido en Barcelona, Málaga y Valencia prestando servicio a clientes en toda España. Nuestra metodología fusiona el estudio de negocio, la creatividad y un proceso de trabajo transparente para ofrecerte una página web que inspira confianza y convierte visitas en oportunidades reales.'
-      advantages={[
-        {
-          iconoComponent: Charge,
-          titulo: 'Carga rápida',
-          descripcion:
-            'El visitante no se marcha antes de ver tu mensaje. Nos aseguramos de que tu web cargue en cuestión de segundos. La optimización del rendimiento web es clave.',
-        },
-        {
-          iconoComponent: User,
-          titulo: 'Diseño centrado en el usuario',
-          descripcion:
-            'Navegación sencilla y lectura cómoda. Nuestras webs son accesibles para todos, garantizando una experiencia positiva para cada visitante.',
-        },
-        {
-          iconoComponent: Search,
-          titulo: 'Contenido listo para buscadores',
-          descripcion:
-            'Mayor visibilidad en Google sin trucos ni sobre-optimización. Estructuramos el contenido y desarrollamos tu sitio con un código optimizado.',
-        },
-        {
-          iconoComponent: Chart,
-          titulo: 'Proyectos escalables y adaptables',
-          descripcion:
-            'Tu proyecto puede crecer. Añade una tienda online, sistemas de reservas o funcionalidades multilingües cuando lo necesites, asegurando la longevidad y relevancia de tu inversión.',
-        },
-        {
-          iconoComponent: Comment,
-          titulo: 'Acompañamiento cercano y personalizado',
-          descripcion:
-            'Desde el primer contacto hasta el lanzamiento y el soporte continuo, te acompañamos en cada etapa. Respondemos a tus mensajes, llamadas o mails siempre en tu horario y con la atención que mereces.',
-        },
-      ]}
-    />
-    <NuestrosServicios />
-    <Buscas />
-    <section class='timeline-section'>
-      <div class='timeline-section-header'>
-        <TitleSecondary
-          text='¿Cuáles son las etapas que tiene un desarrollo de una página web?'
-          description='Nuestro proceso de creación de tu página web profesional es transparente, colaborativo y diseñado para garantizar tu tranquilidad en todo momento:'
-        />
-      </div>
-      <TimelineWrapper>
-        <PasoProceso
-          numero='1'
-          descripcion='Empezamos con una reunión para entender tu idea, tus objetivos y las referencias que te inspiran. Así dibujamos un alcance de proyecto realista y alineado con tus plazos.'
-        />
-        <PasoProceso
-          numero='2'
-          descripcion='Antes de hablar de colores, trazamos un mapa detallado con las secciones, flujos del usuario y la estructura de contenidos. Realizamos un análisis de tu mercado y de las palabras clave para definir una buena arquitectura web.'
-          descripcionSec='Creamos un prototipo en el que podrás ajustar colores, tipografía y jerarquía hasta que digas <strong>«ahora sí»</strong>.'
-        />
-        <PasoProceso
-          numero='3'
-          descripcion='Con la estructura firme, trabajamos en el estilo visual de tu marca: colores, tipografías y elementos gráficos. Creamos un prototipo donde podrás previsualizar y ajustar el diseño.'
-        />
-        <PasoProceso
-          numero='4'
-          descripcionSec='Nos ponemos manos a la obra con el código. Convertimos el diseño en una web funcional, accesible y adaptada a todos los dispositivos (móviles, tablets y ordenadores), asegurando un rendimiento óptimo.'
-        />
-        <PasoProceso
-          numero='5'
-          descripcionSec='Después de activar tu web, te proporcionamos un manual básico y te acompañamos durante el primer mes para cualquier ajuste o duda. Si lo deseas, puedes optar por nuestro plan de mantenimiento web mensual, si quieres olvidarte de la parte técnica.'
-        />
-      </TimelineWrapper>
-    </section>
-    <Listo />
+  <main class='rw'>
+    <div class='es-page'>
+      <!-- 1. HERO, con «¿Qué web necesitas?» -->
+      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+        <div class='es-wrap es-hero__inner'>
+          <div class='es-hero__text'>
+            <Breadcrumb items={[{ name: 'Diseño y desarrollo web', path: '/servicios/diseno-web/' }]} />
+            <h1 id='h-hero' class='es-hero__title'>Diseño web y desarrollo a medida <span>para tu negocio</span></h1>
+            <p class='es-hero__lede'>
+              Tu web es tu mejor comercial: trabaja a todas horas para captar la atención, generar confianza y convertir
+              visitas en clientes. Diseñamos y desarrollamos webs a medida que, además de verse bien, son herramientas rápidas,
+              accesibles y pensadas para tus objetivos.
+            </p>
+            <p class='rw-hero__price'>Desde <strong>{eur(planes.landing.precio)}</strong> + IVA</p>
+            <div class='es-actions'>
+              <a class='es-btn es-btn--primary' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+            <ul class='es-pills rw-hero__pills' aria-label='Cómo son nuestras webs'>
+              <li><ZonaIcon name='check' size={18} />Rápidas</li>
+              <li><ZonaIcon name='check' size={18} />Accesibles</li>
+              <li><ZonaIcon name='check' size={18} />Preparadas para Google</li>
+              <li><ZonaIcon name='check' size={18} />Tuyas, sin permanencias</li>
+            </ul>
+          </div>
+
+          <div class='rw-hero__art'>
+            <div class='dw-finder' data-finder={JSON.stringify(opciones)}>
+              <div class='dw-finder__card'>
+                <p class='dw-finder__title' id='dw-pregunta'>¿Qué web necesitas?</p>
+                <p class='dw-finder__hint'>Elige una opción y te decimos por dónde empezar.</p>
+                <div class='dw-finder__options' role='group' aria-labelledby='dw-pregunta'>
+                  {
+                    opciones.map((o, i) => (
+                      <button type='button' class='dw-finder__opt' data-opcion={i} aria-pressed={i === opcionInicial ? 'true' : 'false'}>
+                        {o.opcion}
+                      </button>
+                    ))
+                  }
+                </div>
+                <div class='dw-finder__result' aria-live='polite'>
+                  <p class='dw-finder__label'>Te recomendamos</p>
+                  <p class='dw-finder__plan' data-plan>{opciones[opcionInicial].plan}</p>
+                  <p class='dw-finder__desc' data-desc>{opciones[opcionInicial].desc}</p>
+                  <p class='dw-finder__price'>Desde <strong data-precio>{opciones[opcionInicial].precio}</strong> + IVA</p>
+                  <a class='es-btn es-btn--primary dw-finder__link' href={opciones[opcionInicial].href} data-link>
+                    <span data-enlace>{opciones[opcionInicial].enlace}</span>
+                    <ZonaIcon name='arrow' size={20} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. POR QUÉ NECESITAS UNA PÁGINA WEB: columnas con líneas -->
+      <section class='es-section' aria-labelledby='h-porque'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Por qué una web</span>
+            <h2 id='h-porque' class='es-h2'>¿Por qué necesitas una página web?</h2>
+            <p class='es-sub'>
+              Tus clientes deciden en segundos si confían en una marca, y casi siempre lo hacen por la primera impresión de
+              su web. Una página web profesional ya no es un lujo.
+            </p>
+          </div>
+          <ul class='rw-keeps'>
+            {
+              beneficios.map((b) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[b.icono]} />
+                  <h3 class='rw-keep__title'>{b.titulo}</h3>
+                  <p>{b.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. LOS TRES PILARES: bloque oscuro -->
+      <section class='es-section es-section--flush' aria-labelledby='h-pilares'>
+        <div class='es-wrap'>
+          <div class='es-team'>
+            <div class='es-team__text'>
+              <span class='es-team__eyebrow'>Una web eficaz</span>
+              <h2 id='h-pilares' class='es-h2'>No basta con un par de imágenes bonitas</h2>
+              <p>Una web que funciona de verdad se apoya en tres pilares:</p>
+            </div>
+            <ul class='es-team__list'>
+              {
+                pilares.map((p) => (
+                  <li>
+                    <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
+                      <circle cx='16' cy='16' r='16' class='fl' />
+                      <path d='M9.5 16.5l4.5 4.5 8.5-9.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='sd' />
+                    </svg>
+                    <div>
+                      <p class='es-team__item-title'>{p.titulo}</p>
+                      <p>{p.texto}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SERVICIOS: tarjetas con enlace y precio -->
+      <section class='es-section es-section--tint' aria-labelledby='h-servicios'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Servicios</span>
+            <h2 id='h-servicios' class='es-h2'>Nuestros servicios de diseño y desarrollo web</h2>
+            <p class='es-sub'>
+              Cada proyecto es único. Desde una web corporativa hasta una tienda online, una solución a medida para cada
+              objetivo.
+            </p>
+          </div>
+          <ul class='es-services'>
+            {
+              servicios.map((s) => (
+                <li class='es-card'>
+                  <div class='es-card__icon'>
+                    <svg class='es-icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[s.icono]} />
+                  </div>
+                  <h3 class='es-h3'>{s.titulo}</h3>
+                  <p>{s.texto}</p>
+                  {s.precio && <p class='dw-price'>{s.precio}</p>}
+                  {s.href && (
+                    <a class='es-card__link' href={s.href}>
+                      {s.enlace}
+                      <span aria-hidden='true'> →</span>
+                    </a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+          <div class='es-actions es-actions--center dw-calc'>
+            <a class='es-btn es-btn--primary' href='/calcula-tu-presupuesto/'>
+              Calcula tu presupuesto en un minuto
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. QUÉ GANAS: columnas con líneas -->
+      <section class='es-section' aria-labelledby='h-ventajas'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Por qué AstracodeLAB</span>
+            <h2 id='h-ventajas' class='es-h2'>Qué ganas al elegir AstracodeLAB</h2>
+            <p class='es-sub'>
+              Somos un estudio de diseño y desarrollo web con equipo en {ciudadesEquipoTexto}, y trabajamos con clientes de
+              toda España. Unimos el estudio de tu negocio, la creatividad y un proceso transparente para darte una web que
+              inspira confianza y convierte visitas en oportunidades.
+            </p>
+          </div>
+          <ul class='rw-keeps rw-keeps--filas'>
+            {
+              ventajas.map((v) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[v.icono]} />
+                  <h3 class='rw-keep__title'>{v.titulo}</h3>
+                  <p>{v.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. RESEÑAS -->
+      <ZonaComun bloque='resenas' titulo='Lo que dicen quienes ya han confiado en AstracodeLAB' />
+
+      <!-- 7. PROCESO -->
+      <section class='es-section' aria-labelledby='h-proceso'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Proceso</span>
+            <h2 id='h-proceso' class='es-h2'>¿Cuáles son las etapas del desarrollo de una página web?</h2>
+            <p class='es-sub'>Un proceso transparente y colaborativo, pensado para que estés tranquila o tranquilo en todo momento.</p>
+          </div>
+          <ol class='rw-steps'>
+            {
+              pasos.map((p, i) => (
+                <li class='es-step rw-step'>
+                  <span class='es-step__num' aria-hidden='true'>
+                    {i + 1}
+                  </span>
+                  <h3 class='rw-step__title'>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- 8. PREGUNTAS FRECUENTES -->
+      <section class='es-section es-section--tint' aria-labelledby='h-faq'>
+        <div class='es-wrap es-wrap--narrow'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>FAQ</span>
+            <h2 id='h-faq' class='es-h2'>Preguntas frecuentes sobre diseño y desarrollo web</h2>
+            <p class='es-sub'>Las dudas más habituales antes de encargar tu web.</p>
+          </div>
+          <div class='es-faqs'>
+            {
+              faqs.map((f, i) => (
+                <details class='es-faq' open={i === 0}>
+                  <summary>
+                    <h3 class='es-faq__q'>{f.q}</h3>
+                    <span class='es-faq__icon' aria-hidden='true'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                        <path class='es-faq__v' d='M12 5v14' />
+                        <path d='M5 12h14' />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class='es-faq__a'>
+                    <p set:html={f.a} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. ¿BUSCAS ALGO DIFERENTE? -->
+      <section class='es-section' aria-label='Proyectos a medida'>
+        <div class='es-wrap'>
+          <div class='es-final'>
+            <h2 class='es-h2'>¿Buscas algo diferente?</h2>
+            <p>
+              Si necesitas funciones específicas o tu idea se sale de lo habitual, analizamos tu negocio y tus objetivos para
+              diseñar una solución a medida, aunque todavía no esté en nuestro catálogo. Mira también nuestras
+              <a href='/servicios/funcionalidades-optimizacion-web/'>funcionalidades y optimización web</a>.
+            </p>
+            <div class='es-actions es-actions--center'>
+              <a class='es-btn es-btn--white' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--outline' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 10. CONTACTO -->
     <Contact />
-  </div>
+  </main>
 </Layout>
+
+<script>
+  // «¿Qué web necesitas?»: cada opción muestra el plan recomendado, su precio y su enlace.
+  type Opcion = { plan: string; desc: string; precio: string; href: string; enlace: string };
+  const finder = document.querySelector<HTMLElement>('[data-finder]');
+  if (finder?.dataset.finder) {
+    const opciones: Opcion[] = JSON.parse(finder.dataset.finder);
+    const botones = [...finder.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
+    const plan = finder.querySelector<HTMLElement>('[data-plan]')!;
+    const desc = finder.querySelector<HTMLElement>('[data-desc]')!;
+    const precio = finder.querySelector<HTMLElement>('[data-precio]')!;
+    const link = finder.querySelector<HTMLAnchorElement>('[data-link]')!;
+    const enlace = finder.querySelector<HTMLElement>('[data-enlace]')!;
+    botones.forEach((boton) =>
+      boton.addEventListener('click', () => {
+        const o = opciones[Number(boton.dataset.opcion)];
+        plan.textContent = o.plan;
+        desc.textContent = o.desc;
+        precio.textContent = o.precio;
+        link.href = o.href;
+        enlace.textContent = o.enlace;
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+      })
+    );
+  }
+</script>

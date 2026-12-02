@@ -1,43 +1,305 @@
-.why-sistemas-de-reservas {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.875rem 1.25rem 0 1.25rem;
+@use './variables.scss' as *;
+
+// Página /servicios/sistemas-de-reservas/: solo lo propio de esta página
+// (reserva de ejemplo en el hero y tipos de negocio en el bloque oscuro).
+// Hero, columnas con líneas, lista con marcas y precio están en ServicioPagina.scss.
+
+// ------------------------------------------------------------------
+// Reserva de ejemplo (se puede usar: servicio, día y hora)
+// ------------------------------------------------------------------
+.sr-demo {
+  position: relative;
+  max-width: 26rem;
   margin: 0 auto;
 
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0rem 7.5rem;
+  figcaption {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: $fs-sm;
+    color: var(--mut);
+
+    // deja sitio a la etiqueta flotante del borde inferior
+    @media (min-width: 64rem) {
+      margin-top: 2.25rem;
+    }
   }
 
-  @media (min-width: 64rem) {
-    padding: 7.5rem 0rem 0rem 0rem;
-    max-width: 56.5rem;
-    margin: 0 auto;
+  // «.sr-demo &» para ganar a «.es-page p», que pone margin: 0 y el color gris
+  &__card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    border: 1px solid var(--bd);
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow: 0 30px 60px -24px rgba($title-color, 0.35);
   }
 
-  @media (min-width: 90rem) {
-    max-width: 64rem;
-    margin: 0 auto;
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--bd);
+  }
+
+  .sr-demo &__title {
+    font-size: $fs-lg;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  &__tag {
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--tl);
+    color: var(--ac);
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .sr-demo &__label {
+    margin-top: 0.375rem;
+    font-size: $fs-sm;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  &__slots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  // Botones de opción (servicio, día y hora)
+  &__opt {
+    min-height: 2.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1.5px solid var(--bd);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: $fs-sm;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover:not(:disabled):not([aria-pressed='true']) {
+      border-color: var(--ac);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #fff;
+    }
+
+    &:disabled {
+      background: var(--t0);
+      color: var(--t3);
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--ac);
+      outline-offset: 2px;
+    }
+
+    &--day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.125rem;
+      padding: 0.5rem 0;
+      border-radius: 0.875rem;
+
+      small {
+        font-size: $fs-xs;
+        font-weight: 500;
+      }
+
+      strong {
+        font-size: $fs-base;
+      }
+
+      &:disabled {
+        text-decoration: none;
+      }
+    }
+
+    &--slot {
+      padding: 0.5rem 0;
+      border-radius: 0.75rem;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 0.5rem;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  // Reserva confirmada
+  &__done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 0 0.5rem;
+    text-align: center;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__check {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .es-icon {
+      stroke: var(--dk);
+      stroke-width: 3;
+    }
+  }
+
+  .sr-demo &__done-title {
+    font-size: $fs-xl;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .sr-demo &__done-text {
+    font-size: $fs-base;
+    color: var(--mut);
+  }
+
+  .sr-demo &__again {
+    margin-top: 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--ac);
+    font-family: inherit;
+    font-size: $fs-sm;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  // Etiquetas flotantes alrededor de la tarjeta (solo en pantallas grandes)
+  &__float {
+    position: absolute;
+    z-index: 2;
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 14px 30px -12px rgba($title-color, 0.35);
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+
+    @media (min-width: 64rem) {
+      display: inline-flex;
+    }
+
+    // Sobre el borde de la tarjeta, dentro del margen interior: no tapan ningún botón
+    &--bell {
+      top: -1.5rem;
+      right: -2.5rem;
+    }
+
+    &--cal {
+      bottom: -1.5rem;
+      left: -2.5rem;
+    }
+  }
+
+  &__float-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .es-icon {
+      stroke: var(--dk);
+    }
   }
 }
-.faqs-section {
+
+// ------------------------------------------------------------------
+// Tipos de negocio (en el bloque oscuro)
+// ------------------------------------------------------------------
+.sr-types {
+  flex: 1 1 22.5rem;
+  min-width: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3.75rem 1.25rem 0rem 1.25rem;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.625rem;
 
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0rem 7.5rem;
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-size: $fs-base;
+    font-weight: 500;
   }
 
-  @media (min-width: 64rem) {
-    padding: 3.75rem 0rem 0rem 0rem;
-    max-width: 56.5rem;
-    margin: 0 auto;
+  .es-icon {
+    stroke: var(--lime);
+    stroke-width: 2.6;
   }
+}
 
-  @media (min-width: 90rem) {
-    max-width: 64rem;
-    margin: 0 auto;
+@media (prefers-reduced-motion: reduce) {
+  .sr-demo__opt {
+    transition: none;
   }
 }

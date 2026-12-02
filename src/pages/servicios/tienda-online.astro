@@ -1,104 +1,408 @@
 ---
-import '../../styles/ecommerce.scss';
-import HeroSecondary from '../../layouts/components/HeroSecondary.astro';
-import heroImgEcommerce from '../../images/ecommerce.svg';
 import Layout from '../../layouts/Layout.astro';
-import TitleSecondary from '../../layouts/components/Titles/TitleSecondary.astro';
-import BenefitsSection from '../../layouts/components/BenefitsSection.astro';
-import QueIncluye from '../../layouts/components/QueIncluye.astro';
-import Ecommerce from '../../images/ecommerce.jpg';
-import BannerCta from '../../layouts/components/Banners/BannerCta.astro';
-import FaqsSection from '../../layouts/components/FaqsSection.astro';
-import { faqsEcommerce } from '../../layouts/components/accordeon/Faqs.js';
+import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
+import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
+import Breadcrumb from '../../layouts/components/Breadcrumb.astro';
+import { planes, eur } from '../../data/precios.js';
 import { schemaTiendaOnline } from '../../data/schemas/tienda-online.js';
+import '../../styles/PaginasLocales.scss';
+import '../../styles/ServicioPagina.scss';
+import '../../styles/ecommerce.scss';
 
-const benefits = [
+const precio = eur(planes.ecommerce.precio);
+// Hasta este número de productos vale el precio de partida (precios.js)
+const productos = planes.ecommerce.productosIncluidos;
+
+const title = 'Diseño de tiendas online para pymes | AstracodeLAB';
+const description = `Tiendas online a medida para pymes y autónomos: diseño propio, pagos seguros, adaptadas al móvil y formación para gestionarlas. Desde ${precio} + IVA.`;
+const permalink = Astro.url.href;
+const image = 'https://astracodelab.com/og_ecommerce.png';
+const robots = 'index, follow';
+
+// Igual que en las páginas de zona: mientras no exista la calculadora, los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+// Iconos de línea propios de esta página (mismo trazo que ZonaIcon).
+const iconos = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/>',
+  euro: '<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  box: '<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+};
+
+// Por qué una tienda online (el schema lo lee de aquí)
+const beneficios = [
   {
-    titulo: 'Venta sin horarios',
-    descripcion:
-      'Tu tienda online no cierra nunca. Estés durmiendo o de vacaciones, tus productos o servicios están disponibles para clientes de todo el mundo, en cualquier momento.',
+    icono: 'clock',
+    titulo: 'Vende sin horarios',
+    texto:
+      'Tu tienda online no cierra nunca. Aunque estés durmiendo o de vacaciones, tus productos o servicios están disponibles a cualquier hora y para clientes de cualquier lugar.',
   },
   {
-    titulo: 'Aumento en conversiones',
-    descripcion:
-      'Desde la facilidad de navegación hasta un proceso de pago seguro y eficiente, cada elemento de tu tienda online está diseñado para guiar al usuario hacia la compra, maximizando tus tasas de conversión.',
+    icono: 'cart',
+    titulo: 'Más ventas',
+    texto:
+      'De la navegación al pago, cada elemento de la tienda está pensado para llevar a la persona hasta la compra, de forma fácil, rápida y segura.',
   },
   {
+    icono: 'euro',
     titulo: 'Costes operativos más bajos',
-    descripcion:
-      'A diferencia de un local físico, una tienda online reduce gastos fijos y te permite escalar con mayor libertad. Automatiza pagos, envíos y gestión de pedidos fácilmente.',
+    texto:
+      'A diferencia de un local físico, una tienda online reduce los gastos fijos y te deja crecer con más libertad. Además, automatiza pagos, envíos y la gestión de pedidos.',
   },
   {
-    titulo: 'Datos reales para mejores decisiones',
-    descripcion:
-      'Analiza qué buscan tus clientes, cómo navegan, qué productos generan más interés y optimiza tu estrategia con información tangible.',
+    icono: 'chart',
+    titulo: 'Datos reales para decidir mejor',
+    texto:
+      'Analiza qué buscan tus clientes, cómo navegan y qué productos les interesan más, y ajusta tu estrategia con información real.',
   },
   {
-    titulo: 'Mayor visibilidad en buscadores',
-    descripcion:
-      'Un e-commerce optimizado para SEO te ayuda a aparecer en los primeros resultados de Google, lo que significa más visitas y más oportunidades de venta.',
+    icono: 'search',
+    titulo: 'Más visibilidad en Google',
+    texto: 'Una tienda optimizada para SEO te ayuda a aparecer en los buscadores, y eso significa más visitas y más oportunidades de venta.',
   },
 ];
 
-const title = 'Diseño de Tienda Online Profesional | E-commerce para Pymes | AstracodeLAB';
-const description =
-  'Crea tu tienda online profesional: diseño personalizado, catálogo de productos, pasarelas de pago seguras, responsive y optimizado para SEO. Vende 24/7. Consultoría gratuita.';
-const permalink = Astro.url.href;
-const image ='https://astracodelab.com/og_ecommerce.png';
-const robots = 'index, follow';
+// Qué incluye
+const incluye = [
+  {
+    titulo: 'Diseño personalizado',
+    texto:
+      'Cada negocio tiene su identidad. Tu tienda la reflejará con un diseño único, coherente con tu marca y profesional en todos los dispositivos.',
+  },
+  {
+    titulo: 'Catálogo de productos optimizado',
+    texto: 'Gestión y carga inicial de tus productos, con opciones para ampliar el catálogo cuando lo necesites.',
+  },
+  { titulo: 'Pasarelas de pago seguras', texto: 'Configuramos los métodos de pago: tarjeta, PayPal y otros.' },
+  { titulo: 'Adaptada a todos los dispositivos', texto: 'Tu tienda se verá y funcionará bien en ordenadores, tablets y móviles.' },
+  {
+    titulo: 'Soporte tras el lanzamiento',
+    texto:
+      'El lanzamiento es solo el principio. Te acompañamos durante el primer mes después de publicar la tienda y, después, tienes planes de mantenimiento para que siga actualizada y segura.',
+  },
+  {
+    titulo: 'Formación para gestionarla tú',
+    texto: 'Te enseñamos a actualizar y administrar tu tienda para que puedas hacerlo de forma autónoma.',
+  },
+];
+
+// Lo que trae el plan E-commerce (mismo contenido que la tarjeta de precios)
+const incluyePrecio = [
+  'Tienda online optimizada',
+  'Adaptada a todos los dispositivos',
+  'Activación o migración de dominio',
+  `Hasta ${productos} productos`,
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Cuánto cuesta una tienda online?',
+    a: `Nuestro plan E-commerce parte de ${precio} + IVA para tiendas de hasta ${productos} productos. Si tienes más, te hacemos un presupuesto a medida.`,
+  },
+  {
+    q: '¿La tienda online estará adaptada a móviles y tablets?',
+    a: 'Sí. Tu tienda se verá y funcionará bien en cualquier dispositivo: ordenadores, tablets y móviles.',
+  },
+  {
+    q: '¿Cuántos productos puedo tener? ¿Me enseñaréis a gestionarlos?',
+    a: `Puedes tener todos los productos que necesites. El precio de partida es para tiendas de hasta ${productos} productos; con más, te hacemos un presupuesto a medida. Al terminar, te damos un manual y una formación básica para que gestiones tú el inventario, los precios, las descripciones y los pedidos. Si prefieres delegarlo, podemos encargarnos nosotras.`,
+  },
+  {
+    q: '¿Qué métodos de pago puedo ofrecer?',
+    a: 'Configuramos pasarelas de pago seguras: tarjeta, PayPal y otros métodos de pago.',
+  },
+  {
+    q: '¿El servicio incluye dominio y hosting?',
+    a: 'Sí, incluye la gestión inicial y la configuración de tu dominio y tu hosting. Más información en <a href="/servicios/hosting-dominio/">hosting y dominio</a>.',
+    aText: 'Sí, incluye la gestión inicial y la configuración de tu dominio y tu hosting.',
+  },
+  {
+    q: '¿Ofrecéis mantenimiento cuando la tienda esté publicada?',
+    a: 'Sí. Tienes un mes de acompañamiento tras el lanzamiento y, después, <a href="/servicios/mantenimiento-web/">planes de mantenimiento</a> para e-commerce, fundamentales para que tu tienda funcione bien a largo plazo.',
+    aText:
+      'Sí. Tienes un mes de acompañamiento tras el lanzamiento y, después, planes de mantenimiento para e-commerce, fundamentales para que tu tienda funcione bien a largo plazo.',
+  },
+];
+
+const schema = schemaTiendaOnline({ beneficios, incluye, faqs });
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaTiendaOnline)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <section class='ecommerce'>
-    <div class='container_main_services'>
-      <HeroSecondary
-        title='Tiendas online y e-commerce:'
-        subtitle='Vende sin límites, conecta con más clientes'
-        text='Tener una tienda online ya no es solo una ventaja, es una necesidad para cualquier negocio que quiera crecer. Un ecommerce bien diseñado se convierte en tu escaparate digital. Podrás vender tus  productos o servicios 24/7, a clientes de cualquier lugar. Ahora bien, no basta con tener un ecommerce y “estar online”. El 73% de los usuarios abandona tiendas online con diseños anticuados o procesos de compra lentos. Por eso, en AstracodeLAB nos enfocamos en crear tiendas online profesionales, pensadas especialmente para pymes y autónomos. Combinamos una estética moderna con una estructura funcional, diseñada para algo más que verse bien: convertir visitas en ventas reales.'
-        image={heroImgEcommerce}
-        alt='Ilustración de comercio electrónico con carrito de compras sobre una laptop, tarjetas bancarias, paquetes y elementos de seguridad digital.'
-      />
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-      <article class='ecommerce__intro'>
-        <TitleSecondary
-          text='¿Por qué necesitas una tienda online profesional?'
-          description='Hoy más que nunca, comprar online se ha vuelto parte de la rutina diaria. La gente compra desde el sofá, en el metro o mientras espera un café.  Los consumidores ya no buscan solo buenos productos: esperan comodidad, variedad y rapidez. Por eso, es necesario que tu tienda online esté bien diseñada para llegar a más clientes y competir a nivel global. Además con un e-commerce podrás optimizar todos los procesos desde que el usuario encuentra tu producto hasta la confirmación de la venta, asegurando una experiencia rápida y segura para tus clientes.'
-        />
-        <BenefitsSection titulo='Beneficios clave de un e-commerce profesional:' benefits={benefits} />
-      </article>
+  <main class='rw'>
+    <div class='es-page'>
+      <!-- 1. HERO, con la tienda y el recorrido de compra -->
+      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+        <div class='es-wrap es-hero__inner'>
+          <div class='es-hero__text'>
+            <Breadcrumb
+              items={[
+                { name: 'Diseño y desarrollo web', path: '/servicios/diseno-web/' },
+                { name: 'Tienda online', path: '/servicios/tienda-online/' },
+              ]}
+            />
+            <h1 id='h-hero' class='es-hero__title'>
+              Tienda online profesional que <span>convierte visitas en ventas</span>
+            </h1>
+            <p class='es-hero__lede'>
+              Tu tienda online es tu escaparate digital: vende tus productos o servicios a cualquier hora y a clientes de
+              cualquier lugar. La diseñamos para pymes y autónomos, con una estética moderna y una estructura pensada para
+              vender, no solo para verse bien.
+            </p>
+            <p class='rw-hero__price'>Desde <strong>{precio}</strong> + IVA</p>
+            <div class='es-actions'>
+              <a class='es-btn es-btn--primary' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+            <ul class='es-pills rw-hero__pills' aria-label='Incluido en la tienda online'>
+              <li><ZonaIcon name='check' size={18} />Pagos seguros</li>
+              <li><ZonaIcon name='check' size={18} />Formación para gestionarla</li>
+              <li><ZonaIcon name='check' size={18} />Un mes de soporte</li>
+            </ul>
+          </div>
 
-      <QueIncluye
-        title='¿Qué incluye nuestro servicio de diseño y desarrollo de tiendas online?'
-        intro='En AstracodeLAB, ofrecemos un servicio integral para la creación de tu tienda online, asegurando que todos los aspectos importantes, estén cubiertos para que tengas éxito en tu negocio.'
-        image={Ecommerce.src}
-        paragraphs={[
-          '<b>Diseño personalizado:</b> Cada negocio tiene una identidad única. El desarrollo debe adaptarse a tu marca, ofreciendo una experiencia visual coherente y profesional en todos los dispositivos. Tu tienda online reflejará esa identidad con un diseño único.',
-
-          '<b>Catálogo de Productos Optimizado:</b> Gestión y carga inicial de productos, con opciones para ampliar el catálogo',
-          '<b>Pasarelas de Pago Seguras:</b> Configuración de métodos de pago (tarjeta, PayPal, etc.).',
-          '<b>Diseño Responsive y Multidispositivo:</b> Tu e-commerce se verá y funcionará perfectamente en ordenadores, tablets y móviles.',
-          '<b>Soporte Post-Lanzamiento:</b> El lanzamiento es solo inicio. Es necesario mantener tu sitio actualizado y seguro. Para ello recibirás acompañamiento y asistencia durante el primer mes tras la publicación de tu tienda. Después, te ofrecemos planes de  mantenimiento web para que siempre te sientas protegido y acompañado.',
-          '<b>Formación y autonomía en la gestión:</b> Te capacitamos para que puedas actualizar y administrar tu tienda de forma autónoma.',
-        ]}
-        alt='Persona diseñando una tienda en línea desde una laptop, utilizando una plataforma de diseño web con una interfaz gráfica moderna.'
-      />
-
-      <BannerCta
-        titulo='¿Listo para abrir tu tienda online y multiplicar tus ventas?'
-        descripcion='Si estás buscando una tienda online profesional, moderna y que realmente funcione, en AstracodeLAB estamos listos para ayudarte a dar ese paso. No pierdas la oportunidad de invertir en un e-commerce. Este será un elemento clave para el futuro y el crecimiento de tu negocio.'
-        texto='¿Quieres una tienda online que venda? Agenda tu reunión gratuita'
-        className='linkSecondaryGreen'
-      />
-
-      <section class='ecommerceFinal'>
-        <FaqsSection titulo='Preguntas frecuentes sobre tiendas online y e-commerce' faqs={faqsEcommerce} />
+          <div class='rw-hero__art'>
+            <figure class='to-shop'>
+              <svg
+                viewBox='0 0 600 420'
+                role='img'
+                aria-label='Ilustración de una tienda online: catálogo de productos, carrito, pago seguro y confirmación del pedido'>
+                <path d='M572 18q4 14 18 18-14 4-18 18-4-14-18-18 14-4 18-18z' class='fl'></path>
+                <circle cx='590' cy='392' r='6' class='f2'></circle>
+                <!-- ventana -->
+                <rect x='34' y='40' width='430' height='316' rx='22' class='f3'></rect>
+                <rect x='24' y='28' width='430' height='316' rx='22' class='fw'></rect>
+                <path d='M24 50a22 22 0 0 1 22-22h386a22 22 0 0 1 22 22v8H24z' class='f5'></path>
+                <circle cx='46' cy='43' r='4.5' class='fw'></circle>
+                <circle cx='62' cy='43' r='4.5' class='fw' fill-opacity='.7'></circle>
+                <circle cx='78' cy='43' r='4.5' class='fw' fill-opacity='.45'></circle>
+                <rect x='120' y='36' width='160' height='14' rx='7' class='fw' fill-opacity='.28'></rect>
+                <!-- cabecera de la tienda: logo, buscador y carrito -->
+                <circle cx='52' cy='80' r='9' class='f5'></circle>
+                <rect x='66' y='76' width='40' height='8' rx='4' class='f4'></rect>
+                <rect x='180' y='68' width='150' height='24' rx='12' class='f1'></rect>
+                <g class='to-shop__icon sa' transform='translate(188 72) scale(.67)' set:html={iconos.search}></g>
+                <rect x='210' y='77' width='70' height='6' rx='3' class='f2'></rect>
+                <g class='to-shop__icon sa' transform='translate(406 68) scale(1)' set:html={iconos.cart}></g>
+                <circle cx='430' cy='68' r='7' class='fl'></circle>
+                <!-- productos -->
+                {
+                  [44, 178, 312].map((x, i) => (
+                    <Fragment>
+                      <rect x={x} y='108' width='118' height='82' rx='12' class='f1' />
+                      {i === 0 && <circle cx={x + 59} cy='149' r='22' class='f4' />}
+                      {i === 1 && <rect x={x + 37} y='127' width='44' height='44' rx='10' class='f3' />}
+                      {i === 2 && <path d={`M${x + 59} 126l24 44h-48z`} class='f5' />}
+                      <rect x={x} y='200' width='80' height='8' rx='4' class='f5' />
+                      <rect x={x} y='214' width='40' height='8' rx='4' class='f4' />
+                      <rect x={x} y='230' width='118' height='24' rx='12' class={i === 1 ? 'fl' : 'f5'} />
+                      {i === 1 ? (
+                        <path d={`M${x + 50} 242l6 6 12-12`} fill='none' class='sd' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' />
+                      ) : (
+                        <rect x={x + 34} y='239' width='50' height='6' rx='3' class='fw' />
+                      )}
+                    </Fragment>
+                  ))
+                }
+                <!-- envíos y pedidos -->
+                <rect x='44' y='276' width='160' height='48' rx='14' class='f1'></rect>
+                <g class='to-shop__icon sa' transform='translate(56 288)' set:html={iconos.truck}></g>
+                <rect x='88' y='292' width='90' height='7' rx='3.5' class='f4'></rect>
+                <rect x='88' y='304' width='60' height='5' rx='2.5' class='f2'></rect>
+                <rect x='216' y='276' width='160' height='48' rx='14' class='f1'></rect>
+                <g class='to-shop__icon sa' transform='translate(228 288)' set:html={iconos.box}></g>
+                <rect x='260' y='292' width='90' height='7' rx='3.5' class='f4'></rect>
+                <rect x='260' y='304' width='60' height='5' rx='2.5' class='f2'></rect>
+                <!-- pago seguro -->
+                <rect x='392' y='196' width='196' height='150' rx='18' class='f3'></rect>
+                <rect x='384' y='188' width='196' height='150' rx='18' class='fw'></rect>
+                <rect x='400' y='204' width='70' height='8' rx='4' class='f5'></rect>
+                <g class='to-shop__icon sa' transform='translate(550 199) scale(.75)' set:html={iconos.lock}></g>
+                <rect x='400' y='222' width='164' height='52' rx='10' class='f5'></rect>
+                <rect x='412' y='234' width='22' height='16' rx='4' class='fl'></rect>
+                <rect x='412' y='258' width='90' height='5' rx='2.5' class='fw' fill-opacity='.6'></rect>
+                <rect x='400' y='288' width='164' height='30' rx='15' class='fl'></rect>
+                <rect x='440' y='300' width='84' height='6' rx='3' class='fd'></rect>
+                <rect x='432' y='326' width='100' height='4' rx='2' class='f2'></rect>
+                <!-- pedido confirmado -->
+                <rect x='8' y='356' width='212' height='52' rx='16' class='f2'></rect>
+                <rect x='4' y='352' width='212' height='52' rx='16' class='fw'></rect>
+                <circle cx='30' cy='378' r='13' class='fl'></circle>
+                <path d='M24 378l4.5 4.5 8-9' fill='none' class='sd' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'></path>
+                <rect x='52' y='368' width='110' height='7' rx='3.5' class='f5'></rect>
+                <rect x='52' y='382' width='80' height='5' rx='2.5' class='f2'></rect>
+                <!-- números del recorrido -->
+                {
+                  [
+                    { n: 1, x: 338, y: 68 },
+                    { n: 2, x: 298, y: 230 },
+                    { n: 3, x: 580, y: 188 },
+                    { n: 4, x: 216, y: 352 },
+                  ].map((m) => (
+                    <Fragment>
+                      <circle cx={m.x} cy={m.y} r='13' class='f5' stroke='#fff' stroke-width='3' />
+                      <text x={m.x} y={m.y} dy='.35em' text-anchor='middle' fill='#fff'>
+                        {m.n}
+                      </text>
+                    </Fragment>
+                  ))
+                }
+              </svg>
+              <figcaption>
+                <ol class='to-shop__flow' aria-label='Recorrido de compra'>
+                  <li><span class='to-shop__num' aria-hidden='true'>1</span>Encuentra el producto</li>
+                  <li><span class='to-shop__num' aria-hidden='true'>2</span>Lo añade al carrito</li>
+                  <li><span class='to-shop__num' aria-hidden='true'>3</span>Paga de forma segura</li>
+                  <li><span class='to-shop__num' aria-hidden='true'>4</span>Recibe la confirmación</li>
+                </ol>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </section>
-      <section class='ecommerceFinal'>
-        <Contact />
+
+      <!-- 2. POR QUÉ UNA TIENDA ONLINE: columnas con líneas -->
+      <section class='es-section' aria-labelledby='h-porque'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Por qué una tienda online</span>
+            <h2 id='h-porque' class='es-h2'>¿Por qué necesitas una tienda online profesional?</h2>
+            <p class='es-sub'>
+              Comprar online ya es parte de la rutina: desde el sofá, en el metro o mientras se espera un café. Tus clientes
+              buscan comodidad, variedad y rapidez, y una tienda bien diseñada cuida todo el recorrido, desde que encuentran
+              tu producto hasta que confirman la compra.
+            </p>
+          </div>
+          <ul class='rw-keeps rw-keeps--filas'>
+            {
+              beneficios.map((b) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[b.icono]} />
+                  <h3 class='rw-keep__title'>{b.titulo}</h3>
+                  <p>{b.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. QUÉ INCLUYE: lista con marcas en dos columnas -->
+      <section class='es-section es-section--tint' aria-labelledby='h-incluye'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Qué incluye</span>
+            <h2 id='h-incluye' class='es-h2'>Qué incluye nuestro servicio de tiendas online</h2>
+            <p class='es-sub'>Un servicio completo para crear tu tienda, con todo lo importante cubierto:</p>
+          </div>
+          <ul class='rw-checks'>
+            {
+              incluye.map((e) => (
+                <li>
+                  <span class='rw-checks__mark' aria-hidden='true'>
+                    <ZonaIcon name='check' size={16} />
+                  </span>
+                  <div>
+                    <h3 class='rw-checks__title'>{e.titulo}</h3>
+                    <p>{e.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. PRECIO: banda de color a todo el ancho -->
+      <section class='rw-price' aria-labelledby='h-precio'>
+        <div class='es-wrap rw-price__inner'>
+          <div class='rw-price__text'>
+            <span class='es-team__eyebrow'>Precio</span>
+            <h2 id='h-precio' class='es-h2'>¿Cuánto cuesta una tienda online?</h2>
+            <p>
+              Nuestro plan E-commerce es ideal para pymes y emprendedores. El precio de partida es para tiendas de hasta
+              {productos} productos; si tienes más, te hacemos un presupuesto a medida. Los extras y la optimización son
+              opcionales, y la primera asesoría es gratuita.
+            </p>
+            <ul class='rw-price__list'>
+              {
+                incluyePrecio.map((item) => (
+                  <li>
+                    <ZonaIcon name='check' size={20} />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class='rw-price__offer'>
+            <p class='rw-price__from'>E-commerce desde</p>
+            <p class='rw-price__amount'>
+              {precio} <span class='rw-price__tax'>+ IVA</span>
+            </p>
+            <a class='es-btn es-btn--white' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='rw-price__wa' href='/calcula-tu-presupuesto/'>Calcula tu precio en un minuto</a>
+            <a class='rw-price__wa' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              O escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. RESEÑAS -->
+      <ZonaComun bloque='resenas' titulo='Lo que dicen quienes ya han confiado en AstracodeLAB' />
+
+      <!-- 6. PREGUNTAS FRECUENTES -->
+      <section class='es-section' aria-labelledby='h-faq'>
+        <div class='es-wrap es-wrap--narrow'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>FAQ</span>
+            <h2 id='h-faq' class='es-h2'>Preguntas frecuentes sobre tiendas online</h2>
+            <p class='es-sub'>Las dudas más habituales antes de abrir tu tienda online.</p>
+          </div>
+          <div class='es-faqs'>
+            {
+              faqs.map((f, i) => (
+                <details class='es-faq' open={i === 0}>
+                  <summary>
+                    <h3 class='es-faq__q'>{f.q}</h3>
+                    <span class='es-faq__icon' aria-hidden='true'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                        <path class='es-faq__v' d='M12 5v14' />
+                        <path d='M5 12h14' />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class='es-faq__a'>
+                    <p set:html={f.a} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
       </section>
     </div>
-  </section>
+
+    <!-- 7. CONTACTO -->
+    <Contact />
+  </main>
 </Layout>

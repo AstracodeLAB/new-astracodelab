@@ -1,30 +1,343 @@
-@use 'sass:map';
 @use './variables.scss' as *;
 
-.beneficios {
-  padding: 0;
+// Página /servicios/redisenio-web/: solo lo propio de esta página (comparador antes/después y señales).
+// Hero, «Qué se mantiene», proceso y precio están en ServicioPagina.scss (compartido con otras páginas de servicio).
+
+// ------------------------------------------------------------------
+// Comparador antes / después
+// ------------------------------------------------------------------
+.rw-compare {
+  max-width: 36rem;
+  margin: 0 auto;
+
+  &__frame {
+    position: relative;
+    aspect-ratio: 560 / 400;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid var(--bd);
+    background: #efeef3;
+    box-shadow: 0 30px 60px -24px rgba($title-color, 0.35);
+
+    &:has(.rw-compare__range:focus-visible) {
+      outline: 3px solid var(--ac);
+      outline-offset: 4px;
+    }
+  }
+
+  &__layer {
+    position: absolute;
+    inset: 0;
+
+    &--before {
+      background: repeating-linear-gradient(0deg, #efeef3 0 22px, #e9e7ef 22px 23px);
+    }
+
+    &--after {
+      background: linear-gradient(150deg, var(--t1) 0%, var(--t0) 60%);
+      clip-path: inset(0 0 0 var(--pos));
+    }
+  }
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__tag {
+    position: absolute;
+    top: 0.875rem;
+    z-index: 1;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+
+    &--before {
+      left: 0.875rem;
+      background: #fff;
+      border: 1px solid #d6d3de;
+      color: #5a5584;
+    }
+
+    &--after {
+      right: 0.875rem;
+      background: var(--ac);
+      color: #fff;
+    }
+  }
+
+  &__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    z-index: 2;
+    width: 3px;
+    transform: translateX(-50%);
+    background: #fff;
+    box-shadow: 0 0 18px rgba($title-color, 0.3);
+    pointer-events: none;
+  }
+
+  &__knob {
+    position: absolute;
+    top: 50%;
+    left: var(--pos);
+    z-index: 3;
+    width: 3rem;
+    height: 3rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ac);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba($title-color, 0.28);
+    pointer-events: none;
+
+    // Pista visual de que se puede arrastrar (desaparece al usarlo)
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.375rem;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      animation: rw-pulse 2.2s ease-out infinite;
+    }
+  }
+
+  &__frame.is-touched &__knob::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  // El deslizador nativo cubre todo el marco: se arrastra desde cualquier punto y funciona con teclado.
+  &__range {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+
+    &::-webkit-slider-runnable-track {
+      height: 100%;
+    }
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 2px;
+      height: 100%;
+    }
+
+    &::-moz-range-thumb {
+      width: 2px;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  &__caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: $fs-sm;
+    color: var(--mut);
+
+    svg {
+      color: var(--ac);
+    }
+  }
 }
 
-.proceso {
-  padding: 1.875rem 1.25rem 1.875rem 1.25rem;
-
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0 7.5rem;
+@keyframes rw-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
   }
-
-  @media (min-width: 64rem) {
-    padding: 7.5rem 0 0 0;
-    max-width: 56.5rem;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 90rem) {
-    max-width: 64rem;
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
   }
 }
 
-.preguntas {
-  @media (min-width: 48rem) {
-    padding: 0 90px;
+// ------------------------------------------------------------------
+// 2. Señales
+// ------------------------------------------------------------------
+.rw-signals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18.5rem, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.rw-signal {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: #fff;
+  border: 1px solid var(--bd);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--t2);
+    box-shadow: 0 24px 48px -28px rgba($title-color, 0.4);
+  }
+
+  > p {
+    font-size: $fs-base;
+    color: var(--mut);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+  }
+
+  &__icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: none;
+    border-radius: 1rem;
+    background: var(--tl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--light {
+      background: rgba(255, 255, 255, 0.14);
+
+      .es-icon {
+        stroke: var(--lime);
+      }
+    }
+  }
+
+  &__num {
+    font-size: $fs-3xl;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--t2);
+  }
+
+  &__title {
+    @include type(h4);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  &__fix {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--bd);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    p {
+      font-size: $fs-base;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+  }
+
+  &__fix-label {
+    display: block;
+    margin-bottom: 0.125rem;
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ac);
+  }
+
+  &__check {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .es-icon {
+      stroke: var(--dk);
+      stroke-width: 3;
+    }
+  }
+
+  // Tarjeta final: llamada a la acción
+  &--cta {
+    justify-content: center;
+    border: 0;
+    background: linear-gradient(160deg, var(--ac) 0%, var(--acd2) 100%);
+    color: #fff;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -5rem;
+      bottom: -5rem;
+      width: 13rem;
+      height: 13rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .rw-signal__title {
+      color: #fff;
+    }
+
+    > p {
+      color: var(--t1);
+    }
+
+    .es-btn {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      margin-top: 0.5rem;
+    }
+
+    a:focus-visible {
+      outline-color: #fff;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-signal {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }

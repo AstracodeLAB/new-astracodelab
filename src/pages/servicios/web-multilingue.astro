@@ -1,113 +1,423 @@
 ---
-import '../../styles/web-multilingue.scss';
-import HeroSecondary from '../../layouts/components/HeroSecondary.astro';
-import heroImgMultilang from '../../images/multilingue.svg';
 import Layout from '../../layouts/Layout.astro';
-import TitleSecondary from '../../layouts/components/Titles/TitleSecondary.astro';
-import BenefitsSection from '../../layouts/components/BenefitsSection.astro';
-import QueIncluye from '../../layouts/components/QueIncluye.astro';
-import ImgIncluye from '../../images/backgroundImageSectionWhy.jpg';
-import BannerCta from '../../layouts/components/Banners/BannerCta.astro';
-import FaqsSection from '../../layouts/components/FaqsSection.astro';
-import { faqsMultilang } from '../../layouts/components/accordeon/Faqs.js';
+import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
+import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
-import idiomas from '../../images/idiomas.jpg';
+import Breadcrumb from '../../layouts/components/Breadcrumb.astro';
+import { extras, eur } from '../../data/precios.js';
 import { schemaWebMultilingue } from '../../data/schemas/web-multilingue.js';
+import '../../styles/PaginasLocales.scss';
+import '../../styles/ServicioPagina.scss';
+import '../../styles/web-multilingue.scss';
 
-const title = 'Diseño de Web Multilingüe Profesional | Expande tu Negocio Globalmente';
-const description =
-  'Web multilingüe profesional: estructura optimizada, SEO internacional, selector de idiomas intuitivo y diseño responsive. Llega a nuevos mercados sin barreras. Consultoría gratuita.';
+const precioIdioma = eur(extras.idiomaAdicional.precio);
+
+const title = 'Diseño de web multilingüe en varios idiomas | AstracodeLAB';
+const description = `Tu web en varios idiomas, con selector de idioma, SEO internacional y la misma velocidad en cada versión. Cada idioma adicional, ${precioIdioma} + IVA.`;
 const permalink = Astro.url.href;
-const image ='https://astracodelab.com/og_web_multi.png';
+const image = 'https://astracodelab.com/og_web_multi.png';
 const robots = 'index, follow';
 
-const benefits = [
+// Igual que en las páginas de zona: mientras no exista la calculadora, los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+// Web de ejemplo del hero (restaurante ficticio) en cinco idiomas
+const demoIdiomas = [
   {
-    titulo: 'Llega a nuevos mercados sin barreras',
-    descripcion:
-      'Una web multilingüe te permite llegar a clientes potenciales en diferentes países e idiomas. Ya sea que apuntes a un país específico o a comunidades multilingües dentro del tuyo, tu alcance se multiplica.',
+    code: 'es',
+    label: 'ES',
+    nombre: 'Español',
+    url: 'tunegocio.es/',
+    nav: 'Inicio · Carta · Contacto',
+    titulo: 'Reserva tu mesa en el corazón de la ciudad',
+    texto: 'Cocina mediterránea de temporada, abierta todos los días.',
+    boton: 'Reservar mesa',
   },
   {
-    titulo: 'Gana visibilidad internacional en buscadores',
-    descripcion:
-      'Google y otros motores de búsqueda valoran el contenido relevante adaptado para cada idioma y región. Una web multilingüe bien optimizada te ayuda a mejorar tu presencia en búsquedas específicas de cada mercado.',
+    code: 'en',
+    label: 'EN',
+    nombre: 'English',
+    url: 'tunegocio.es/en/',
+    nav: 'Home · Menu · Contact',
+    titulo: 'Book your table in the heart of the city',
+    texto: 'Seasonal Mediterranean cuisine, open every day.',
+    boton: 'Book a table',
   },
   {
-    titulo: 'Conecta desde la confianza',
-    descripcion:
-      'Ofrecer contenido en el idioma nativo de tus visitantes demuestra profesionalidad y compromiso con tu audiencia, generando una mayor conexión y confianza, lo cual tiene un impacto directo en tus conversiones.',
+    code: 'fr',
+    label: 'FR',
+    nombre: 'Français',
+    url: 'tunegocio.es/fr/',
+    nav: 'Accueil · Carte · Contact',
+    titulo: 'Réservez votre table au cœur de la ville',
+    texto: 'Cuisine méditerranéenne de saison, ouverte tous les jours.',
+    boton: 'Réserver une table',
   },
   {
-    titulo: 'Evita que tus visitantes se vayan al primer clic',
-    descripcion:
-      'Una página que no está en el idioma del visitante puede provocar su salida inmediata. Una web multilingüe mantiene su atención desde el primer segundo al ofrecer un entorno cómodo y accesible.',
+    code: 'de',
+    label: 'DE',
+    nombre: 'Deutsch',
+    url: 'tunegocio.es/de/',
+    nav: 'Start · Speisekarte · Kontakt',
+    titulo: 'Reservieren Sie Ihren Tisch im Herzen der Stadt',
+    texto: 'Saisonale mediterrane Küche, täglich geöffnet.',
+    boton: 'Tisch reservieren',
   },
   {
-    titulo: 'Ventaja competitiva',
-    descripcion:
-      'Destácate de competidores que solo operan en un idioma. Una web multilingüe te posiciona como una empresa con visión global y capacidad para atender a un público más amplio.',
-  },
-  {
-    titulo: 'Mejora la experiencia para cada usuario',
-    descripcion:
-      'Cuando adaptas idioma, moneda e incluso ciertas referencias culturales, estás creando una experiencia mucho más fluida. Esa personalización marca la diferencia para el usuario y refuerza tu propuesta de valor',
+    code: 'ca',
+    label: 'CA',
+    nombre: 'Català',
+    url: 'tunegocio.es/ca/',
+    nav: 'Inici · Carta · Contacte',
+    titulo: 'Reserva la teva taula al cor de la ciutat',
+    texto: 'Cuina mediterrània de temporada, oberta cada dia.',
+    boton: 'Reservar taula',
   },
 ];
+const demoInicial = demoIdiomas[0];
+
+// Iconos de línea propios de esta página (mismo trazo que ZonaIcon).
+const iconos = {
+  globe:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+};
+
+// Por qué una web multilingüe (el schema lo lee de aquí)
+const beneficios = [
+  {
+    icono: 'globe',
+    titulo: 'Llega a nuevos mercados',
+    texto:
+      'Llega a clientes de otros países e idiomas, tanto si apuntas a un mercado concreto como a las comunidades que hablan otros idiomas en el tuyo.',
+  },
+  {
+    icono: 'search',
+    titulo: 'Visibilidad en buscadores internacionales',
+    texto:
+      'Google valora el contenido adaptado a cada idioma y región. Una web multilingüe bien optimizada mejora tu presencia en las búsquedas de cada mercado.',
+  },
+  {
+    icono: 'heart',
+    titulo: 'Conecta desde la confianza',
+    texto: 'Hablar a cada visita en su idioma demuestra profesionalidad y compromiso, genera confianza y se nota en tus resultados.',
+  },
+  {
+    icono: 'chat',
+    titulo: 'Que no se vayan al primer clic',
+    texto: 'Una página que no está en el idioma de quien la visita puede hacer que se vaya enseguida. En su idioma, se queda.',
+  },
+  {
+    icono: 'trophy',
+    titulo: 'Ventaja competitiva',
+    texto: 'Destaca frente a la competencia que trabaja en un solo idioma y demuestra que puedes atender a un público más amplio.',
+  },
+  {
+    icono: 'smile',
+    titulo: 'Una experiencia a medida',
+    texto: 'Adaptar el idioma, la moneda e incluso algunas referencias culturales hace que la experiencia sea mucho más fluida.',
+  },
+];
+
+// Qué incluye
+const incluye = [
+  { titulo: 'Estructura multilingüe optimizada', texto: 'La arquitectura técnica adecuada para gestionar cada idioma.' },
+  {
+    titulo: 'Configuración para buscadores internacionales',
+    texto: 'Lo necesario para el SEO internacional y para que los buscadores entiendan cada versión de tu web.',
+  },
+  { titulo: 'Selector de idiomas fácil de usar', texto: 'Un menú para cambiar de idioma, visible y cómodo para tus visitas.' },
+  { titulo: 'Adaptada a todos los dispositivos', texto: 'Se ve y funciona bien en cualquier dispositivo y en cualquier idioma.' },
+  { titulo: 'La misma velocidad en cada idioma', texto: 'Cuidamos el rendimiento para que todas las versiones carguen rápido.' },
+  {
+    titulo: 'Soporte tras el lanzamiento',
+    texto: 'Te acompañamos durante el primer mes después de publicar la web, con opción de mantenimiento continuo.',
+  },
+];
+
+const incluyePrecio = [
+  'Estructura multilingüe optimizada',
+  'Selector de idiomas',
+  'Configuración para buscadores internacionales',
+  'Un mes de soporte',
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Cuánto cuesta añadir idiomas a mi web?',
+    a: `Cada idioma adicional cuesta ${precioIdioma} + IVA y se suma al precio de tu web.`,
+  },
+  {
+    q: '¿Necesito traducir todo el contenido de mi web?',
+    a: 'Lo ideal es traducir todo el contenido importante para la experiencia de tus visitas y para tus objetivos de negocio.',
+  },
+  {
+    q: '¿Afecta una web multilingüe a la velocidad de carga?',
+    a: 'Si está mal construida, puede afectar. Por eso cuidamos la estructura técnica para que cada versión cargue rápido, tenga los idiomas que tenga.',
+  },
+  {
+    q: '¿Una web multilingüe mejora automáticamente mi posicionamiento internacional?',
+    a: 'Es el primer paso y la base, pero no lo es todo. Para posicionarte en otros mercados también hace falta una estrategia de SEO internacional: contenido optimizado en cada idioma, enlaces relevantes en cada mercado y una arquitectura clara para cada versión.',
+  },
+];
+
+const schema = schemaWebMultilingue({ beneficios, incluye, faqs });
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaWebMultilingue)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <section class='multilingue'>
-    <div class='container_main_services'>
-      <div class='container_main_services'>
-        <HeroSecondary
-          title='Web multilingüe'
-          subtitle='Llega más lejos, conecta mejor.'
-          text='Internet borra las fronteras, pero una web en un solo idioma puede seguir limitando tu alcance.  Si tu negocio quiere crecer en mercados internacionales, o si tu audiencia local habla diferentes idiomas, una web multilingüe es una inversión esencial. En AstracodeLAB, diseñamos y desarrollamos páginas web multilingües profesionales que adaptan tu mensaje, abriendo las puertas a nuevos mercados y clientes.'
-          image={heroImgMultilang}
-          alt='Ilustración de creación de contenido con documentos, texto, imágenes, lupa y elementos de edición y revisión.'
-        />
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-        <article class='multilingue__intro'>
-          <TitleSecondary
-            text='¿Por qué necesitas una web multilingüe?'
-            description='Una web multilingüe es una forma inteligente de expandir tu alcance y conectar con personas en su idioma . Es una estrategia que te permite comunicarte con una audiencia diversa, generar confianza y posicionar tu marca en mercados internacionales.'
-          />
-          <BenefitsSection titulo='Beneficios clave de una web multilingüe profesional:' benefits={benefits} />
-        </article>
+  <main class='rw'>
+    <div class='es-page'>
+      <!-- 1. HERO, con una web de ejemplo que cambia de idioma -->
+      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+        <div class='es-wrap es-hero__inner'>
+          <div class='es-hero__text'>
+            <Breadcrumb
+              items={[
+                { name: 'Funcionalidades y optimización web', path: '/servicios/funcionalidades-optimizacion-web/' },
+                { name: 'Web multilingüe', path: '/servicios/web-multilingue/' },
+              ]}
+            />
+            <h1 id='h-hero' class='es-hero__title'>Web multilingüe: <span>llega más lejos</span> y conecta mejor</h1>
+            <p class='es-hero__lede'>
+              Internet no tiene fronteras, pero una web en un solo idioma limita tu alcance. Si quieres crecer en otros
+              mercados, o si tus clientes hablan idiomas distintos, diseñamos tu web en varios idiomas para que tu mensaje
+              llegue a cada persona en el suyo.
+            </p>
+            <p class='rw-hero__price'><strong>{precioIdioma}</strong> + IVA por cada idioma adicional</p>
+            <div class='es-actions'>
+              <a class='es-btn es-btn--primary' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+            <ul class='es-pills rw-hero__pills' aria-label='Incluido en la web multilingüe'>
+              <li><ZonaIcon name='check' size={18} />Selector de idiomas</li>
+              <li><ZonaIcon name='check' size={18} />SEO internacional</li>
+              <li><ZonaIcon name='check' size={18} />Rápida en todos los idiomas</li>
+            </ul>
+          </div>
 
-        <QueIncluye
-          title='¿Qué incluye nuestro servicio de creación de webs multilingües?'
-          intro='En AstracodeLAB te ofrecemos una solución completa para tu web multilingüe.'
-          image={idiomas.src}
-          paragraphs={[
-            '<b>Desarrollo de Estructura Multilingüe Optimizada:</b> Implementación de la arquitectura técnica ideal para la gestión de idiomas.',
-            '<b>Configuración precisa para buscadores internacionales:</b> Implementación técnica crucial para el SEO internacional y para guiar a los motores de búsqueda.',
-            '<b>Selector de Idiomas Intuitivo:</b> Integración de un menú de cambio de idioma visible y fácil de usar para tus visitantes.',
-            '<b>Diseño Responsive y Adaptable:</b> Tu web multilingüe se verá y funcionará perfectamente en cualquier dispositivo e idioma.',
-            '<b>Optimización de Velocidad de Carga:</b> Aseguramos que el rendimiento de tu web se mantenga óptimo en todas sus versiones.',
-            '<b>Soporte Post-Lanzamiento:</b> Acompañamiento y asistencia durante el primer mes tras la publicación, con opciones de mantenimiento web continuo para tu web multilingüe.',
-          ]}
-          alt='Imagen conceptual de alcance global, con un globo terráqueo en blanco y negro centrado en Europa, simbolizando estrategia internacional y presencia global.'
-        />
-      </div>
-      <BannerCta
-        titulo='¿Listo para conquistar nuevos mercados con tu web multilingüe?'
-        descripcion='Una web multilingüe bien diseñada puede ser el paso que marque la diferencia en tu estrategia de expansión. En AstracodeLAB te ayudamos a crear una presencia digital capaz de conectar con personas de distintos países y culturas sin perder tu identidad de marca. El idioma no debería limitar el alcance de tu negocio. Da el siguiente paso con una  web multilingüe que hable con claridad a cada audiencia, sin importar dónde se encuentren.'
-        texto='¿Quieres que tu web rinda al máximo? Agenda tu reunión gratuita y exploremos tus funcionalidades.'
-        className='linkSecondaryGreen'
-      />
-      <section class='multilingueFinal'>
-        <FaqsSection
-          titulo='Preguntas frecuentes sobre webs multilingües'
-          description='Aquí resolvemos algunas de las dudas más comunes al planificar tu web multilingüe:'
-          faqs={faqsMultilang}
-        />
+          <div class='rw-hero__art'>
+            <figure class='ml-demo'>
+              <div class='ml-demo__window' data-idiomas={JSON.stringify(demoIdiomas)}>
+                <div class='ml-demo__bar' aria-hidden='true'>
+                  <span class='ml-demo__dot'></span>
+                  <span class='ml-demo__dot'></span>
+                  <span class='ml-demo__dot'></span>
+                  <span class='ml-demo__url' data-url>{demoInicial.url}</span>
+                </div>
+                <div class='ml-demo__page' lang={demoInicial.code} data-contenido>
+                  <div class='ml-demo__nav'>
+                    <div class='ml-demo__brand'>
+                      <span class='ml-demo__logo' aria-hidden='true'></span>
+                      <p class='ml-demo__links' data-t='nav'>{demoInicial.nav}</p>
+                    </div>
+                    <div class='ml-demo__switch' role='group' aria-label='Idioma de la web de ejemplo'>
+                      {
+                        demoIdiomas.map((d, i) => (
+                          <button
+                            type='button'
+                            class='ml-demo__lang'
+                            data-lang={d.code}
+                            lang={d.code}
+                            aria-label={d.nombre}
+                            aria-pressed={i === 0 ? 'true' : 'false'}>
+                            {d.label}
+                          </button>
+                        ))
+                      }
+                    </div>
+                  </div>
+                  <div class='ml-demo__hero'>
+                    <div>
+                      <span class='ml-demo__tag' lang='es'>Ejemplo</span>
+                      <p class='ml-demo__title' data-t='titulo' aria-live='polite'>{demoInicial.titulo}</p>
+                      <p class='ml-demo__text' data-t='texto'>{demoInicial.texto}</p>
+                      <span class='ml-demo__btn' data-t='boton'>{demoInicial.boton}</span>
+                    </div>
+                    <div class='ml-demo__img' aria-hidden='true'>
+                      <svg viewBox='0 0 160 150'>
+                        <defs><clipPath id='ml-img'><rect width='160' height='150' rx='16'></rect></clipPath></defs>
+                        <rect width='160' height='150' rx='16' class='f1'></rect>
+                        <g clip-path='url(#ml-img)'>
+                          <circle cx='112' cy='42' r='16' class='fl'></circle>
+                          <path d='M0 150V96c22-26 44-30 66-12 18 14 34 12 50-6 16-16 30-14 44-4v76z' class='f3'></path>
+                          <path d='M0 150v-26c26-18 50-16 74-2 24 14 52 12 86-8v36z' class='f5'></path>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>Web de ejemplo de un restaurante ficticio. Cambia el idioma y fíjate en la dirección de la página.</figcaption>
+            </figure>
+          </div>
+        </div>
       </section>
-      <section class='multilingueFinal'>
-        <Contact />
+
+      <!-- 2. POR QUÉ UNA WEB MULTILINGÜE: columnas con líneas -->
+      <section class='es-section' aria-labelledby='h-porque'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Por qué una web multilingüe</span>
+            <h2 id='h-porque' class='es-h2'>¿Por qué necesitas una web multilingüe?</h2>
+            <p class='es-sub'>
+              Es una forma inteligente de ampliar tu alcance y hablar con cada persona en su idioma: conectas con un público
+              diverso, generas confianza y posicionas tu marca en otros mercados.
+            </p>
+          </div>
+          <ul class='rw-keeps rw-keeps--filas'>
+            {
+              beneficios.map((b) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[b.icono]} />
+                  <h3 class='rw-keep__title'>{b.titulo}</h3>
+                  <p>{b.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. QUÉ INCLUYE: lista con marcas en dos columnas -->
+      <section class='es-section es-section--tint' aria-labelledby='h-incluye'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Qué incluye</span>
+            <h2 id='h-incluye' class='es-h2'>Qué incluye nuestro servicio de webs multilingües</h2>
+            <p class='es-sub'>Una solución completa para que tu web hable varios idiomas sin perder velocidad ni claridad:</p>
+          </div>
+          <ul class='rw-checks'>
+            {
+              incluye.map((e) => (
+                <li>
+                  <span class='rw-checks__mark' aria-hidden='true'>
+                    <ZonaIcon name='check' size={16} />
+                  </span>
+                  <div>
+                    <h3 class='rw-checks__title'>{e.titulo}</h3>
+                    <p>{e.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. PRECIO: banda de color a todo el ancho -->
+      <section class='rw-price' aria-labelledby='h-precio'>
+        <div class='es-wrap rw-price__inner'>
+          <div class='rw-price__text'>
+            <span class='es-team__eyebrow'>Precio</span>
+            <h2 id='h-precio' class='es-h2'>¿Cuánto cuesta una web multilingüe?</h2>
+            <p>
+              Cada idioma que añades se suma al precio de tu web, ya sea una
+              <a href='/servicios/landing-page/'>landing page</a>, una <a href='/servicios/web-corporativa/'>web corporativa</a>
+              o una <a href='/servicios/tienda-online/'>tienda online</a>. Cuéntanos a qué mercados quieres llegar y te
+              orientamos sin compromiso.
+            </p>
+            <ul class='rw-price__list'>
+              {
+                incluyePrecio.map((item) => (
+                  <li>
+                    <ZonaIcon name='check' size={20} />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class='rw-price__offer'>
+            <p class='rw-price__from'>Cada idioma adicional</p>
+            <p class='rw-price__amount'>
+              {precioIdioma} <span class='rw-price__tax'>+ IVA</span>
+            </p>
+            <a class='es-btn es-btn--white' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='rw-price__wa' href='/calcula-tu-presupuesto/'>Calcula tu precio en un minuto</a>
+            <a class='rw-price__wa' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              O escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. RESEÑAS -->
+      <ZonaComun bloque='resenas' titulo='Lo que dicen quienes ya han confiado en AstracodeLAB' />
+
+      <!-- 6. PREGUNTAS FRECUENTES -->
+      <section class='es-section' aria-labelledby='h-faq'>
+        <div class='es-wrap es-wrap--narrow'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>FAQ</span>
+            <h2 id='h-faq' class='es-h2'>Preguntas frecuentes sobre webs multilingües</h2>
+            <p class='es-sub'>Las dudas más habituales al planificar tu web en varios idiomas.</p>
+          </div>
+          <div class='es-faqs'>
+            {
+              faqs.map((f, i) => (
+                <details class='es-faq' open={i === 0}>
+                  <summary>
+                    <h3 class='es-faq__q'>{f.q}</h3>
+                    <span class='es-faq__icon' aria-hidden='true'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                        <path class='es-faq__v' d='M12 5v14' />
+                        <path d='M5 12h14' />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class='es-faq__a'>
+                    <p set:html={f.a} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
       </section>
     </div>
-  </section>
+
+    <!-- 7. CONTACTO -->
+    <Contact />
+  </main>
 </Layout>
+
+<script>
+  // Web de ejemplo: el selector cambia los textos, el idioma de la página y la dirección.
+  type Idioma = { code: string; url: string; [clave: string]: string };
+  const ventana = document.querySelector<HTMLElement>('[data-idiomas]');
+  if (ventana?.dataset.idiomas) {
+    const idiomas: Idioma[] = JSON.parse(ventana.dataset.idiomas);
+    const pagina = ventana.querySelector<HTMLElement>('[data-contenido]')!;
+    const url = ventana.querySelector<HTMLElement>('[data-url]')!;
+    const botones = [...ventana.querySelectorAll<HTMLButtonElement>('[data-lang]')];
+    botones.forEach((boton) =>
+      boton.addEventListener('click', () => {
+        const idioma = idiomas.find((i) => i.code === boton.dataset.lang);
+        if (!idioma) return;
+        pagina.lang = idioma.code;
+        url.textContent = idioma.url;
+        ventana.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => {
+          el.textContent = idioma[el.dataset.t ?? ''] ?? el.textContent;
+        });
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+      })
+    );
+  }
+</script>

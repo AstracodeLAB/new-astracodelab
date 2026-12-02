@@ -1,0 +1,576 @@
+@use './variables.scss' as *;
+
+// Bloques comunes de las páginas de servicio rediseñadas (Rediseño web, Carta digital…).
+// Se apoyan en el sistema de las páginas de zona (PaginasLocales.scss: .es-page, .es-section, .es-btn…).
+// Llevan el prefijo rw- porque nacieron en la página de Rediseño web.
+// Para usarlos: <main class='rw'> e importar PaginasLocales.scss y este archivo.
+
+// ------------------------------------------------------------------
+// 1. Hero
+// ------------------------------------------------------------------
+.rw-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, var(--t0) 100%);
+
+  // Halos de color de fondo
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -16rem;
+    right: -14rem;
+    width: 42rem;
+    height: 42rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--ac) 16%, transparent) 0%, transparent 65%);
+  }
+
+  &::after {
+    bottom: -14rem;
+    left: -12rem;
+    width: 30rem;
+    height: 30rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--lime) 24%, transparent) 0%, transparent 65%);
+  }
+
+  .es-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    font-size: $fs-base;
+    color: var(--mut);
+
+    strong {
+      font-size: $fs-2xl;
+      line-height: 1;
+      color: var(--ink);
+    }
+  }
+
+  &__pills {
+    li {
+      background: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  &__art {
+    flex: 1 1 27.5rem;
+    min-width: 0;
+  }
+}
+
+// ------------------------------------------------------------------
+// 3. Columnas con líneas (sin cajas). La cabecera de la sección es .es-head:
+//    título arriba y subtítulo debajo, como en el resto de secciones.
+// ------------------------------------------------------------------
+.rw-keeps {
+  display: grid;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rw-keep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--t2);
+
+  @media (min-width: 64rem) {
+    padding: 0.25rem 2.5rem;
+    border-top: 0;
+    border-left: 1px solid var(--t2);
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  &__icon {
+    margin-bottom: 0.25rem;
+    stroke: var(--ac);
+  }
+
+  &__title {
+    @include type(h4);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  p {
+    font-size: $fs-base;
+    color: var(--mut);
+  }
+}
+
+// Más de tres columnas: varias filas de tres, cada fila empieza sin línea a la izquierda
+.rw-keeps--filas {
+  @media (min-width: 64rem) {
+    row-gap: 3rem;
+
+    .rw-keep:nth-child(3n + 1) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .rw-keep:nth-child(3n) {
+      padding-right: 0;
+    }
+  }
+}
+
+// ------------------------------------------------------------------
+// Lista con marcas en dos columnas, separada por líneas (sin cajas)
+// ------------------------------------------------------------------
+.rw-checks {
+  display: grid;
+  column-gap: 3rem;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--t2);
+  }
+
+  &__mark {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--lime);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .es-icon {
+      stroke: var(--dk);
+      stroke-width: 3;
+    }
+  }
+
+  &__title {
+    @include type(h4);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  &__tag {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ac);
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  p {
+    margin-top: 0.375rem;
+    font-size: $fs-base;
+    color: var(--mut);
+  }
+}
+
+// ------------------------------------------------------------------
+// 4. Proceso en 6 pasos
+// ------------------------------------------------------------------
+.rw-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rw-step {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -28px rgba($title-color, 0.35);
+  }
+
+  .es-step__num {
+    box-shadow: 0 0 0 6px #fff;
+  }
+
+  &__title {
+    @include type(h4);
+    font-weight: 700;
+    color: var(--ink);
+  }
+}
+
+// ------------------------------------------------------------------
+// 5. Precio: banda de color a todo el ancho
+// ------------------------------------------------------------------
+.rw-price {
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0;
+  background: linear-gradient(160deg, var(--ac) 0%, var(--acd2) 100%);
+  color: #fff;
+
+  @media (min-width: 64rem) {
+    padding: 6rem 0;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -8rem;
+    left: -6rem;
+    width: 20rem;
+    height: 20rem;
+  }
+
+  &::after {
+    bottom: -12rem;
+    right: 8%;
+    width: 26rem;
+    height: 26rem;
+  }
+
+  .es-h2 {
+    color: #fff;
+  }
+
+  a:focus-visible {
+    outline-color: #fff;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 2.5rem;
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: 0;
+      align-items: center;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+
+    @media (min-width: 64rem) {
+      padding-right: 4rem;
+    }
+
+    > p {
+      font-size: $fs-md;
+      color: var(--t1);
+      max-width: 34rem;
+    }
+
+    // Enlaces dentro del texto (sobre el fondo morado)
+    p a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        color: var(--lime);
+      }
+    }
+  }
+
+  // Etiqueta sobre el precio (p. ej. «El plan más vendido»)
+  &__badge {
+    display: inline-flex;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--dk);
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: 0.75rem 1.5rem;
+    width: 100%;
+    margin-top: 0.25rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: $fs-base;
+      font-weight: 500;
+    }
+
+    .es-icon {
+      stroke: var(--lime);
+      stroke-width: 2.6;
+    }
+  }
+
+  // la oferta va separada por una línea, sin caja
+  &__offer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+    @media (min-width: 64rem) {
+      padding: 0 0 0 4rem;
+      border-top: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .es-btn {
+      margin-top: 1.25rem;
+    }
+  }
+
+  &__from {
+    font-size: $fs-sm;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t1);
+  }
+
+  &__amount {
+    font-size: $fs-6xl;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #fff;
+
+    @media (min-width: 64rem) {
+      font-size: $fs-7xl;
+    }
+  }
+
+  &__tax {
+    font-size: $fs-lg;
+    font-weight: 500;
+    color: var(--t1);
+  }
+
+  &__wa {
+    margin-top: 0.5rem;
+    color: #fff;
+    font-size: $fs-base;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--lime);
+    }
+  }
+}
+
+// ------------------------------------------------------------------
+// Comparativa en tabla de dos columnas, sin cajas (la segunda columna, resaltada).
+// Marcas: --no (x), --si (check) y --dot (neutra, cuando la primera columna no es «mala»).
+// ------------------------------------------------------------------
+.rw-vs {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  th {
+    padding: 1rem 0.625rem;
+    text-align: left;
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mut);
+
+    @media (min-width: 48rem) {
+      padding: 1.25rem 1.75rem;
+    }
+  }
+
+  td {
+    padding: 1rem 0.625rem;
+    border-top: 1px solid var(--bd);
+    vertical-align: top;
+    font-size: $fs-sm;
+    line-height: 1.45;
+    color: var(--mut);
+
+    @media (min-width: 48rem) {
+      padding: 1.25rem 1.75rem;
+      font-size: $fs-md;
+    }
+  }
+
+  // Columna de la carta digital, resaltada
+  th:last-child,
+  td:last-child {
+    background: var(--t0);
+  }
+
+  th:last-child {
+    color: var(--ac);
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+
+  td:last-child {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  tr:last-child td:last-child {
+    border-radius: 0 0 1.25rem 1.25rem;
+  }
+
+  // Título de la tabla solo para lectores de pantalla
+  caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    @media (min-width: 48rem) {
+      gap: 0.75rem;
+    }
+  }
+
+  &__mark {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+
+    @media (min-width: 48rem) {
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+
+    margin-top: 0.0625rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--no {
+      background: #fff;
+      border: 1px solid var(--bd);
+
+      .es-icon {
+        stroke: var(--mut);
+      }
+    }
+
+    &--si {
+      background: var(--lime);
+
+      .es-icon {
+        stroke: var(--dk);
+        stroke-width: 3;
+      }
+    }
+
+    &--dot {
+      background: #fff;
+      border: 1px solid var(--bd);
+
+      &::after {
+        content: '';
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 50%;
+        background: var(--t3);
+      }
+    }
+  }
+}
+
+// ------------------------------------------------------------------
+// «Qué incluye»: seis columnas con líneas en dos filas de tres
+// ------------------------------------------------------------------
+// Iconos dentro de botones: heredan el color del texto del botón
+.rw .es-btn .es-icon {
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-step {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+// Banda de precio sin cifra («Cuota mensual», «A medida»): texto en lugar del importe
+.rw-price .rw-price__amount--texto {
+  font-size: $fs-4xl;
+
+  @media (min-width: 64rem) {
+    font-size: $fs-5xl;
+  }
+}

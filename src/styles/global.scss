@@ -13,23 +13,9 @@
 @use './MainHome.scss';
 @use './Timeline.scss';
 @use './Services.scss';
-@use './TextContent.scss';
 @use './WhyChooseUs.scss';
 @use './SocialIcons.scss';
 @use './Accordion.scss';
-@use './HeroSecondary.scss';
-@use './HeroServicesA.scss';
-@use './Incluye.scss';
-@use './PorqueNecesitoWeb.scss';
-@use './SimpleNumber.scss';
-@use './PuntosEstrategicos.scss';
-@use './NuestrosServicios.scss';
-@use './Conector.scss';
-@use './Buscas.scss';
-@use './Listo.scss';
-@use './AdvantagesSection.scss';
-@use './AdvantageItem.scss';
-@use './ContainerMainServices.scss';
 @use './CookieBanner.scss';
 @use './RocketIllustration.scss';
 
@@ -62,5 +48,23 @@ body {
     padding-top: 6.25rem;
   }
   @media (min-width: 90rem) {
+  }
+}
+
+// Accesibilidad: foco visible por defecto (las clases de componente pueden personalizarlo)
+:where(a, button, [role='button'], input, select, textarea, summary):focus-visible {
+  outline: 2px solid $blue-primary;
+  outline-offset: 2px;
+}
+
+// Accesibilidad: respeta a quien pide reducir animaciones en su sistema
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

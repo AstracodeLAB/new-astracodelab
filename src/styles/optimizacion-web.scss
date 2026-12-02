@@ -1,24 +1,74 @@
-@use 'sass:map';
 @use './variables.scss' as *;
 
-.opti{
-  padding: 3.75rem 1.25rem 0 1.25rem;
-  &__title {
+// Página /servicios/funcionalidades-optimizacion-web/: solo lo propio de esta página
+// (mapa de funcionalidades en el hero y precio en las tarjetas).
+// Hero, columnas con líneas y lista con marcas están en ServicioPagina.scss.
+
+// ------------------------------------------------------------------
+// Mapa de funcionalidades alrededor de una web (hero)
+// ------------------------------------------------------------------
+.fo-map {
+  max-width: 38rem;
+  margin: 0 auto;
+
+  svg {
     display: block;
+    width: 100%;
+    height: auto;
   }
 
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0 7.5rem;
+  text {
+    font-family: $font-primary;
+    font-size: 17px;
+    font-weight: 700;
+    fill: var(--ink);
   }
 
-  @media (min-width: 64rem) {
-    padding: 7.5rem 0 0 0;
-    max-width: 56.5rem;
-    margin: 0 auto;
+  &__card {
+    fill: #fff;
+    stroke: var(--t2);
+    stroke-width: 1.5;
   }
 
-  @media (min-width: 90rem) {
-    max-width: 64rem;
+  &__link {
+    fill: none;
+    stroke: var(--t3);
+    stroke-width: 2;
+    stroke-dasharray: 4 6;
+    stroke-linecap: round;
+  }
+
+  &__icon {
+    fill: none;
+    stroke: var(--ac);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: $fs-sm;
+    color: var(--mut);
   }
 }
 
+// ------------------------------------------------------------------
+// Tarjetas de funcionalidades: precio de partida y enlace a su página
+// ------------------------------------------------------------------
+.fo-cards > li {
+  position: relative;
+}
+
+// «.es-page &» para ganar a «.es-page p», que pone margin: 0 y el color gris
+.es-page .fo-price {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--tl);
+  color: var(--ac);
+  font-size: $fs-sm;
+  font-weight: 700;
+}

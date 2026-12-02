@@ -1,8 +1,9 @@
 ﻿---
 title: "¿Necesito una web si ya tengo Instagram?"
-excerpt: "¿Es suficiente con Instagram para tu negocio? Aunque es ideal para conectar, una web te ofrece visibilidad en Google, un canal de venta directo y la capacidad de construir un activo a largo plazo. Te contamos cuándo y por qué dar el salto."
+excerpt: "¿Basta con Instagram para tu negocio? Qué te da una web que la red social no: visibilidad en Google, venta directa y un canal que es tuyo."
 cover: "./blog_web_vs_insta.jpg"
-coverAlt: "Comparativa entre Instagram y una página web propia"
+coverAlt: "Comparativa entre Instagram y una página web propia"
+tema: "Redes sociales"
 date: 2026-02-18
 ---
 

@@ -1,3 +1,5 @@
+import { dondeTrabajamosHtml } from './sitio.js';
+
 export const faqs = [
   {
     titulo: "¿Qué diferencia hay entre \"web corporativa\" y \"landing page\"?",
@@ -41,7 +43,7 @@ export const faqs = [
   },
   {
     titulo: "¿Dónde presta sus servicios AstracodeLAB?",
-    contenido: "AstracodeLAB está ubicada en Barcelona, Castellón y Málaga, pero presta servicios para toda España."
+    contenido: dondeTrabajamosHtml
   },
 
 ];

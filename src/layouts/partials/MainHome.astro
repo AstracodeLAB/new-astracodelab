@@ -1,12 +1,11 @@
 ---
 import { Image } from 'astro:assets';
+import Buttons from '../components/Buttons/Buttons.astro';
 import PricingPlans from '../components/PricingPlans.astro';
 import CardPregunta from '../components/Cards/CardPregunta.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import TitleSecondary from '../components/Titles/TitleSecondary.astro';
-import TimelineWrapper from '../components/Timeline/TimelineWrapper.astro';
-import PasoProceso from '../components/Timeline/PasoProceso.astro';
 import BannerCta from '../components/Banners/BannerCta.astro';
 import TestimonialGrid from '../components/TestimonialGrid.astro';
 import WorkSection from '../components/WorkSection.astro';
@@ -16,7 +15,60 @@ import backgroundWhiteB from '../../images/backgroundWhiteB.jpg';
 import landing from '../../images/landing.jpg';
 import { faqs } from '../../data/faqsHome.js';
 import { resenas, googleReviewsUrl } from '../../data/resenas.js';
+import { ciudadesEquipoTexto } from '../../data/sitio.js';
 import { schemaMainHome } from '../../data/schemas/main-home.js';
+
+// «¿Cómo lo hacemos?»: timeline horizontal, como en las páginas de zona (estilos en Timeline.scss)
+const pasos = [
+  {
+    titulo: 'Primera reunión',
+    texto:
+      'Conocemos tu proyecto, tus objetivos y el tipo de web que necesitas. Puedes contárnoslo por videollamada, llamada o el canal que prefieras.',
+  },
+  {
+    titulo: 'Definimos la estructura y el contenido',
+    texto:
+      'Definimos las páginas, funcionalidades y contenidos imprescindibles. También revisamos tu mercado y las búsquedas clave para plantear una web clara y orientada al usuario.',
+  },
+  {
+    titulo: 'Diseñamos y desarrollamos tu web',
+    texto:
+      'Creamos un prototipo para revisar colores, tipografía y jerarquía visual. Después convertimos el diseño en una web rápida, accesible y adaptada a todos los dispositivos.',
+  },
+  {
+    titulo: 'Lanzamiento y soporte',
+    texto:
+      'Probamos rendimiento, seguridad y usabilidad; lanzamos tu web y te acompañamos 30 días para ajustes y dudas. Si quieres, también podemos ofrecerte <a class="linkPrimary" href="/servicios/mantenimiento-web/">planes de mantenimiento continuos</a>.',
+  },
+];
+
+// «¿Por qué elegir AstracodeLAB?»: cuatro motivos con icono (iconos de línea, estilos en WhyChooseUs.scss)
+const motivos = [
+  {
+    icono: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    titulo: 'Webs personalizadas y estratégicas',
+    texto:
+      'No partimos de plantillas genéricas, sino de tus objetivos, tu marca y la forma en la que tus clientes necesitan encontrarte, entenderte y contactar contigo.',
+  },
+  {
+    icono: '<rect x="2" y="4" width="14" height="11" rx="2"/><path d="M6 19h6"/><rect x="17" y="8" width="5" height="11" rx="1.5"/>',
+    titulo: 'Preparadas para Google y para el móvil',
+    texto:
+      'Optimizamos y estructuramos tu contenido para SEO y configuramos un diseño responsive para que tu web se vea perfecta en cualquier dispositivo.',
+  },
+  {
+    icono: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    titulo: 'Actualizaciones y mantenimiento',
+    texto:
+      'Nos ocupamos de las actualizaciones y el <a href="/servicios/mantenimiento-web/">mantenimiento</a> para que puedas dedicar tu tiempo a lo que más valor aporta a tu negocio o a hacer crecer tu proyecto.',
+  },
+  {
+    icono: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>',
+    titulo: 'Acompañamiento sin lenguaje complicado',
+    texto:
+      'Conectamos contigo desde el primer minuto: sin tecnicismos, con una atención personalizada y aportando valor. Te acompañamos desde la idea hasta la entrega para que tengas la web profesional que tu marca merece.',
+  },
+];
 ---
 
 <script type='application/ld+json' set:html={JSON.stringify(schemaMainHome)} />
@@ -46,29 +98,21 @@ import { schemaMainHome } from '../../data/schemas/main-home.js';
         necesitamos de ti en cada momento.
       </p>
     </div>
-    <TimelineWrapper>
-      <PasoProceso
-        numero='1'
-        titulo='Primera reunión'
-        descripcion='Conocemos tu proyecto, tus objetivos y el tipo de web que necesitas. Puedes contárnoslo por videollamada, llamada o el canal que prefieras.'
-      />
-      <PasoProceso
-        numero='2'
-        titulo='Definimos la estructura y el contenido'
-        descripcion='Definimos las páginas, funcionalidades y contenidos imprescindibles. También revisamos tu mercado y las búsquedas clave para plantear una web clara y orientada al usuario.'
-        alt='Mesa de oficina con portátil, taza de café y cuadernos frente a una silla vacía'
-      />
-      <PasoProceso
-        numero='3'
-        titulo='Diseñamos y desarrollamos tu web'
-        descripcion='Creamos un prototipo para revisar colores, tipografía y jerarquía visual. Después convertimos el diseño en una web rápida, accesible y adaptada a todos los dispositivos.'
-      />
-      <PasoProceso
-        numero='4'
-        titulo='Lanzamiento y soporte'
-        descripcionSec='Probamos rendimiento, seguridad y usabilidad; lanzamos tu web y te acompañamos 30 días para ajustes y dudas. Si quieres, también podemos ofrecerte <a class= "linkPrimary"href="/servicios/mantenimiento-web/">planes de mantenimiento continuos.</a>'
-      />
-    </TimelineWrapper>
+    <ol class='es-timeline'>
+      {
+        pasos.map((p, i) => (
+          <li>
+            <span class='es-timeline__num' aria-hidden='true'>
+              {i + 1}
+            </span>
+            <div class='es-timeline__text'>
+              <h3 class='es-timeline__title'>{p.titulo}</h3>
+              <p set:html={p.texto} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
   <section class='why-choose-us-section'>
@@ -83,50 +127,43 @@ import { schemaMainHome } from '../../data/schemas/main-home.js';
         </p>
       </header>
 
-      <section class='why-choose-us-content'>
+      <div class='why-choose-us-content'>
         <figure class='why-choose-us-image'>
           <Image
             src={landing}
             format='avif'
-            widths={[372, 465, 744]}
-            sizes='(max-width: 63.938rem) calc(100vw - 2.5rem), 465px'
+            widths={[372, 560, 744]}
+            sizes='(max-width: 63.938rem) calc(100vw - 2.5rem), 560px'
             loading='lazy'
             decoding='async'
             quality={70}
-            alt='Personas trabajando en equipo, revisando documentos y datos en una computadora portátil, simbolizando colaboración y análisis en proyectos tecnológicos.'
+            alt='Persona tomando notas en un cuaderno junto a un portátil con un diseño web en pantalla'
           />
           <figcaption>Estrategia, creatividad y desarrollo <span>·</span> Proyectos a medida en toda España</figcaption>
         </figure>
 
-        <div class='why-choose-us-rows'>
-          <article class='why-choose-us-row'>
-            <div class='why-choose-us-row__head'>
-              <span class='why-choose-us-row__n'>01</span>
-              <h3>Webs Personalizadas y Estratégicas</h3>
-            </div>
-            <p class='why-choose-us-row__tagline'>No partimos de plantillas genéricas.</p>
-            <p class='why-choose-us-row__p'>No partimos de plantillas genéricas, sino de tus objetivos, tu marca y la forma en la que tus clientes necesitan encontrarte, entenderte y contactar contigo.</p>
-            <p class='why-choose-us-row__p'>Optimizamos y estructuramos tu contenido para SEO y configuramos un diseño responsive para que tu web se vea perfecta en cualquier dispositivo. Además, nos ocupamos de las actualizaciones y el mantenimiento para que puedas dedicar tu tiempo a lo que más valor aporta a tu negocio o a hacer crecer tu proyecto.</p>
-          </article>
-
-          <article class='why-choose-us-row'>
-            <div class='why-choose-us-row__head'>
-              <span class='why-choose-us-row__n'>02</span>
-              <h3>Acompañamiento técnico sin lenguaje complicado</h3>
-            </div>
-            <p class='why-choose-us-row__tagline'>Conectamos contigo desde el primer minuto.</p>
-            <p class='why-choose-us-row__p'>En Astracodelab nos gusta conectar contigo desde el primer minuto: sin tecnicismos, con una atención personalizada y aportando valor.</p>
-            <p class='why-choose-us-row__p'>Desde la idea hasta la entrega, te acompañamos en todo el proceso para que tengas la web profesional que tu marca merece.</p>
-          </article>
-        </div>
-      </section>
+        <ul class='why-choose-us-list'>
+          {
+            motivos.map((m) => (
+              <li class='why-choose-us-item'>
+                <span class='why-choose-us-item__icon' aria-hidden='true'>
+                  <svg width='26' height='26' viewBox='0 0 24 24' set:html={m.icono} />
+                </span>
+                <div>
+                  <h3 class='why-choose-us-item__title'>{m.titulo}</h3>
+                  <p class='why-choose-us-item__text' set:html={m.texto} />
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
   <BannerCta
-    titulo='¿Listo para destacar?'
-    descripcion='Creamos una web a medida para que tu negocio se vea profesional, genere confianza y convierta visitas en oportunidades.'
-    texto='Hablemos de tu proyecto'
-    className='btnPrimaryBanner'
+    titulo='¿Hablamos de tu web?'
+    descripcion='Cuéntanos tu idea en una llamada gratuita y sin compromiso. Te orientamos sobre la web que encaja con tu negocio y te preparamos un presupuesto a medida.'
+    garantias={['Sin tecnicismos', 'Sin permanencias', 'La web es tuya']}
   />
 
   <TestimonialGrid
@@ -146,11 +183,20 @@ import { schemaMainHome } from '../../data/schemas/main-home.js';
       />
     </div>
     <PricingPlans />
+    <div class='section-prices-calc'>
+      <p>¿No sabes qué plan te encaja? Responde 6 preguntas y te damos un precio orientativo.</p>
+      <Buttons className='btnPrimary' href='/calcula-tu-presupuesto/'>Calcula tu presupuesto en un minuto</Buttons>
+    </div>
+    <p class='section-prices-zonas'>
+      Trabajamos en remoto con negocios de <a href='/diseno-web-espana/'>toda España</a> y tenemos equipo en
+      {ciudadesEquipoTexto}. Mira qué hacemos para negocios de <a href='/diseno-web-castellon/'>Castellón</a> y de
+      <a href='/diseno-web-malaga/'>Málaga</a>.
+    </p>
     <div>
       <CardPregunta
         title='¿Tienes una idea que no encuentras en estos planes o no sabes por dónde empezar?'
         text='Cuéntanosla y te guiaremos hacia la solución perfecta para tu proyecto.'
-        buttonText='¿Hablamos?'
+        buttonText='Pide tu presupuesto'
         buttonHref='/contacto/'
       />
     </div>

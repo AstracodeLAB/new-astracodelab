@@ -1,46 +1,53 @@
 ---
+import { planes, eur, listaIncluidos } from '../../data/precios.js';
+
+// 1400 → "1.400" (el símbolo € lo pone la plantilla)
+const precioPlan = (p) => eur(p.precio).replace(' €', '');
+// "Textos, accesibilidad y SEO técnico incluidos"
+const incluidoTexto = (p) => `${listaIncluidos(p)} incluidos`;
 import '../../styles/PricingPlans.scss';
 
 const pricingPlans = [
   {
     id: 'landing',
-    priceFrom: '500',
+    priceFrom: precioPlan(planes.landing),
     currency: '€',
-    title: 'Landing Page',
+    title: planes.landing.nombre,
     description: 'Ideal para campañas, eventos, webs promocionales.',
     features: [
       'Landing one-page optimizada',
       'Adaptada para todos los dispositivos',
       'Activación o migración de dominio',
       'Extras y Optimización opcionales',
+      incluidoTexto(planes.landing),
     ],
-    buttonText: 'Solicitar información',
+    buttonText: 'Pide tu presupuesto',
     highlighted: false,
     note: 'IVA no incluido*',
   },
   {
     id: 'impulso',
-    priceFrom: '900',
+    priceFrom: precioPlan(planes.impulso),
     currency: '€',
-    title: 'Impulso Web',
+    title: planes.impulso.nombre,
     description: 'Ideal para webs corporativas o portfolios profesionales.',
     features: [
-      'Hasta 6 secciones',
+      'Hasta 6 páginas',
       'Adaptada para todos los dispositivos',
       'Activación o migración de dominio',
       'Extras y Optimización opcionales',
-      'Copywriting y accesibilidad',
+      incluidoTexto(planes.impulso),
     ],
-    buttonText: 'Solicitar información',
+    buttonText: 'Pide tu presupuesto',
     highlighted: true,
     badge: 'Más vendido',
     note: 'IVA no incluido*',
   },
   {
     id: 'ecommerce',
-    priceFrom: '1400',
+    priceFrom: precioPlan(planes.ecommerce),
     currency: '€',
-    title: 'E-commerce',
+    title: planes.ecommerce.nombre,
     description: 'Tienda online ideal para pymes y emprendedores.',
     features: [
       'E-commerce optimizado',
@@ -48,7 +55,7 @@ const pricingPlans = [
       'Activación o migración de dominio',
       'Extras y Optimización opcionales',
     ],
-    buttonText: 'Solicitar información',
+    buttonText: 'Pide tu presupuesto',
     highlighted: false,
     note: 'IVA no incluido*',
   },
@@ -94,7 +101,7 @@ const pricingPlans = [
           </ul>
 
           <a class='pricing-plan__cta' href='/contacto/'>
-            {plan.buttonText} →
+            {plan.buttonText}
           </a>
         </article>
       ))

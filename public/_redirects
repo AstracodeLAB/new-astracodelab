@@ -51,8 +51,6 @@
 # Páginas locales dadas de baja: redirigen a la página nacional
 /diseno-web-alicante /diseno-web-espana/ 301
 /diseno-web-alicante/ /diseno-web-espana/ 301
-/diseno-web-barcelona /diseno-web-espana/ 301
-/diseno-web-barcelona/ /diseno-web-espana/ 301
 /diseno-web-granada /diseno-web-espana/ 301
 /diseno-web-granada/ /diseno-web-espana/ 301
 /diseno-web-madrid /diseno-web-espana/ 301

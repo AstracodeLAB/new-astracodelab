@@ -1,7 +1,9 @@
 ---
+import { desdeTexto, desdeTextoMinus, resumenPlanes } from '../data/precios.js';
 import Layout from '../layouts/Layout.astro';
 import PricingPlans from '../layouts/components/PricingPlans.astro';
 import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
+import ZonaFondo from '../layouts/components/Zona/ZonaFondo.astro';
 import ZonaIcon from '../layouts/components/Zona/ZonaIcon.astro';
 import ZonaProyectos from '../layouts/components/Zona/ZonaProyectos.astro';
 import ZonaComun from '../layouts/components/Zona/ZonaComun.astro';
@@ -11,22 +13,22 @@ import alexisMobile from '../images/mockups/scroll-alexis-mobile.webp';
 import wildcaresDesktop from '../images/mockups/scroll-wildcaressp-desktop.jpg';
 import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
 import '../styles/PaginasLocales.scss';
+import Breadcrumb from '../layouts/components/Breadcrumb.astro';
 
-const title = 'Diseño web en Málaga | AstracodeLAB, estudio local';
+const title = 'Diseño web en Málaga: estudio local | AstracodeLAB';
 const description =
-  'Diseño y desarrollo web en Málaga para autónomos y pymes. Webs a medida, multilingües y con reservas, con un equipo que está aquí. Desde 500 € + IVA.';
+  `Diseño y desarrollo web en Málaga para autónomos y pymes. Webs a medida, multilingües y con reservas, con un equipo que está aquí. ${desdeTexto}.`;
 const permalink = Astro.url.href;
 const image = 'https://astracodelab.com/og_diseño_web_desarrollo_web_malaga.png';
 const robots = 'index, follow';
 
-// Mientras no exista la calculadora (/calcula-tu-presupuesto/), los botones llevan a contacto.
 const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
 const whatsapp = 'https://wa.me/34623752940';
 
 const datosRapidos = [
   { icono: 'clock', texto: 'Respuesta en menos de 24 h' },
   { icono: 'gift', texto: 'Primera asesoría gratuita' },
-  { icono: 'euro', texto: 'Desde 500 € + IVA' },
+  { icono: 'euro', texto: desdeTexto },
 ];
 
 const destacados = [
@@ -62,7 +64,7 @@ const pasos = [
   {
     titulo: 'Primera reunión',
     texto: 'Nos vemos en Málaga o por videollamada y hablamos de tu negocio, tus clientes y tus objetivos.',
-    confirmar: '[CONFIRMAR: si la primera reunión puede ser en persona en Málaga y en qué zonas]',
+   
   },
   { titulo: 'Estructura y contenido', texto: 'Definimos las páginas, los idiomas y las funciones que necesitas, como reservas o carta digital.' },
   { titulo: 'Diseño y desarrollo', texto: 'Te enseñamos un prototipo para revisarlo y, con tu visto bueno, desarrollamos la web.' },
@@ -102,13 +104,13 @@ const faqs = [
   {
     q: '¿Podemos reunirnos en persona en Málaga?',
     a: 'Si lo prefieres, también trabajamos por videollamada, teléfono, email o WhatsApp.',
-    confirmar: '[CONFIRMAR: si os reunís en persona en Málaga y en qué zonas]',
+
   },
   {
     q: '¿Cuánto cuesta una web en Málaga?',
-    a: 'Landing Page desde 500 €, Impulso Web desde 900 € y E-commerce desde 1.400 €, IVA no incluido.',
+    a: `${resumenPlanes}, IVA no incluido.`,
   },
-  { q: '¿Cuánto tarda en estar lista mi web?', a: '', confirmar: '[CONFIRMAR: plazo habitual de entrega por tipo de web]' },
+ 
   { q: '¿Seré propietario de mi web?', a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.' },
 ];
 
@@ -128,11 +130,13 @@ const schema = schemaLocal({
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
   <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-  <main class='es-page'>
+  <main class='es-page es-page--fondo'>
+    <ZonaFondo />
     <!-- 1. HERO -->
     <section class='es-hero es-hero--local' aria-labelledby='h-hero'>
       <div class='es-wrap es-hero__inner'>
         <div class='es-hero__text'>
+          <Breadcrumb items={[{ name: 'Diseño web en Málaga', path: '/diseno-web-malaga/' }]} />
           <span class='es-pin'><ZonaIcon name='pin' size={18} />Estudio de diseño y desarrollo web en Málaga</span>
           <h1 id='h-hero' class='es-hero__title'>Diseño web en <span>Málaga</span>, con un equipo que está aquí</h1>
           <p class='es-hero__lede'>
@@ -219,11 +223,14 @@ const schema = schemaLocal({
       </div>
       <PricingPlans />
       <div class='es-wrap es-center'>
-        <p class='es-note'>¿No sabes cuál encaja contigo? Cuéntanos tu proyecto y te orientamos sin compromiso.</p>
-        <a class='es-btn es-btn--primary' href={presupuesto.href}>
-          {presupuesto.texto}
-          <ZonaIcon name='arrow' size={20} />
-        </a>
+        <p class='es-note'>¿No sabes cuál encaja contigo? Calcula tu precio en un minuto o cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <div class='es-actions es-actions--center'>
+          <a class='es-btn es-btn--primary' href='/calcula-tu-presupuesto/'>
+            Calcula tu presupuesto
+            <ZonaIcon name='arrow' size={20} />
+          </a>
+          <a class='es-btn es-btn--secondary' href={presupuesto.href}>{presupuesto.texto}</a>
+        </div>
       </div>
     </section>
 

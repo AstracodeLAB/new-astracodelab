@@ -1,3 +1,4 @@
+import { planes, precioSchema, desdeTexto } from '../precios.js';
 // Datos estructurados de las páginas locales (Castellón, Málaga).
 // La dirección solo lleva ciudad y región: la dirección completa se añade
 // cuando esté confirmada y coincida con la ficha de Google Business.
@@ -14,7 +15,7 @@ export const schemaLocal = ({ slug, nombre, descripcion, ciudad, region, provinc
         url,
         telephone: '+34-623-752-940',
         email: 'info@astracodelab.com',
-        priceRange: 'Desde 500 € + IVA',
+        priceRange: desdeTexto,
         image: 'https://astracodelab.com/og_astracode.png',
         address: { '@type': 'PostalAddress', addressLocality: ciudad, addressRegion: region, addressCountry: 'ES' },
         geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng },

@@ -1,3 +1,4 @@
+import { planes, precioSchema, desdeTexto } from '../precios.js';
 const url = 'https://astracodelab.com/diseno-web-espana/';
 
 export const schemaDisenoWebEspana = (faqs) => ({
@@ -12,7 +13,7 @@ export const schemaDisenoWebEspana = (faqs) => ({
       url,
       telephone: '+34-623-752-940',
       email: 'info@astracodelab.com',
-      priceRange: 'Desde 500 € + IVA',
+      priceRange: desdeTexto,
       image: 'https://astracodelab.com/og_astracode.png',
       areaServed: { '@type': 'Country', name: 'España' },
       provider: {

@@ -1,33 +1,82 @@
-@use 'sass:map';
 @use './variables.scss' as *;
 
-.startups {
-  padding: 1.875rem 1.25rem 0 1.25rem;
+// Página /servicios/plataformas-startups-proyectos-educativos/: solo lo propio de esta página
+// (esquema de una plataforma en el hero y caso real con capturas en un portátil y un móvil).
+// Hero, columnas con líneas, lista con marcas, comparativa y proceso están en ServicioPagina.scss.
+// El portátil y el móvil del caso real usan .es-project / .es-device de PaginasLocales.scss.
 
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0 3.75rem;
+.pl-anatomy {
+  max-width: 38rem;
+  margin: 0 auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
+
+  text {
+    font-family: $font-primary;
+    font-size: 14px;
+    font-weight: 700;
+    fill: #fff;
+  }
+
+  // Leyenda («.pl-anatomy &» para ganar a «.es-page ol», que pone margin: 0)
+  .pl-anatomy &__legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    margin-top: 1.25rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: $fs-sm;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+  }
+
+  &__num {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--ac);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $fs-xs;
+    font-weight: 700;
+  }
+}
+
+// Nota bajo la comparativa
+.es-page .pl-note {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: $fs-base;
+  color: var(--mut);
+
+  a {
+    color: var(--ac);
+    font-weight: 700;
+  }
+}
+
+// Caso real: separación entre el proyecto y los tres puntos
+.pl-case-points {
+  margin-top: 3rem;
 
   @media (min-width: 64rem) {
-    padding: 7.5rem 0 0 0;
-    max-width: 56.5rem;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 90rem) {
-    max-width: 64rem;
+    margin-top: 4rem;
   }
 }
 
-.startups-hero {
-}
-
-.incluye {
-  padding-bottom: 1.875rem;
-}
-
-.preguntas {
-  @media (min-width: 48rem) {
-    padding: 0;
-  }
+.pl-case .es-btn .es-icon {
+  stroke: currentColor;
 }

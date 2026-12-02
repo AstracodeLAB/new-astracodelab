@@ -1,0 +1,40 @@
+@use './variables.scss' as *;
+
+// Ruta de navegación (componente Breadcrumb.astro)
+.breadcrumb {
+  margin: 0 0 1rem;
+  font-family: $font-primary;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: $fs-sm;
+    line-height: 1.5;
+    color: $text-bg-white;
+  }
+
+  li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+    color: rgba($blue-primary, 0.45);
+  }
+
+  a {
+    color: $text-bg-white;
+    text-decoration: none;
+
+    &:hover {
+      color: $blue-primary;
+      text-decoration: underline;
+    }
+  }
+
+  [aria-current='page'] {
+    font-weight: 700;
+    color: $blue-primary;
+  }
+}

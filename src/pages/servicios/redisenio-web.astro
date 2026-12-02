@@ -1,132 +1,683 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import '../../styles/redisenio-web.scss';
-import HeroSecondary from '../../layouts/components/HeroSecondary.astro';
-import heroImgRedisenio from '../../images/redisenio.png';
-import TitleSecondary from '../../layouts/components/Titles/TitleSecondary.astro';
-import BenefitsSection from '../../layouts/components/BenefitsSection.astro';
-import Subtitle from '../../layouts/components/Titles/Subtitle.astro';
-import SimpleNumber from '../../layouts/components/Timeline/SimpleNumber.astro';
-import BannerCta from '../../layouts/components/Banners/BannerCta.astro';
-import FaqsSection from '../../layouts/components/FaqsSection.astro';
-import { faqsRedi } from '../../layouts/components/accordeon/Faqs.js';
+import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
+import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
+import Breadcrumb from '../../layouts/components/Breadcrumb.astro';
+import { planes, eur } from '../../data/precios.js';
 import { schemaRedisenioWeb } from '../../data/schemas/redisenio-web.js';
+import '../../styles/PaginasLocales.scss';
+import '../../styles/ServicioPagina.scss';
+import '../../styles/redisenio-web.scss';
 
-const benefits = [
+const precio = eur(planes.rediseno.precio);
+
+const title = 'Rediseño web sin perder posicionamiento | AstracodeLAB';
+const description = `Renovamos tu web sin empezar de cero y sin perder lo que ya tienes en Google: diseño actual, rápida en el móvil y tuya. Desde ${precio} + IVA.`;
+const permalink = Astro.url.href;
+const image = 'https://astracodelab.com/og_redisenio_web.png';
+const robots = 'index, follow';
+
+// Igual que en las páginas de zona: mientras no exista la calculadora, los botones llevan a contacto.
+// Cuando exista /revisa-tu-web/, la llamada a la acción principal será «Revisa tu web gratis».
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+// Iconos de línea propios de esta página (mismo trazo que ZonaIcon).
+const iconos = {
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v4M12 16h.01"/>',
+  noReply: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M10 10l4 4M14 10l-4 4"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  globe:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+};
+
+// Señales de que una web necesita un rediseño (el schema las lee de aquí).
+const senales = [
   {
-    titulo: 'Diseño obsoleto o poco atractivo',
-    descripcion:
-      'Si tu web parece anclada en el pasado, con una interfaz poco intuitiva o que no refleja la imagen actual de tu marca, es hora de un cambio. Un diseño web moderno es crucial para generar confianza y credibilidad.',
+    icono: 'phone',
+    titulo: 'No se ve bien en el móvil',
+    texto:
+      'Más de la mitad del tráfico web llega desde el móvil. Si hay que hacer zoom para leer o pulsar un botón, tus visitas se van.',
+    solucion: 'Diseño responsive para cualquier pantalla.',
   },
   {
-    titulo: 'No es responsive (adaptable a móviles)',
-    descripcion:
-      'Más de la mitad del tráfico web proviene de dispositivos móviles. Si tu web no se ve bien en smartphones y tablets, estás perdiendo una enorme cantidad de clientes potenciales.',
+    icono: 'gauge',
+    titulo: 'Va lenta',
+    texto:
+      'Si tu web tarda más de 3 segundos en cargar, muchas visitas se van antes de verla. Y Google también penaliza las webs lentas.',
+    solucion: 'Una web rápida, mejor para tus visitas y para el SEO.',
   },
   {
-    titulo: 'Baja tasa de conversión',
-    descripcion:
-      '¿Recibes muchas visitas pero pocas consultas o ventas? Un rediseño web centrado en la conversión puede identificar y solucionar los puntos de fricción, optimizando los formularios, llamadas a la acción y el flujo de usuario.',
+    icono: 'lock',
+    titulo: 'No puedes cambiar nada',
+    texto:
+      'Cambiar un precio, un horario o una foto es una odisea, o la web está hecha de forma que nadie se atreve a tocarla.',
+    solucion: 'Una base actual y ordenada y, si quieres, nos ocupamos de los cambios.',
   },
   {
-    titulo: 'Carga lenta',
-    descripcion:
-      'Los usuarios abandonan una web si tarda más de 3 segundos en cargar. Google también penaliza las webs lentas. Un rediseño web optimizado mejora drásticamente la velocidad, esencial para la experiencia del usuario y el SEO.',
+    icono: 'shield',
+    titulo: 'Te sale el aviso de «No seguro»',
+    texto:
+      'El navegador avisa a tus visitas de que tu web no es segura, normalmente porque no tiene certificado HTTPS o lo tiene caducado. Muchas se van sin leer nada.',
+    solucion: 'Web con certificado de seguridad (HTTPS).',
   },
   {
-    titulo: 'Funcionalidades limitadas o inexistentes',
-    descripcion:
-      'Tu web no te permite integrar nuevas funcionalidades (un blog, un sistema de reservas, una tienda online) o las que tiene no funcionan correctamente.',
+    icono: 'noReply',
+    titulo: 'La agencia ya no contesta',
+    texto:
+      'Quien hizo tu web no responde, o cada cambio tarda semanas. Tu web se queda parada y tú sin saber cómo está hecha.',
+    solucion: 'Respuesta en menos de 24 h y una web que es tuya.',
   },
 ];
 
-const title = 'Rediseño Web Profesional | Moderniza tu Página Obsoleta | AstracodeLAB';
-const description =
-  'Rediseño web estratégico: transforma tu web obsoleta en una herramienta moderna, rápida y optimizada. Mejora conversiones, velocidad y diseño responsive. Consultoría gratuita.';
-const permalink = Astro.url.href;
-const image ='https://astracodelab.com/og_redisenio_web.png';
-const robots = 'index, follow';
+// Qué se mantiene al rediseñar
+const seMantiene = [
+  {
+    icono: 'file',
+    titulo: 'Tus contenidos',
+    texto: 'Trasladamos tus textos, imágenes y páginas a la nueva web y comprobamos que no se pierda nada por el camino.',
+  },
+  {
+    icono: 'globe',
+    titulo: 'Tu dominio',
+    texto: 'Tu web nueva se publica en tu dirección de siempre, así que tus clientes te siguen encontrando igual.',
+  },
+  {
+    icono: 'search',
+    titulo: 'Tu posicionamiento',
+    texto:
+      'Si alguna dirección cambia, redirigimos la antigua a la nueva (redirección 301) para que Google y tus visitas no se encuentren con errores.',
+  },
+];
+
+const ventajas = [
+  { titulo: 'Sin licencias', texto: 'No pagas cuotas por usar tu propia web.' },
+  { titulo: 'Sin permanencias', texto: 'No hay contrato que te ate a nosotras.' },
+  { titulo: 'Tuya al completar el pago', texto: 'Desde ese momento, la web es de tu negocio.' },
+];
+
+const pasos = [
+  {
+    titulo: 'Análisis exhaustivo',
+    texto:
+      'Revisamos a fondo tu web actual: usabilidad (UX), diseño (UI), rendimiento, posicionamiento en buscadores y contenido. Así detectamos lo que no funciona y dónde está el potencial de mejora.',
+  },
+  {
+    titulo: 'Definición de objetivos',
+    texto:
+      'No se trata solo de hacer una web bonita. ¿Más ventas, más consultas, una imagen que te represente mejor? Definimos esas metas contigo y a quién te diriges.',
+  },
+  {
+    titulo: 'Diseño centrado en el usuario y en tu marca',
+    texto:
+      'Creamos una experiencia intuitiva, moderna y alineada con tu identidad. Te enseñamos un prototipo antes de avanzar para que todo encaje.',
+  },
+  {
+    titulo: 'Desarrollo técnico sin complicaciones',
+    texto:
+      'Construimos tu web con tecnología actual, limpia y fiable, y garantizamos que funcione bien en todos los dispositivos.',
+  },
+  {
+    titulo: 'Migración y redirecciones',
+    texto:
+      'Trasladamos todo tu contenido y redirigimos las direcciones que cambien. Antes de publicar lo probamos todo: que nada se rompa, que no haya enlaces caídos y que la navegación sea fluida.',
+  },
+  {
+    titulo: 'Lanzamiento y soporte',
+    texto:
+      'Publicamos tu nueva web y seguimos a tu lado: durante el primer mes resolvemos tus dudas y ajustamos detalles para que la transición sea tranquila.',
+  },
+];
+
+const incluye = [
+  'Prototipo antes de desarrollar',
+  'Diseño responsive',
+  'Migración de todo tu contenido',
+  'Soporte durante el primer mes',
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    // Misma definición que en las preguntas frecuentes de la portada.
+    q: '¿Cuál es la diferencia entre un rediseño y una web nueva?',
+    a: 'Un rediseño web reaprovecha la estructura y contenidos existentes, focalizándose en renovar la estética y la experiencia de usuario. Una web nueva implica la creación desde cero de todo el sitio.',
+  },
+  {
+    q: '¿Perderé posiciones en Google?',
+    a: 'Hacemos lo necesario para conservarlas: mantenemos tus contenidos y tu dominio y, si alguna dirección cambia, redirigimos la antigua a la nueva con una redirección 301. Nadie puede garantizar posiciones en Google, y es normal ver pequeños movimientos las primeras semanas mientras revisa los cambios, pero un rediseño bien hecho no tiene por qué hacerte perder lo que ya has conseguido.',
+  },
+  {
+    q: '¿Puedo seguir con mi dominio?',
+    a: 'Sí. Tu web nueva se publica en tu dominio de siempre. Si quieres, también podemos encargarnos del <a href="/servicios/hosting-dominio/">hosting y el dominio</a>.',
+    aText: 'Sí. Tu web nueva se publica en tu dominio de siempre. Si quieres, también podemos encargarnos del hosting y el dominio.',
+  },
+  {
+    q: '¿Y si no tengo las claves de mi web actual?',
+    a: 'Es más habitual de lo que parece. Lo importante es recuperar el acceso a tu dominio, que se puede pedir a la empresa donde está registrado, y te ayudamos a hacerlo. Si no se puede entrar en la web antigua, partimos de lo que está publicado para no perder tus contenidos.',
+  },
+  {
+    q: '¿Ofrecéis mantenimiento web después del rediseño?',
+    a: 'Sí. Después del lanzamiento tienes un mes de soporte incluido y, si quieres, nos ocupamos del <a href="/servicios/mantenimiento-web/">mantenimiento</a> para que tu web siga segura, actualizada y funcionando bien.',
+    aText:
+      'Sí. Después del lanzamiento tienes un mes de soporte incluido y, si quieres, nos ocupamos del mantenimiento para que tu web siga segura, actualizada y funcionando bien.',
+  },
+  {
+    q: '¿Necesito proporcionar el contenido (textos e imágenes)?',
+    a: 'Lo ideal es que nos facilites tus propios textos e imágenes para reflejar al máximo la esencia y la voz de tu marca. Si lo prefieres, también podemos redactar los textos y ayudarte a elegir las imágenes.',
+  },
+];
+
+const schema = schemaRedisenioWeb({ senales, pasos, faqs });
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaRedisenioWeb)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <div class='container_main_services'>
-    <HeroSecondary
-      title='Rediseño Web'
-      subtitle='Transforma tu web antigua en una herramienta de crecimiento digital'
-      text='Tu página web es la primera impresión de tu negocio en el mundo digital. Si tu sitio web está anticuado, es lento o no convierte, deberías invertir en un rediseño web profesional. Un sitio obsoleto ahuyenta a los clientes y puede penalizar tu posicionamiento SEO. En AstracodeLAB, transformamos tu web existente en una web moderna, rápida y optimizada.'
-      image={heroImgRedisenio}
-      alt='Ilustración del desarrollo de una página web con estructura HTML, mostrando código y diseño visual de una interfaz.'
-    />
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-    <article class='landing'>
-      <TitleSecondary
-        text='¿Por qué tu web necesita un rediseño profesional?'
-        description='Un rediseño web es mucho más que un simple cambio estético. Es una inversión estratégica que revitaliza tu presencia online, mejora la experiencia del usuario y potencia tus resultados de negocio. '
-      />
-      <div class='beneficios'>
-        <BenefitsSection titulo='Señales claras de que necesitas un rediseño web:' benefits={benefits} />
-      </div>
-    </article>
+  <main class='rw'>
+    <div class='es-page'>
+      <!-- 1. HERO -->
+      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+        <div class='es-wrap es-hero__inner'>
+          <div class='es-hero__text'>
+            <Breadcrumb
+              items={[
+                { name: 'Diseño y desarrollo web', path: '/servicios/diseno-web/' },
+                { name: 'Rediseño web', path: '/servicios/redisenio-web/' },
+              ]}
+            />
+            <h1 id='h-hero' class='es-hero__title'>
+              Rediseño web: renueva tu página <span>sin empezar de cero</span>
+            </h1>
+            <p class='es-hero__lede'>
+              Renovamos tu web sin perder lo que ya tienes en Google: diseño actual, rápida en el móvil y tuya. Cambiamos
+              lo que no funciona y conservamos tus contenidos y tu dominio.
+            </p>
+            <p class='rw-hero__price'>Desde <strong>{precio}</strong> + IVA</p>
+            <div class='es-actions'>
+              <a class='es-btn es-btn--primary' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+            <ul class='es-pills rw-hero__pills' aria-label='Incluido en el rediseño'>
+              <li><ZonaIcon name='check' size={18} />Conservas tu dominio</li>
+              <li><ZonaIcon name='check' size={18} />Migramos tus contenidos</li>
+              <li><ZonaIcon name='check' size={18} />Un mes de soporte</li>
+            </ul>
+          </div>
 
-    <div class='proceso'>
-      <div class='proceso__title'>
-        <TitleSecondary
-          text='Rediseño web estratégico: nuestro proceso para revitalizar tu presencia online'
-          description='En AstracodeLAB, entendemos que cada rediseño web es una oportunidad única para impulsar tu negocio. Nuestro proceso se basa en un enfoque estratégico que combina análisis, creatividad y tecnología para asegurar resultados tangibles.'
-        />
-      </div>
-      <article class='proceso__numbers'>
-        <Subtitle text='¿Cómo transformamos tu web con un rediseño profesional?' />
-        <div class='sectionPorqNecesitoWeb__numbers'>
-          <SimpleNumber
-            number={1}
-            title='Análisis exhaustivo: '
-            text='Comenzamos con un análisis profundo de tu web actual: usabilidad (UX), diseño (UI), rendimiento, cómo se comporta en buscadores y, por supuesto, qué contenido tiene. Nuestro objetivo: detectar lo que no funciona y descubrir dónde está el verdadero potencial de mejora.'
-          />
-          <SimpleNumber
-            number={2}
-            title='Definición de objetivos: '
-            text='No se trata solo de hacer una web bonita. Queremos saber qué esperas lograr. ¿Más ventas? ¿Más consultas? ¿Una imagen que te represente mejor? Definimos esas metas contigo y también identificamos a quién te diriges, para crear una experiencia pensada especialmente para ese público.'
-          />
-          <SimpleNumber
-            number={3}
-            title='Diseño centrado en el usuario (y en tu marca): '
-            text='Una vez que tenemos claro lo que buscas, nos ponemos manos a la obra con un nuevo diseño. Apostamos por una experiencia intuitiva, moderna y alineada con tu identidad de marca. Te mostramos prototipos antes de avanzar para asegurarnos de que todo encaje tanto a nivel visual como funcional.'
-          />
-          <SimpleNumber
-            number={4}
-            title='Desarrollo técnico sin complicaciones: '
-            text='Construimos tu web usando tecnología actual, limpia y fiable. Garantizamos la compatibilidad en todos los dispositivos. '
-          />
-          <SimpleNumber
-            number={5}
-            title='Migración de contenido: '
-            text='Todo tu contenido actual se traslada al nuevo sitio sin riesgos ni sustos. Y antes de lanzar, hacemos una batería de pruebas para confirmar que nada se rompe, que no hay enlaces caídos y que la experiencia de usuario es fluida.'
-          />
-          <SimpleNumber
-            number={6}
-            title='Lanzamiento y soporte: '
-            text='Una vez online, no te dejamos solo. Durante el primer mes del lanzamiento de tu web rediseñada, estamos a tu lado para resolver cualquier duda, ajustar detalles o darte ese empujón técnico que garantiza una transición sin tropiezos.'
-          />
+          <!-- Comparador antes / después -->
+          <div class='rw-hero__art'>
+            <figure class='rw-compare'>
+              <div class='rw-compare__frame' data-compare style='--pos: 50%'>
+                <div class='rw-compare__layer rw-compare__layer--before'>
+                  <span class='rw-compare__tag rw-compare__tag--before'>Antes</span>
+                  <svg
+                    class='rw-compare__svg'
+                    viewBox='0 0 560 400'
+                    role='img'
+                    aria-label='Web antigua: diseño anticuado, marcada como no segura, lenta y que no se adapta al móvil'>
+                    <defs>
+                      <pattern id='rw-stripes' width='12' height='12' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'>
+                        <rect width='12' height='12' fill='#f2d14b'></rect>
+                        <rect width='6' height='12' fill='#3d3a4a'></rect>
+                      </pattern>
+                      <clipPath id='rw-old-phone'><rect x='428' y='168' width='96' height='186' rx='4'></rect></clipPath>
+                    </defs>
+                    <!-- ventana -->
+                    <rect x='30' y='34' width='440' height='320' rx='6' fill='#d6d3de'></rect>
+                    <rect x='22' y='26' width='440' height='320' rx='6' fill='#fbfbfc' stroke='#b4afc3' stroke-width='2'></rect>
+                    <rect x='22' y='26' width='440' height='26' rx='6' fill='#c9c5d4'></rect>
+                    <rect x='23' y='40' width='438' height='12' fill='#c9c5d4'></rect>
+                    <!-- aviso «No seguro» en la barra -->
+                    <path d='M40 32.5l6.5 11h-13z' fill='#c2504a'></path>
+                    <rect x='39.25' y='36' width='1.5' height='4' fill='#fff'></rect>
+                    <rect x='39.25' y='41' width='1.5' height='1.5' fill='#fff'></rect>
+                    <rect x='52' y='34' width='46' height='10' rx='2' fill='#c2504a' fill-opacity='.55'></rect>
+                    <rect x='104' y='34' width='80' height='10' rx='2' fill='#a39eb4'></rect>
+                    <rect x='408' y='33' width='11' height='11' fill='#a39eb4'></rect>
+                    <rect x='423' y='33' width='11' height='11' fill='#a39eb4'></rect>
+                    <rect x='438' y='33' width='11' height='11' fill='#a39eb4'></rect>
+                    <!-- cabecera -->
+                    <rect x='34' y='62' width='416' height='50' fill='#4a6fa5'></rect>
+                    <rect x='150' y='74' width='184' height='14' fill='#f2d14b'></rect>
+                    <rect x='180' y='94' width='124' height='7' fill='#dfe6f1'></rect>
+                    <!-- en construcción -->
+                    <rect x='34' y='118' width='416' height='10' fill='url(#rw-stripes)'></rect>
+                    <!-- menú lateral -->
+                    <rect x='34' y='136' width='92' height='198' fill='#e7e5ed'></rect>
+                    {
+                      [148, 166, 184, 202, 220, 238].map((y, i) => (
+                        <Fragment>
+                          <rect x='44' y={y} width={i % 2 ? 48 : 62} height='5' fill='#3b5bdb' />
+                          <rect x='44' y={y + 7} width={i % 2 ? 48 : 62} height='1.5' fill='#3b5bdb' />
+                        </Fragment>
+                      ))
+                    }
+                    <!-- imagen rota -->
+                    <rect x='136' y='136' width='118' height='86' fill='#fff' stroke='#b4afc3' stroke-width='2' stroke-dasharray='5 4'></rect>
+                    <rect x='181' y='168' width='28' height='22' rx='2' fill='none' stroke='#b4afc3' stroke-width='2'></rect>
+                    <path d='M186 173l18 12M204 173l-18 12' stroke='#c2504a' stroke-width='2.5' stroke-linecap='round'></path>
+                    <!-- texto apretado -->
+                    {
+                      [186, 170, 182, 150, 186, 164, 176, 120, 180].map((w, i) => (
+                        <rect x='264' y={138 + i * 9} width={w} height='4' fill='#b9b5c6' />
+                      ))
+                    }
+                    <!-- tabla -->
+                    <rect x='136' y='232' width='314' height='64' fill='#fff' stroke='#b4afc3' stroke-width='1.5'></rect>
+                    <path d='M240 232v64M345 232v64M136 253h314M136 274h314' stroke='#c9c5d4' stroke-width='1.5'></path>
+                    <rect x='146' y='240' width='60' height='5' fill='#9d98b0'></rect>
+                    <rect x='250' y='240' width='60' height='5' fill='#9d98b0'></rect>
+                    <rect x='355' y='240' width='60' height='5' fill='#9d98b0'></rect>
+                    <!-- contador de visitas -->
+                    <rect x='136' y='306' width='84' height='20' fill='#2b2833'></rect>
+                    {[0, 1, 2, 3, 4, 5].map((i) => <rect x={142 + i * 13} y='310' width='9' height='12' fill='#7bc96f' />)}
+                    <!-- cargando… -->
+                    <circle cx='300' cy='316' r='11' fill='none' stroke='#d6d3de' stroke-width='4'></circle>
+                    <path d='M300 305a11 11 0 0 1 11 11' fill='none' stroke='#8f8aa3' stroke-width='4' stroke-linecap='round'></path>
+                    <rect x='322' y='311' width='110' height='10' fill='#e7e5ed' stroke='#b4afc3'></rect>
+                    <rect x='323' y='312' width='26' height='8' fill='#4a6fa5'></rect>
+                    <!-- móvil: la web no se adapta -->
+                    <rect x='418' y='152' width='116' height='218' rx='14' fill='#8f8aa3'></rect>
+                    <rect x='462' y='159' width='28' height='4' rx='2' fill='#6f6a83'></rect>
+                    <rect x='428' y='168' width='96' height='186' rx='4' fill='#fbfbfc'></rect>
+                    <g clip-path='url(#rw-old-phone)'>
+                      <rect x='428' y='168' width='150' height='22' fill='#4a6fa5'></rect>
+                      <rect x='466' y='174' width='60' height='6' fill='#f2d14b'></rect>
+                      <rect x='428' y='192' width='150' height='5' fill='url(#rw-stripes)'></rect>
+                      <rect x='428' y='199' width='30' height='90' fill='#e7e5ed'></rect>
+                      {
+                        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
+                          <rect x='464' y={202 + i * 6} width={i % 3 ? 96 : 80} height='2.5' fill='#b9b5c6' />
+                        ))
+                      }
+                      <rect x='464' y='280' width='60' height='40' fill='#fff' stroke='#b4afc3' stroke-dasharray='3 3'></rect>
+                    </g>
+                    <rect x='428' y='344' width='96' height='6' fill='#e7e5ed'></rect>
+                    <rect x='430' y='345' width='40' height='4' rx='2' fill='#a39eb4'></rect>
+                    <circle cx='476' cy='362' r='4' fill='#6f6a83'></circle>
+                  </svg>
+                </div>
+
+                <div class='rw-compare__layer rw-compare__layer--after'>
+                  <span class='rw-compare__tag rw-compare__tag--after'>Después</span>
+                  <svg
+                    class='rw-compare__svg'
+                    viewBox='0 0 560 400'
+                    role='img'
+                    aria-label='Web rediseñada: diseño moderno, rápido y adaptado al móvil'>
+                    <defs>
+                      <clipPath id='rw-new-img'><rect x='284' y='104' width='150' height='112' rx='14'></rect></clipPath>
+                      <clipPath id='rw-new-phone'><rect x='428' y='168' width='96' height='186' rx='12'></rect></clipPath>
+                      <clipPath id='rw-new-phone-img'><rect x='438' y='270' width='76' height='48' rx='8'></rect></clipPath>
+                    </defs>
+                    <path d='M520 40q4 16 20 20-16 4-20 20-4-16-20-20 16-4 20-20z' class='fl'></path>
+                    <circle cx='12' cy='120' r='6' class='f2'></circle>
+                    <!-- ventana -->
+                    <rect x='32' y='38' width='440' height='320' rx='22' class='f3'></rect>
+                    <rect x='22' y='26' width='440' height='320' rx='22' class='fw'></rect>
+                    <path d='M22 48a22 22 0 0 1 22-22h396a22 22 0 0 1 22 22v8H22z' class='f5'></path>
+                    <circle cx='44' cy='41' r='4.5' class='fw'></circle>
+                    <circle cx='60' cy='41' r='4.5' class='fw' fill-opacity='.7'></circle>
+                    <circle cx='76' cy='41' r='4.5' class='fw' fill-opacity='.45'></circle>
+                    <rect x='120' y='34' width='170' height='14' rx='7' class='fw' fill-opacity='.28'></rect>
+                    <!-- menú -->
+                    <circle cx='50' cy='76' r='9' class='f5'></circle>
+                    <rect x='64' y='72' width='46' height='8' rx='4' class='f4'></rect>
+                    <rect x='236' y='73' width='34' height='6' rx='3' class='f2'></rect>
+                    <rect x='280' y='73' width='34' height='6' rx='3' class='f2'></rect>
+                    <rect x='324' y='73' width='34' height='6' rx='3' class='f2'></rect>
+                    <rect x='372' y='66' width='70' height='20' rx='10' class='fl'></rect>
+                    <rect x='387' y='73' width='40' height='6' rx='3' class='fd'></rect>
+                    <!-- portada -->
+                    <rect x='42' y='106' width='64' height='14' rx='7' class='f1'></rect>
+                    <rect x='42' y='130' width='200' height='16' rx='8' class='f5'></rect>
+                    <rect x='42' y='154' width='150' height='16' rx='8' class='f5'></rect>
+                    <rect x='42' y='182' width='190' height='6' rx='3' class='f2'></rect>
+                    <rect x='42' y='194' width='160' height='6' rx='3' class='f2'></rect>
+                    <rect x='42' y='212' width='92' height='24' rx='12' class='f5'></rect>
+                    <rect x='58' y='221' width='48' height='6' rx='3' class='fw'></rect>
+                    <rect x='143' y='213' width='72' height='22' rx='11' fill='none' class='s4' stroke-width='2'></rect>
+                    <rect x='160' y='221' width='38' height='6' rx='3' class='f3'></rect>
+                    <rect x='284' y='104' width='150' height='112' rx='14' class='f1'></rect>
+                    <g clip-path='url(#rw-new-img)'>
+                      <circle cx='330' cy='140' r='14' class='f4'></circle>
+                      <path d='M284 224v-40c26-28 48-18 70-4 18 12 40 9 80-14v58z' class='f3'></path>
+                      <path d='M284 224v-18c24-16 46-11 64 0 20 13 46 9 86-6v24z' class='f5'></path>
+                    </g>
+                    <!-- tarjetas -->
+                    {
+                      [42, 179, 316].map((x) => (
+                        <Fragment>
+                          <rect x={x} y='256' width='126' height='74' rx='14' class='f1' />
+                          <circle cx={x + 22} cy='278' r='9' class='f4' />
+                          <rect x={x + 38} y='274' width='60' height='8' rx='4' class='f5' />
+                          <rect x={x + 14} y='298' width='96' height='5' rx='2.5' class='f3' />
+                          <rect x={x + 14} y='309' width='70' height='5' rx='2.5' class='f3' />
+                        </Fragment>
+                      ))
+                    }
+                    <!-- insignia de velocidad -->
+                    <rect x='8' y='332' width='118' height='42' rx='21' class='f2'></rect>
+                    <rect x='4' y='328' width='118' height='42' rx='21' class='fw'></rect>
+                    <circle cx='26' cy='349' r='14' class='fl'></circle>
+                    <path d='M27 339l-8 12h6l-1 8 8-12h-6z' class='fd'></path>
+                    <rect x='48' y='341' width='56' height='7' rx='3.5' class='f5'></rect>
+                    <rect x='48' y='353' width='40' height='6' rx='3' class='f2'></rect>
+                    <!-- móvil: la web se adapta -->
+                    <rect x='418' y='152' width='116' height='218' rx='20' class='fd'></rect>
+                    <rect x='460' y='158' width='32' height='5' rx='2.5' class='f3'></rect>
+                    <rect x='428' y='168' width='96' height='186' rx='12' class='fw'></rect>
+                    <g clip-path='url(#rw-new-phone)'>
+                      <rect x='428' y='168' width='96' height='22' class='f5'></rect>
+                      <circle cx='442' cy='179' r='5' class='fw'></circle>
+                      <rect x='500' y='175' width='14' height='2.5' rx='1.25' class='fw'></rect>
+                      <rect x='500' y='181' width='14' height='2.5' rx='1.25' class='fw'></rect>
+                      <rect x='438' y='200' width='70' height='9' rx='4.5' class='f5'></rect>
+                      <rect x='438' y='213' width='52' height='9' rx='4.5' class='f5'></rect>
+                      <rect x='438' y='229' width='74' height='4' rx='2' class='f2'></rect>
+                      <rect x='438' y='237' width='60' height='4' rx='2' class='f2'></rect>
+                      <rect x='438' y='248' width='50' height='14' rx='7' class='fl'></rect>
+                      <rect x='438' y='270' width='76' height='48' rx='8' class='f1'></rect>
+                      <g clip-path='url(#rw-new-phone-img)'>
+                        <circle cx='456' cy='284' r='6' class='f4'></circle>
+                        <path d='M438 318v-14c10-10 20-7 28-2 9 6 18 4 48-10v26z' class='f3'></path>
+                      </g>
+                      <rect x='438' y='326' width='76' height='28' rx='8' class='f1'></rect>
+                    </g>
+                    <circle cx='530' cy='160' r='14' class='fl'></circle>
+                    <path d='M523 160l5 5 9-10' fill='none' class='sd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'></path>
+                  </svg>
+                </div>
+
+                <span class='rw-compare__line' aria-hidden='true'></span>
+                <span class='rw-compare__knob' aria-hidden='true'>
+                  <svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'>
+                    <path d='m9 7-5 5 5 5M15 7l5 5-5 5'></path>
+                  </svg>
+                </span>
+                <input
+                  class='rw-compare__range'
+                  type='range'
+                  min='0'
+                  max='100'
+                  value='50'
+                  aria-label='Comparar la web antes y después del rediseño'
+                />
+              </div>
+              <figcaption class='rw-compare__caption'>
+                <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+                  <path d='m9 7-5 5 5 5M15 7l5 5-5 5'></path>
+                </svg>
+                Desliza para comparar el antes y el después
+              </figcaption>
+            </figure>
+          </div>
         </div>
-      </article>
+      </section>
+
+      <!-- 2. SEÑALES -->
+      <section class='es-section' aria-labelledby='h-senales'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>¿Te suena?</span>
+            <h2 id='h-senales' class='es-h2'>Señales de que tu web necesita un rediseño</h2>
+            <p class='es-sub'>
+              Si te reconoces en alguna, no hace falta empezar de cero: renovamos la web que ya tienes.
+            </p>
+          </div>
+          <ul class='rw-signals'>
+            {
+              senales.map((s, i) => (
+                <li class='rw-signal'>
+                  <div class='rw-signal__top'>
+                    <span class='rw-signal__icon'>
+                      <svg class='es-icon' width='26' height='26' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[s.icono]} />
+                    </span>
+                    <span class='rw-signal__num' aria-hidden='true'>
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 class='rw-signal__title'>{s.titulo}</h3>
+                  <p>{s.texto}</p>
+                  <div class='rw-signal__fix'>
+                    <span class='rw-signal__check' aria-hidden='true'>
+                      <ZonaIcon name='check' size={16} />
+                    </span>
+                    <p>
+                      <span class='rw-signal__fix-label'>Con el rediseño</span>
+                      {s.solucion}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+            <li class='rw-signal rw-signal--cta'>
+              <span class='rw-signal__icon rw-signal__icon--light'>
+                <ZonaIcon name='chat' size={26} />
+              </span>
+              <h3 class='rw-signal__title'>¿Te reconoces en alguna?</h3>
+              <p>Cuéntanos cómo es tu web actual y te orientamos sin compromiso. La primera asesoría es gratuita.</p>
+              <a class='es-btn es-btn--white' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. QUÉ SE MANTIENE: tres columnas separadas por líneas, sin cajas -->
+      <section class='es-section es-section--tint' aria-labelledby='h-mantiene'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Sin empezar de cero</span>
+            <h2 id='h-mantiene' class='es-h2'>Qué se mantiene cuando rediseñamos tu web</h2>
+            <p class='es-sub'>
+              Cambiamos lo que no funciona y conservamos lo que te ha costado conseguir, también en Google.
+            </p>
+          </div>
+          <ul class='rw-keeps'>
+            {
+              seMantiene.map((m) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[m.icono]} />
+                  <h3 class='rw-keep__title'>{m.titulo}</h3>
+                  <p>{m.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. PROCESO -->
+      <section class='es-section' aria-labelledby='h-proceso'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Proceso</span>
+            <h2 id='h-proceso' class='es-h2'>Cómo transformamos tu web con un rediseño profesional</h2>
+            <p class='es-sub'>
+              Un proceso estratégico que combina análisis, creatividad y tecnología para que el cambio se note en tus
+              resultados.
+            </p>
+          </div>
+          <ol class='rw-steps'>
+            {
+              pasos.map((p, i) => (
+                <li class='es-step rw-step'>
+                  <span class='es-step__num' aria-hidden='true'>
+                    {i + 1}
+                  </span>
+                  <h3 class='rw-step__title'>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- 5. PRECIO: banda de color a todo el ancho (no es una tarjeta) -->
+      <section class='rw-price' aria-labelledby='h-precio'>
+        <div class='es-wrap rw-price__inner'>
+          <div class='rw-price__text'>
+            <span class='es-team__eyebrow'>Precio</span>
+            <h2 id='h-precio' class='es-h2'>¿Cuánto cuesta un rediseño web?</h2>
+            <p>
+              Depende del tamaño de tu web actual y de todo lo que quieras mejorar. Cuéntanos tu proyecto y te orientamos
+              sin compromiso: la primera asesoría es gratuita.
+            </p>
+            <ul class='rw-price__list'>
+              {
+                incluye.map((item) => (
+                  <li>
+                    <ZonaIcon name='check' size={20} />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class='rw-price__offer'>
+            <p class='rw-price__from'>Rediseño web desde</p>
+            <p class='rw-price__amount'>
+              {precio} <span class='rw-price__tax'>+ IVA</span>
+            </p>
+            <a class='es-btn es-btn--white' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='rw-price__wa' href='/calcula-tu-presupuesto/'>Calcula tu precio en un minuto</a>
+            <a class='rw-price__wa' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              O escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TU WEB ES TUYA -->
+      <section class='es-section' aria-labelledby='h-tuya'>
+        <div class='es-wrap'>
+          <div class='es-owned'>
+            <div class='es-owned__text'>
+              <h2 id='h-tuya' class='es-h2'>Tu web es tuya</h2>
+              <p class='es-owned__lede'>
+                La web que rediseñamos es de tu negocio, sin licencias que pagar y sin contratos de permanencia. Nada de
+                depender de alguien que no te contesta.
+              </p>
+              <ul class='es-owned__list'>
+                {
+                  ventajas.map((v) => (
+                    <li>
+                      <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
+                        <circle cx='16' cy='16' r='16' class='fl' />
+                        <path d='M9.5 16.5l4.5 4.5 8.5-9.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='sd' />
+                      </svg>
+                      <div>
+                        <p class='es-owned__item-title'>{v.titulo}</p>
+                        <p>{v.texto}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div class='es-owned__art'>
+              <svg viewBox='0 0 420 320' width='100%' role='img' aria-label='Una web y una llave: la web es tuya'>
+                <circle cx='210' cy='160' r='150' fill='#fff' fill-opacity='.07'></circle>
+                <rect x='76' y='82' width='256' height='184' rx='20' class='f4'></rect>
+                <rect x='64' y='70' width='256' height='184' rx='20' class='fw'></rect>
+                <path d='M64 90a20 20 0 0 1 20-20h216a20 20 0 0 1 20 20v18H64z' class='f5'></path>
+                <circle cx='86' cy='89' r='4.5' class='fw'></circle>
+                <circle cx='102' cy='89' r='4.5' class='fw' fill-opacity='.7'></circle>
+                <circle cx='118' cy='89' r='4.5' class='fw' fill-opacity='.45'></circle>
+                <rect x='92' y='128' width='110' height='12' rx='6' class='f5'></rect>
+                <rect x='92' y='148' width='80' height='12' rx='6' class='f5'></rect>
+                <rect x='92' y='172' width='104' height='7' rx='3.5' class='f2'></rect>
+                <rect x='92' y='186' width='90' height='7' rx='3.5' class='f2'></rect>
+                <rect x='222' y='124' width='76' height='66' rx='12' class='f1'></rect>
+                <circle cx='246' cy='146' r='9' class='f4'></circle>
+                <path d='M222 190v-14c14-12 26-8 36-2 14 8 26 4 40-6v22z' class='f3'></path>
+                <circle cx='100' cy='226' r='22' class='f5'></circle>
+                <path d='M90 226l8 8 14-16' fill='none' stroke='#fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'></path>
+                <g transform='translate(266 210) rotate(18)'>
+                  <circle r='30' fill='none' stroke-width='14' class='sl'></circle>
+                  <rect x='28' y='-7' width='108' height='14' rx='7' class='fl'></rect>
+                  <rect x='96' y='6' width='14' height='22' rx='5' class='fl'></rect>
+                  <rect x='118' y='6' width='14' height='15' rx='5' class='fl'></rect>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. RESEÑAS -->
+      <ZonaComun bloque='resenas' titulo='Lo que dicen quienes ya han confiado en AstracodeLAB' />
+
+      <!-- 8. PREGUNTAS FRECUENTES -->
+      <section class='es-section' aria-labelledby='h-faq'>
+        <div class='es-wrap es-wrap--narrow'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>FAQ</span>
+            <h2 id='h-faq' class='es-h2'>Preguntas frecuentes sobre rediseño web</h2>
+            <p class='es-sub'>Resolvemos las dudas más comunes al planificar el rediseño de tu página web.</p>
+          </div>
+          <div class='es-faqs'>
+            {
+              faqs.map((f, i) => (
+                <details class='es-faq' open={i === 0}>
+                  <summary>
+                    <h3 class='es-faq__q'>{f.q}</h3>
+                    <span class='es-faq__icon' aria-hidden='true'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                        <path class='es-faq__v' d='M12 5v14' />
+                        <path d='M5 12h14' />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class='es-faq__a'>
+                    <p set:html={f.a} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
     </div>
-    <BannerCta
-      titulo='¿Listo para darle una nueva vida a tu negocio online?'
-      descripcion='Un rediseño web profesional no es solo una reforma. Si tu web ya no te representa o no está generando los resultados que esperas, es el momento de actuar. Invierte en un rediseño web y deja que AstracodeLAB te acompañe en ese proceso de cambio.'
-      texto='¿Tu web necesita un cambio? Agenda tu reunión gratuita para un rediseño web estratégico.'
-      className='linkSecondaryGreen'
-    />
-    <section class='preguntas'>
-      <FaqsSection
-        titulo='Preguntas frecuentes sobre rediseño web'
-        description='Aquí resolvemos algunas de las dudas más comunes al planificar el rediseño de tu página web:'
-        faqs={faqsRedi}
-      />
-    </section>
+
+    <!-- 9. CONTACTO (cuando exista /revisa-tu-web/, añadir antes la llamada «Revisa tu web gratis») -->
     <Contact />
-  </div>
+  </main>
 </Layout>
+
+<script>
+  // Comparador antes / después: el deslizador mueve la línea que separa las dos versiones.
+  document.querySelectorAll('[data-compare]').forEach((frame) => {
+    const range = frame.querySelector('input[type="range"]');
+    if (!range) return;
+    const update = () => {
+      const v = Number(range.value);
+      frame.style.setProperty('--pos', `${v}%`);
+      range.setAttribute('aria-valuetext', `Antes ${v} %, después ${100 - v} %`);
+    };
+    range.addEventListener('input', () => {
+      frame.classList.add('is-touched');
+      update();
+    });
+    update();
+  });
+</script>

@@ -1,17 +1,18 @@
 @use './variables.scss' as *;
+@use './button-mixins' as *;
 
 .faqs-section {
   width: 100%;
   box-sizing: border-box;
-  padding: 3rem 1.25rem;
+  padding: var(--home-space, 3rem) 1.25rem;
   font-family: $font-primary;
 
   @media (min-width: 48rem) {
-    padding: 4rem 2rem;
+    padding-inline: 2rem;
   }
 
   @media (min-width: 64rem) {
-    padding: 5.5rem 3rem;
+    padding-inline: 3rem;
   }
 
   &__header,
@@ -20,37 +21,23 @@
     margin-inline: auto;
   }
 
+  // Cabecera centrada, como en el resto de la home
   &__header {
-    margin-bottom: 2rem;
-    text-align: left;
-
-    @media (min-width: 64rem) {
-      margin-bottom: 3rem;
-    }
+    margin-bottom: var(--home-head, 3rem);
+    text-align: center;
 
     .titleSecondary {
       margin: 0;
       color: $title-color;
-      font-size: 1.65rem;
-      line-height: 1.1;
       font-weight: 700;
-      letter-spacing: 0;
       text-wrap: balance;
-
-      @media (min-width: 48rem) {
-        font-size: 2rem;
-      }
-
-      @media (min-width: 64rem) {
-        font-size: 2.375rem;
-      }
     }
 
     .description {
       max-width: 42rem;
       margin: 0.875rem 0 0;
       color: $text-bg-white;
-      font-size: 0.98rem;
+      font-size: $fs-base;
       line-height: 1.5;
       letter-spacing: 0;
       text-wrap: pretty;
@@ -62,7 +49,7 @@
     gap: 1.5rem;
 
     @media (min-width: 64rem) {
-      grid-template-columns: minmax(0, 1fr) 16.25rem;
+      grid-template-columns: minmax(0, 1fr) 21.5rem; // ancho para que el botón de WhatsApp quepa en una línea
       align-items: start;
       gap: 2rem;
     }
@@ -73,7 +60,7 @@
     padding: 0.5rem 1.25rem;
     background: #fff;
     border-radius: 22px;
-    box-shadow: 0 1px 30px rgba(42, 17, 96, 0.08);
+    box-shadow: 0 1px 30px rgba($title-color, 0.08);
 
     @media (min-width: 64rem) {
       padding: 0.5rem 2rem;
@@ -84,7 +71,7 @@
     margin: 0;
     border: 0;
     border-radius: 0;
-    border-bottom: 1px solid rgba(100, 30, 255, 0.12);
+    border-bottom: 1px solid rgba($blue-primary, 0.12);
     background: transparent;
     box-shadow: none;
 
@@ -108,9 +95,9 @@
     .accordion__title {
       padding: 0;
       color: $title-color;
-      font-size: 0.98rem;
+      font-size: $fs-base;
       line-height: 1.4;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0;
     }
 
@@ -134,14 +121,14 @@
       p {
         margin: 0;
         color: $text-bg-color;
-        font-size: 0.9rem;
+        font-size: $fs-sm;
         line-height: 1.6;
         letter-spacing: 0;
         text-wrap: pretty;
 
         a {
           color: $blue-primary;
-          font-weight: 600;
+          font-weight: 700;
           text-decoration: underline;
           transition: color 0.25s ease;
 
@@ -153,7 +140,7 @@
     }
 
     &.accordion--open {
-      border-color: rgba(100, 30, 255, 0.12);
+      border-color: rgba($blue-primary, 0.12);
 
       .accordion__header {
         background: transparent;
@@ -173,7 +160,7 @@
     background: $gradientButton;
     color: #fff;
     text-align: left;
-    box-shadow: 0 16px 40px rgba(100, 30, 255, 0.28);
+    box-shadow: 0 16px 40px rgba($blue-primary, 0.28);
 
     @media (min-width: 64rem) {
       min-width: 16.25rem;
@@ -184,7 +171,7 @@
   &__cta-title {
     margin: 0 0 0.375rem;
     color: #fff;
-    font-size: 1rem;
+    font-size: $fs-base;
     line-height: 1.3;
     font-weight: 700;
     letter-spacing: 0;
@@ -193,36 +180,13 @@
   &__cta-text {
     margin: 0 0 0.875rem;
     color: rgba(255, 255, 255, 0.8);
-    font-size: 0.85rem;
+    font-size: $fs-sm;
     line-height: 1.4;
     letter-spacing: 0;
   }
 
   &__cta-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: auto;
-    min-width: 0;
-    padding: 0.625rem 1.125rem;
-    border: 0;
-    border-radius: 999px;
-    background: $green;
-    color: $blue-dark;
-    font-family: $font-primary;
-    font-size: 0.85rem;
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-    &:hover,
-    &:focus {
-      background: $green;
-      color: $blue-dark;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(30, 14, 98, 0.2);
-    }
+    @include btn-on-dark;
+    white-space: nowrap; // "Escríbenos por WhatsApp" en una sola línea
   }
 }

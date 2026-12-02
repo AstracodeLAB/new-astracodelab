@@ -1,4 +1,7 @@
 ---
+import SchemaBreadcrumb from '../layouts/components/SchemaBreadcrumb.astro';
+import Breadcrumb from '../layouts/components/Breadcrumb.astro';
+import { ciudadesEquipoTexto } from '../data/sitio.js';
 import Layout from '../layouts/Layout.astro';
 import '../styles/Projects.scss';
 
@@ -26,9 +29,9 @@ import wildcaresDesktop from '../images/mockups/scroll-wildcaressp-desktop.jpg';
 import wildcaresTablet from '../images/mockups/scroll-wildcaressp-tablet.jpg';
 import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
 
- const title = 'Proyectos · AstracodeLAB';
+ const title = 'Proyectos de diseño web para clientes reales | AstracodeLAB';
  const description =
-   'Webs que hemos construido para clientes reales. Cada proyecto refleja el trabajo de nuestro equipo en Barcelona, Málaga y Valencia.';
+   `Webs que hemos construido para clientes reales. Cada proyecto refleja el trabajo de nuestro equipo en ${ciudadesEquipoTexto}.`;
  const permalink = Astro.url.href;
  const robots = 'index, follow';
   
@@ -82,7 +85,7 @@ import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
    },
    {
      id: 'steam',
-     name: 'Yo quiero estudiar STEAM',
+     name: 'Yo Soy STEAM',
      sector: 'Educación · Madrid',
      type: 'Plataforma web',
      url: 'yosoysteam.es',
@@ -130,6 +133,7 @@ import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
  ---
   
  <Layout title={title} description={description} permalink={permalink} robots={robots}>
+  <SchemaBreadcrumb items={[{ name: 'Proyectos', path: '/proyectos/' }]} />
    <div class="page-container">
   
      <!-- Fondo decorativo -->
@@ -142,6 +146,7 @@ import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
   
      <!-- Cabecera -->
      <header class="projects-header">
+       <Breadcrumb items={[{ name: 'Proyectos', path: '/proyectos/' }]} />
        <span class="eyebrow">
          <span class="eyebrow__dot"></span>
          Proyectos
@@ -256,7 +261,7 @@ import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
                </ul>
              
                <div class="proj-card__actions">
-                 <a class="btn btnSecondaryDark" href={`https://${p.url}`} target="_blank" rel="noopener noreferrer">
+                 <a class="btn btnSecondary" href={`https://${p.url}`} target="_blank" rel="noopener noreferrer">
                    Visitar web
                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                      <path d="M6 3H3v10h10v-3"/><path d="M9 3h4v4"/><path d="M7 9l6-6"/>

@@ -1,98 +1,334 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import '../../styles/optimizacion-web.scss';
-import HeroServicesA from '../../layouts/components/HeroServicesA.astro';
-import TitleSecondary from '../../layouts/components/Titles/TitleSecondary.astro';
-import SimpleNumber from '../../layouts/components/Timeline/SimpleNumber.astro';
-import CardPregunta from '../../layouts/components/Cards/CardPregunta.astro';
-import BannerCta from '../../layouts/components/Banners/BannerCta.astro';
-import FaqsSection from '../../layouts/components/FaqsSection.astro';
-import { faqsOptimizacion } from '../../layouts/components/accordeon/Faqs.js';
+import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
+import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
+import Breadcrumb from '../../layouts/components/Breadcrumb.astro';
+import { extras, eur } from '../../data/precios.js';
 import { schemaFuncionalidadesOptimizacion } from '../../data/schemas/funcionalidades-optimizacion.js';
+import '../../styles/PaginasLocales.scss';
+import '../../styles/ServicioPagina.scss';
+import '../../styles/optimizacion-web.scss';
 
-const title = 'Funcionalidades y Optimización Web en España | AstracodeLAB';
+const title = 'Funcionalidades y optimización web | AstracodeLAB';
 const description =
-  'Potencia tu web con funcionalidades avanzadas: sistemas de reservas, multiidioma, accesibilidad WCAG y optimización técnica. Velocidad, SEO y diseño responsive. Consultoría gratuita.';
+  'Añade a tu web reservas online, varios idiomas o accesibilidad WCAG, y optimiza su velocidad y su SEO técnico. Funcionalidades a medida para tu negocio.';
 const permalink = Astro.url.href;
 const image = 'https://astracodelab.com/og_funcionalidades_optimizacion.png';
 const robots = 'index, follow';
+
+// Igual que en las páginas de zona: mientras no exista la calculadora, los botones llevan a contacto.
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+// Iconos de línea propios de esta página (mismo trazo que ZonaIcon).
+const iconos = {
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+  globe:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  a11y: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5v5M12 13.5l-3.5 7M12 13.5l3.5 7"/>',
+  menu: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+};
+
+// Mapa del hero: funcionalidades alrededor de tu web
+const mapa = [
+  { lado: 'izq', y: 66, icono: 'calendar', texto: 'Reservas' },
+  { lado: 'izq', y: 200, icono: 'globe', texto: 'Idiomas' },
+  { lado: 'izq', y: 334, icono: 'a11y', texto: 'Accesibilidad' },
+  { lado: 'der', y: 66, icono: 'gauge', texto: 'Velocidad' },
+  { lado: 'der', y: 200, icono: 'search', texto: 'SEO técnico' },
+  { lado: 'der', y: 334, icono: 'chat', texto: 'Chat online' },
+];
+
+// Funcionalidades (las que tienen página propia llevan enlace y precio de partida)
+const funcionalidades = [
+  {
+    icono: 'calendar',
+    titulo: 'Sistemas de reservas',
+    texto: 'Gestión online de citas, clases o eventos, para que tus clientes reserven a cualquier hora.',
+    precio: `Desde ${eur(extras.reservas.precio)} + IVA`,
+    enlace: 'Ver sistemas de reservas',
+    href: '/servicios/sistemas-de-reservas/',
+  },
+  {
+    icono: 'globe',
+    titulo: 'Web multilingüe',
+    texto: 'Tu web en varios idiomas para llegar a clientes de otros países y culturas.',
+    precio: `${eur(extras.idiomaAdicional.precio)} + IVA por idioma`,
+    enlace: 'Ver web multilingüe',
+    href: '/servicios/web-multilingue/',
+  },
+  {
+    icono: 'a11y',
+    titulo: 'Accesibilidad web (WCAG)',
+    texto: 'Una web que todo el mundo puede usar, siguiendo los estándares internacionales de accesibilidad.',
+    precio: 'Presupuesto a medida',
+    enlace: 'Ver accesibilidad web',
+    href: '/servicios/accesibilidad-web/',
+  },
+  {
+    icono: 'menu',
+    titulo: 'Carta digital para restaurantes',
+    texto: 'Tu carta en el móvil de tus clientes, en varios idiomas y con los alérgenos claros.',
+    precio: `Desde ${eur(extras.cartaDigital.precio)} + IVA`,
+    enlace: 'Ver carta digital',
+    href: '/servicios/cartas-digitales-restaurantes/',
+  },
+  {
+    icono: 'chat',
+    titulo: 'Chat online y bots',
+    texto: 'Atención instantánea para tus visitas, que mejora el servicio al cliente y ayuda a convertir.',
+  },
+];
+
+// Optimización técnica (el schema lo lee de aquí junto con las funcionalidades)
+const optimizacion = [
+  {
+    icono: 'gauge',
+    titulo: 'Velocidad de carga',
+    texto: 'Reducimos el tiempo de carga de tu web, para una mejor experiencia y un mejor SEO.',
+  },
+  {
+    icono: 'phone',
+    titulo: 'Diseño responsive avanzado',
+    texto: 'Tu web se adapta a cualquier dispositivo: móviles, tablets y ordenadores.',
+  },
+  {
+    icono: 'search',
+    titulo: 'SEO técnico',
+    texto: 'Ajustes en la estructura, las URL, los metadatos y el código para mejorar tu visibilidad en los buscadores.',
+  },
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Qué es la velocidad de carga y por qué es tan importante?',
+    a: 'Es el tiempo que tarda tu página en mostrarse entera. Importa porque afecta directamente a la experiencia: una web lenta frustra y hace que la gente se vaya. Una web rápida mejora las conversiones y la imagen de tu marca.',
+  },
+  {
+    q: '¿Mi web será accesible para personas con discapacidad?',
+    a: 'Sí. Aplicamos las pautas de accesibilidad WCAG para que tu web la pueda usar el mayor número de personas posible, incluidas las personas con discapacidad visual, auditiva o motora. Más información en <a href="/servicios/accesibilidad-web/">accesibilidad web</a>.',
+    aText:
+      'Sí. Aplicamos las pautas de accesibilidad WCAG para que tu web la pueda usar el mayor número de personas posible, incluidas las personas con discapacidad visual, auditiva o motora.',
+  },
+  {
+    q: '¿Qué significa «diseño responsive» y por qué lo necesito?',
+    a: 'Que tu web se adapta y se ve bien en cualquier pantalla: ordenadores, tablets o móviles. Hoy es imprescindible, porque la mayoría de la gente navega desde el móvil.',
+  },
+  {
+    q: '¿Podéis integrar un sistema de reservas en mi web?',
+    a: 'Sí. Integramos sistemas de reservas y calendarios adaptados a tu negocio, para citas, alquileres, eventos o clases, y que tus clientes reserven directamente desde tu web. Mira nuestros <a href="/servicios/sistemas-de-reservas/">sistemas de reservas</a>.',
+    aText:
+      'Sí. Integramos sistemas de reservas y calendarios adaptados a tu negocio, para citas, alquileres, eventos o clases, y que tus clientes reserven directamente desde tu web.',
+  },
+  {
+    q: '¿Una web multilingüe mejora mi SEO?',
+    a: 'Puede mejorar tu SEO internacional: llegas a personas que buscan en otros idiomas y países, y Google puede mostrar a cada una la versión de tu web en su idioma. Mira nuestra <a href="/servicios/web-multilingue/">web multilingüe</a>.',
+    aText:
+      'Puede mejorar tu SEO internacional: llegas a personas que buscan en otros idiomas y países, y Google puede mostrar a cada una la versión de tu web en su idioma.',
+  },
+  {
+    q: '¿Qué es el SEO técnico y cómo me ayuda a posicionar?',
+    a: 'Son las mejoras en la estructura y el código de tu web que ayudan a los buscadores a rastrearla, indexarla y entenderla: velocidad, estructura de URL, datos estructurados, compatibilidad con el móvil y seguridad. Es la base de un buen posicionamiento y ayuda también a que las herramientas de IA entiendan bien tu contenido.',
+  },
+];
+
+const schema = schemaFuncionalidadesOptimizacion({ funcionalidades, optimizacion, faqs });
 ---
 
-<script type='application/ld+json' set:html={JSON.stringify(schemaFuncionalidadesOptimizacion)} />
-
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
-  <HeroServicesA
-    title='Funcionalidades y optimización web'
-    subtitle='Potencia tu presencia digital al máximo'
-    text='Tu sitio web debería evolucionar contigo, no quedarse estancado como una postal olvidada. En AstracodeLAB incorporamos funcionalidades avanzadas  prácticas y afinamos cada aspecto técnico: carga rápida, estructura clara, compatibilidad total y una experiencia pensada para tus usuarios.'
-  />
-  <div class='container_main_services'>
-    <div class='opti'>
-      <div class='opti__title'>
-        <div>
-          <TitleSecondary text='¿Qué incluye nuestro servicio de funcionalidades y optimización web?' />
-        </div>
-        <article class='opti__numbers'>
-          <div class='sectionPorqNecesitoWeb__numbers'>
-            <SimpleNumber
-              number={1}
-              title='Optimización de velocidad de carga: '
-              text='Mejora drástica del tiempo de carga de tu web para una mejor experiencia de usuario y SEO.'
-            />
-            <SimpleNumber
-              number={2}
-              title='Diseño responsive avanzado: '
-              text='Adaptación perfecta de tu web a cualquier dispositivo: móviles, tablets y ordenadores.'
-            />
-            <SimpleNumber
-              number={3}
-              title='Implementación de sistemas de reservas / calendarios: '
-              text='Gestión online de citas, clases o eventos, facilitando la interacción con tus clientes.'
-            />
-            <SimpleNumber
-              number={4}
-              title='Desarrollo de webs multilingües: '
-              text='Extiende tu alcance a nivel global con una web diseñada para diferentes idiomas y culturas.'
-            />
-            <SimpleNumber
-              number={5}
-              title='Mejora de la accesibilidad web (WCAG): '
-              text='Hacemos tu web usable para todos, cumpliendo los estándares internacionales de accesibilidad.'
-            />
-            <SimpleNumber
-              number={6}
-              title='Optimización SEO técnica: '
-              text='Ajustes en la estructura interna, URLs, metadatos y código para mejorar tu visibilidad en buscadores.'
-            />
-            <SimpleNumber
-              number={7}
-              title='Integración de chats online / bots: '
-              text='Ofrece soporte instantáneo a tus visitantes, mejorando la atención al cliente y la conversión.'
-            />
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
+
+  <main class='rw'>
+    <div class='es-page'>
+      <!-- 1. HERO, con las funcionalidades alrededor de una web -->
+      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+        <div class='es-wrap es-hero__inner'>
+          <div class='es-hero__text'>
+            <Breadcrumb items={[{ name: 'Funcionalidades y optimización web', path: '/servicios/funcionalidades-optimizacion-web/' }]} />
+            <h1 id='h-hero' class='es-hero__title'>
+              Funcionalidades y optimización web: <span>potencia tu web</span> al máximo
+            </h1>
+            <p class='es-hero__lede'>
+              Tu web debería crecer contigo, no quedarse como una postal olvidada. Le añadimos funcionalidades prácticas y
+              afinamos cada aspecto técnico: carga rápida, estructura clara, compatibilidad total y una experiencia pensada
+              para tus visitas.
+            </p>
+            <div class='es-actions'>
+              <a class='es-btn es-btn--primary' href={presupuesto.href}>
+                {presupuesto.texto}
+                <ZonaIcon name='arrow' size={20} />
+              </a>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+                <ZonaIcon name='whatsapp' size={22} />
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+            <ul class='es-pills rw-hero__pills' aria-label='Lo que cuidamos en tu web'>
+              <li><ZonaIcon name='check' size={18} />Carga rápida</li>
+              <li><ZonaIcon name='check' size={18} />SEO técnico</li>
+              <li><ZonaIcon name='check' size={18} />Adaptada a todos los dispositivos</li>
+            </ul>
           </div>
-        </article>
-      </div>
-      <div class='pregunta'>
-        <CardPregunta
-          title='¿Tu idea no encaja con estos ejemplos?'
-          text='Cuéntanosla. Estaremos encantadas de escuchar tu proyecto y ofrecerte la ruta adecuada, aunque todavía no exista en nuestro catálogo. '
-          buttonText='Contacta con nosotras'
-          buttonHref='/contacto/'
-        />
-      </div>
-    </div>
-    <div class='banner'>
-      <BannerCta
-        titulo='¿Listo para potenciar tu web y destacar en el mundo digital?'
-        descripcion='No permitas que una web lenta o con funcionalidades limitadas frene tu crecimiento. Invierte en una web optimizada que trabaje 24/7 para tu negocio.'
-        texto='¿Quieres que tu web rinda al máximo? Agenda tu reunión gratuita y exploremos tus funcionalidades.'
-        className='linkSecondaryGreen'
+
+          <div class='rw-hero__art'>
+            <figure class='fo-map'>
+              <svg
+                viewBox='0 0 640 400'
+                role='img'
+                aria-label='Tu web en el centro, con funcionalidades conectadas: reservas, idiomas, accesibilidad, velocidad, SEO técnico y chat online'>
+                <path d='M612 8q3 12 15 15-12 3-15 15-3-12-15-15 12-3 15-15z' class='fl'></path>
+                <circle cx='626' cy='384' r='6' class='f2'></circle>
+                <circle cx='14' cy='388' r='5' class='fl'></circle>
+                {
+                  mapa.map((s) =>
+                    s.lado === 'izq' ? (
+                      <path class='fo-map__link' d={`M240 200 C215 200 215 ${s.y} 190 ${s.y}`} />
+                    ) : (
+                      <path class='fo-map__link' d={`M400 200 C425 200 425 ${s.y} 450 ${s.y}`} />
+                    )
+                  )
+                }
+                <!-- tu web -->
+                <rect x='248' y='138' width='160' height='140' rx='16' class='f3'></rect>
+                <rect x='240' y='130' width='160' height='140' rx='16' class='fw'></rect>
+                <path d='M240 146a16 16 0 0 1 16-16h128a16 16 0 0 1 16 16v6H240z' class='f5'></path>
+                <circle cx='254' cy='141' r='3.5' class='fw'></circle>
+                <circle cx='266' cy='141' r='3.5' class='fw' fill-opacity='.7'></circle>
+                <circle cx='278' cy='141' r='3.5' class='fw' fill-opacity='.45'></circle>
+                <rect x='254' y='170' width='80' height='10' rx='5' class='f5'></rect>
+                <rect x='254' y='186' width='56' height='10' rx='5' class='f5'></rect>
+                <rect x='254' y='206' width='110' height='5' rx='2.5' class='f2'></rect>
+                <rect x='254' y='216' width='90' height='5' rx='2.5' class='f2'></rect>
+                <rect x='254' y='234' width='56' height='18' rx='9' class='fl'></rect>
+                <circle cx='370' cy='186' r='16' class='f1'></circle>
+                <path d='M362 186l6 6 10-11' fill='none' class='sa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'></path>
+                <text x='320' y='300' text-anchor='middle'>Tu web</text>
+                <!-- funcionalidades -->
+                {
+                  mapa.map((s) => {
+                    const x = s.lado === 'izq' ? 10 : 450;
+                    return (
+                      <Fragment>
+                        <rect class='fo-map__card' x={x} y={s.y - 36} width='180' height='72' rx='16' />
+                        <circle cx={x + 34} cy={s.y} r='18' class='f1' />
+                        <g class='fo-map__icon' transform={`translate(${x + 25} ${s.y - 9}) scale(.75)`} set:html={iconos[s.icono]} />
+                        <text x={x + 62} y={s.y} dy='.35em'>
+                          {s.texto}
+                        </text>
+                      </Fragment>
+                    );
+                  })
+                }
+              </svg>
+              <figcaption>Algunas de las funcionalidades que podemos añadir a tu web.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FUNCIONALIDADES: tarjetas con enlace a cada servicio -->
+      <section class='es-section' aria-labelledby='h-funcionalidades'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>Funcionalidades</span>
+            <h2 id='h-funcionalidades' class='es-h2'>Funcionalidades que podemos añadir a tu web</h2>
+            <p class='es-sub'>Herramientas prácticas para que tu web trabaje más por tu negocio.</p>
+          </div>
+          <ul class='es-includes fo-cards'>
+            {
+              funcionalidades.map((f) => (
+                <li>
+                  <span class='es-includes__icon'>
+                    <svg class='es-icon' width='28' height='28' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[f.icono]} />
+                  </span>
+                  <h3 class='rw-step__title'>{f.titulo}</h3>
+                  <p>{f.texto}</p>
+                  {f.precio && <p class='fo-price'>{f.precio}</p>}
+                  {f.href && (
+                    <a class='es-card__link' href={f.href}>
+                      {f.enlace}
+                      <span aria-hidden='true'> →</span>
+                    </a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. OPTIMIZACIÓN TÉCNICA: columnas con líneas -->
+      <section class='es-section es-section--tint' aria-labelledby='h-optimizacion'>
+        <div class='es-wrap'>
+          <div class='es-head'>
+            <span class='es-eyebrow es-eyebrow--white'>Optimización</span>
+            <h2 id='h-optimizacion' class='es-h2'>Optimización técnica de tu web</h2>
+            <p class='es-sub'>Lo que no se ve, pero se nota: velocidad, adaptación a cada pantalla y una base sólida para el SEO.</p>
+          </div>
+          <ul class='rw-keeps'>
+            {
+              optimizacion.map((o) => (
+                <li class='rw-keep'>
+                  <svg class='es-icon rw-keep__icon' width='30' height='30' viewBox='0 0 24 24' aria-hidden='true' set:html={iconos[o.icono]} />
+                  <h3 class='rw-keep__title'>{o.titulo}</h3>
+                  <p>{o.texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. RESEÑAS -->
+      <ZonaComun bloque='resenas' titulo='Lo que dicen quienes ya han confiado en AstracodeLAB' />
+
+      <!-- 5. PREGUNTAS FRECUENTES -->
+      <section class='es-section' aria-labelledby='h-faq'>
+        <div class='es-wrap es-wrap--narrow'>
+          <div class='es-head'>
+            <span class='es-eyebrow'>FAQ</span>
+            <h2 id='h-faq' class='es-h2'>Preguntas frecuentes sobre funcionalidades y optimización web</h2>
+            <p class='es-sub'>Las dudas más habituales antes de mejorar tu web.</p>
+          </div>
+          <div class='es-faqs'>
+            {
+              faqs.map((f, i) => (
+                <details class='es-faq' open={i === 0}>
+                  <summary>
+                    <h3 class='es-faq__q'>{f.q}</h3>
+                    <span class='es-faq__icon' aria-hidden='true'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                        <path class='es-faq__v' d='M12 5v14' />
+                        <path d='M5 12h14' />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class='es-faq__a'>
+                    <p set:html={f.a} />
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ¿TU IDEA NO ENCAJA? -->
+      <ZonaComun
+        bloque='cta'
+        titulo='¿Tu idea no encaja con estos ejemplos?'
+        texto='Cuéntanosla. Estaremos encantadas de escuchar tu proyecto y proponerte el camino adecuado, aunque todavía no esté en nuestro catálogo.'
+        presupuesto={presupuesto}
       />
     </div>
-    <section class='preguntas'>
-      <FaqsSection titulo='Preguntas frecuentes sobre funcionalidades y optimización web' faqs={faqsOptimizacion} />
-    </section>
+
+    <!-- 7. CONTACTO -->
     <Contact />
-  </div>
+  </main>
 </Layout>

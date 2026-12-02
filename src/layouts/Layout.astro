@@ -80,8 +80,14 @@ const {
         document.head.appendChild(script);
       }
 
+      // Solo se mide en la web publicada: ni en localhost ni en las vistas previas de Netlify,
+      // para que las pruebas no ensucien Google Analytics ni Metricool.
+      function isProductionSite() {
+        return ['astracodelab.com', 'www.astracodelab.com'].includes(window.location.hostname);
+      }
+
       function initAnalytics() {
-        if (!hasAnalyticsConsent() || window.analyticsLoaded) return;
+        if (!isProductionSite() || !hasAnalyticsConsent() || window.analyticsLoaded) return;
         window.analyticsLoaded = true;
 
         loadExternalScript(

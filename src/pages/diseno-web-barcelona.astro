@@ -1,0 +1,291 @@
+---
+import { desdeTexto, resumenPlanes } from '../data/precios.js';
+import { ciudadesEquipo } from '../data/sitio.js';
+import Layout from '../layouts/Layout.astro';
+import PricingPlans from '../layouts/components/PricingPlans.astro';
+import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
+import ZonaFondo from '../layouts/components/Zona/ZonaFondo.astro';
+import ZonaIcon from '../layouts/components/Zona/ZonaIcon.astro';
+import ZonaComun from '../layouts/components/Zona/ZonaComun.astro';
+import { schemaLocal } from '../data/schemas/paginas-locales.js';
+import '../styles/PaginasLocales.scss';
+import Breadcrumb from '../layouts/components/Breadcrumb.astro';
+
+const title = 'Diseño web en Barcelona: estudio local | AstracodeLAB';
+const description = `Diseño y desarrollo web en Barcelona para autónomos, pymes y startups. Webs a medida, en catalán, castellano o inglés. ${desdeTexto}.`;
+const permalink = Astro.url.href;
+const image = 'https://astracodelab.com/og_diseño_web_desarrollo_web_barcelona.png';
+const robots = 'index, follow';
+
+const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
+const whatsapp = 'https://wa.me/34623752940';
+
+// Las otras ciudades del equipo, para la pregunta frecuente: "Castellón y Málaga"
+const otrasCiudades = ciudadesEquipo.filter((c) => c !== 'Barcelona');
+const otrasCiudadesTexto =
+  otrasCiudades.length > 1 ? `${otrasCiudades.slice(0, -1).join(', ')} y ${otrasCiudades.at(-1)}` : otrasCiudades.join('');
+
+const datosRapidos = [
+  { icono: 'clock', texto: 'Respuesta en menos de 24 h' },
+  { icono: 'gift', texto: 'Primera asesoría gratuita' },
+  { icono: 'euro', texto: desdeTexto },
+];
+
+const destacados = [
+  {
+    icono: 'globe',
+    titulo: 'Web multilingüe',
+    texto: 'Tu web en catalán, castellano, inglés o los idiomas que necesites, para que cada cliente la lea en el suyo.',
+    enlace: 'Ver webs multilingües',
+    href: '/servicios/web-multilingue/',
+  },
+  {
+    icono: 'grow',
+    titulo: 'Webs para startups',
+    texto: 'Desde una primera versión para validar tu idea hasta una plataforma que crece con tu proyecto.',
+    enlace: 'Ver plataformas para startups',
+    href: '/servicios/plataformas-startups-proyectos-educativos/',
+  },
+  {
+    icono: 'bolt',
+    titulo: 'Landing page',
+    texto: 'Una página pensada para lanzar un producto o una campaña y convertir visitas en contactos.',
+    enlace: 'Ver landing pages',
+    href: '/servicios/landing-page/',
+  },
+];
+
+const otrosServicios = [
+  { texto: 'Web corporativa', href: '/servicios/web-corporativa/' },
+  { texto: 'Tienda online', href: '/servicios/tienda-online/' },
+  { texto: 'Rediseño web', href: '/servicios/redisenio-web/' },
+  { texto: 'Sistema de reservas', href: '/servicios/sistemas-de-reservas/' },
+  { texto: 'Accesibilidad web', href: '/servicios/accesibilidad-web/' },
+];
+
+const pasos = [
+  { titulo: 'Primera reunión', texto: 'Hablamos de tu negocio, tus clientes y tus objetivos. La primera asesoría es gratuita.' },
+  { titulo: 'Estructura y contenido', texto: 'Definimos las páginas, los idiomas y las funciones que necesita tu web.' },
+  { titulo: 'Diseño y desarrollo', texto: 'Te enseñamos un prototipo para revisarlo y, con tu visto bueno, desarrollamos la web.' },
+  { titulo: 'Lanzamiento y 30 días', texto: 'Publicamos tu web y te acompañamos durante los 30 días siguientes.' },
+];
+
+const equipo = [
+  { titulo: 'Trato cercano', texto: 'Te respondemos en menos de 24 horas y sin tecnicismos.' },
+  { titulo: 'Primera asesoría gratuita', texto: 'Nos cuentas tu idea y te decimos qué necesitas y qué no.' },
+  { titulo: 'Tu web es tuya', texto: 'Al completar el pago, sin licencias ocultas ni permanencias.' },
+];
+
+// aText: versión sin HTML para los datos estructurados.
+const faqs = [
+  {
+    q: '¿Tenéis equipo en Barcelona?',
+    a: `Sí. Parte de nuestro equipo está en Barcelona, y el resto en ${otrasCiudadesTexto}. Trabajamos por videollamada, teléfono, email o WhatsApp, como te resulte más cómodo.`,
+  },
+  {
+    q: '¿Podéis hacer mi web en catalán?',
+    a: 'Sí. Podemos hacer tu web en catalán, castellano, inglés u otros idiomas, para que cada cliente la lea en el suyo. Mira cómo trabajamos las <a href="/servicios/web-multilingue/">webs multilingües</a>.',
+    aText:
+      'Sí. Podemos hacer tu web en catalán, castellano, inglés u otros idiomas, para que cada cliente la lea en el suyo.',
+  },
+  {
+    q: '¿Trabajáis con startups?',
+    a: 'Sí. Podemos empezar con una landing page para validar tu idea y, cuando el proyecto crezca, ampliar la web sin empezar de cero. Más información en <a href="/servicios/plataformas-startups-proyectos-educativos/">plataformas para startups</a>.',
+    aText:
+      'Sí. Podemos empezar con una landing page para validar tu idea y, cuando el proyecto crezca, ampliar la web sin empezar de cero.',
+  },
+  {
+    q: '¿Cuánto cuesta una web en Barcelona?',
+    a: `${resumenPlanes}, IVA no incluido. Los precios son los mismos estés donde estés.`,
+  },
+  { q: '¿Seré propietario de mi web?', a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.' },
+  { q: '¿Los precios incluyen IVA?', a: 'No. Todos los precios indicados son sin IVA.' },
+];
+
+const schema = schemaLocal({
+  slug: 'diseno-web-barcelona',
+  nombre: 'AstracodeLAB - Diseño web en Barcelona',
+  descripcion:
+    'Estudio de diseño y desarrollo web en Barcelona. Webs a medida y multilingües para autónomos, pymes y startups.',
+  ciudad: 'Barcelona',
+  region: 'Cataluña',
+  provincia: 'Provincia de Barcelona',
+  lat: '41.3874',
+  lng: '2.1686',
+  faqs,
+});
+---
+
+<Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
+  <script type='application/ld+json' set:html={JSON.stringify(schema)} />
+
+  <main class='es-page es-page--fondo'>
+    <ZonaFondo />
+    <!-- 1. HERO -->
+    <section class='es-hero es-hero--local' aria-labelledby='h-hero'>
+      <div class='es-wrap es-hero__inner'>
+        <div class='es-hero__text'>
+          <Breadcrumb items={[{ name: 'Diseño web en Barcelona', path: '/diseno-web-barcelona/' }]} />
+          <span class='es-pin'><ZonaIcon name='pin' size={18} />Estudio de diseño y desarrollo web en Barcelona</span>
+          <h1 id='h-hero' class='es-hero__title'>Diseño web en <span>Barcelona</span> para autónomos, pymes y startups</h1>
+          <p class='es-hero__lede'>
+            En una ciudad con tanta competencia, tu web tiene que explicar rápido qué haces y por qué elegirte. La
+            diseñamos y desarrollamos a medida, en los idiomas de tus clientes.
+          </p>
+          <div class='es-actions'>
+            <a class='es-btn es-btn--primary' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <ZonaIcon name='whatsapp' size={22} />
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+          <ul class='es-pills'>
+            {
+              datosRapidos.map((d) => (
+                <li>
+                  <ZonaIcon name={d.icono} size={18} />
+                  {d.texto}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class='es-hero__art'>
+          <ZonaHeroArt label='Ilustración de una web en construcción con engranajes y un chat' />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUÉ HACEMOS PARA NEGOCIOS DE BARCELONA -->
+    <section class='es-section' aria-labelledby='h-servicios'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>Para negocios de Barcelona</span>
+          <h2 id='h-servicios' class='es-h2'>Qué hacemos para negocios de Barcelona</h2>
+          <p class='es-sub'>
+            Tus clientes comparan varias opciones antes de decidir, y muchos no hablan solo castellano. Por eso empezamos
+            por aquí:
+          </p>
+        </div>
+        <ul class='es-includes'>
+          {
+            destacados.map((d) => (
+              <li>
+                <span class='es-includes__icon'>
+                  <ZonaIcon name={d.icono} size={28} />
+                </span>
+                <h3 class='es-h3'>{d.titulo}</h3>
+                <p>{d.texto}</p>
+                <a class='es-card__link' href={d.href}>
+                  {d.enlace}
+                  <span aria-hidden='true'> →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class='es-center'>
+          <p class='es-label'>También hacemos:</p>
+          <ul class='es-chips'>
+            {
+              otrosServicios.map((t) => (
+                <li>
+                  <a href={t.href}>{t.texto}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRECIOS -->
+    <section id='precios' class='es-section es-section--tint' aria-labelledby='h-precios'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow es-eyebrow--white'>Precios</span>
+          <h2 id='h-precios' class='es-h2'>Precios de diseño web en Barcelona</h2>
+          <p class='es-sub'>
+            Los mismos precios publicados, estés donde estés. Todos los planes incluyen diseño responsive, configuración
+            inicial y soporte el primer mes.
+          </p>
+        </div>
+      </div>
+      <PricingPlans />
+      <div class='es-wrap es-center'>
+        <p class='es-note'>¿No sabes cuál encaja contigo? Calcula tu precio en un minuto o cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <div class='es-actions es-actions--center'>
+          <a class='es-btn es-btn--primary' href='/calcula-tu-presupuesto/'>
+            Calcula tu presupuesto
+            <ZonaIcon name='arrow' size={20} />
+          </a>
+          <a class='es-btn es-btn--secondary' href={presupuesto.href}>{presupuesto.texto}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROCESO -->
+    <ZonaComun
+      bloque='proceso'
+      titulo='Cómo trabajamos contigo'
+      subtitulo='Por videollamada, teléfono, email o WhatsApp: el canal que te resulte más cómodo.'
+      pasos={pasos}
+    />
+
+    <!-- 5. EQUIPO EN BARCELONA -->
+    <section class='es-section es-section--flush' aria-labelledby='h-equipo'>
+      <div class='es-wrap'>
+        <div class='es-team'>
+          <div class='es-team__text'>
+            <span class='es-team__eyebrow'>Equipo en Barcelona</span>
+            <h2 id='h-equipo' class='es-h2'>Un estudio de diseño web con equipo en Barcelona</h2>
+            <p>
+              Parte de nuestro equipo está en Barcelona. Hablas siempre con las personas que diseñan y programan tu web,
+              sin intermediarios.
+            </p>
+          </div>
+          <ul class='es-team__list'>
+            {
+              equipo.map((e) => (
+                <li>
+                  <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
+                    <circle cx='16' cy='16' r='16' class='fl' />
+                    <path d='M9.5 16.5l4.5 4.5 8.5-9.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='sd' />
+                  </svg>
+                  <div>
+                    <p class='es-team__item-title'>{e.titulo}</p>
+                    <p>{e.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESEÑAS -->
+    <ZonaComun bloque='resenas' titulo='Lo que dicen nuestros clientes' />
+
+    <!-- 7. PREGUNTAS FRECUENTES -->
+    <ZonaComun bloque='faqs' faqs={faqs} />
+
+    <!-- 8. LLAMADA FINAL -->
+    <ZonaComun
+      bloque='cta'
+      titulo='¿Tienes un negocio en Barcelona? Hablemos'
+      texto='Pide tu presupuesto o escríbenos por WhatsApp. Te respondemos en menos de 24 horas.'
+      presupuesto={presupuesto}
+    />
+  </main>
+</Layout>
+
+<style>
+  .es-btn :global(.es-icon) {
+    stroke: currentColor;
+    stroke-width: 2.2;
+  }
+</style>

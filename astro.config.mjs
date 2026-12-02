@@ -5,11 +5,16 @@ import sitemap from '@astrojs/sitemap';
 
 
 import mdx from '@astrojs/mdx';
+import rehypeFaqDetails from './src/plugins/rehype-faq-details.mjs';
 
 
 export default defineConfig({
   site:'https://astracodelab.com',
   trailingSlash: 'always',
+  markdown: {
+    // Preguntas frecuentes del blog como desplegables
+    rehypePlugins: [rehypeFaqDetails],
+  },
   integrations: [
     tailwind(),
     sitemap({

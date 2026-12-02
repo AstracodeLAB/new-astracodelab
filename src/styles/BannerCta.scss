@@ -1,90 +1,127 @@
-@use 'sass:map';
 @use './variables.scss' as *;
 
+// Llamada a la acción de la home: banda morada a todo el ancho con formas de fondo
+// (a todo el ancho para que no se confunda con la tarjeta de «¿Tienes una idea…?» de los planes).
+// Dos tamaños de letra: el título (h2) y el texto (body).
+
 .banner-cta {
-  background-image: url('../images/backgroundDark.png');
-  background-size: cover; // rellena el contenedor
-  background-position: center 60%; // centra la parte media
-  background-repeat: no-repeat;
-  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  width: 100%; // .mainHome es flex: sin esto la sección encoge al ancho del texto
+  box-sizing: border-box;
+  margin: 0; // el espacio de alrededor lo ponen las secciones vecinas (--home-space)
+  padding: 4rem 1.25rem;
+  background: linear-gradient(160deg, $blue-primary 0%, color-mix(in srgb, $blue-primary 72%, #0a0620) 100%);
+  font-family: $font-primary;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
+
   @media (min-width: 48rem) {
-    padding: 2rem;
-    margin: 3rem 0;
-    background-position: center 53%;
+    padding: 5rem 2.5rem;
   }
 
   @media (min-width: 64rem) {
-    padding: 3.75rem 2rem 3.75rem 2rem;
+    padding: 6rem 3rem;
+  }
+
+  // Formas de fondo: un círculo translúcido arriba a la derecha y un aro lima abajo a la izquierda
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -8rem;
+    right: -6rem;
+    width: 22rem;
+    height: 22rem;
+    background: rgba(255, 255, 255, 0.08);
+
+    @media (min-width: 64rem) {
+      top: -10rem;
+      right: 4%;
+      width: 28rem;
+      height: 28rem;
+    }
+  }
+
+  &::after {
+    bottom: -10rem;
+    left: -7rem;
+    width: 21rem;
+    height: 21rem;
+    border: 2.5rem solid rgba($green, 0.22);
+
+    @media (min-width: 64rem) {
+      bottom: -13rem;
+      left: 6%;
+      width: 26rem;
+      height: 26rem;
+      border-width: 3rem;
+    }
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 44rem;
+    margin: 0 auto;
     display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: 1rem;
   }
 
-  &__container {
-    @media (min-width: 64rem) {
-      max-width: 56.5rem;
-    }
-    @media (min-width: 64rem) {
-      max-width: 64rem;
-    }
-  }
-  .banner {
-    color: $blue-secondary;
+  &__title {
+    @include type(h2);
+    margin: 0;
+    color: #fff;
+    font-weight: 700;
+    text-wrap: balance;
   }
 
-  .text {
-    font-size: map.get($H2-mobile, 'font-size');
-    line-height: map.get($H2-mobile, 'line-height');
-    font-weight: map.get($H2-mobile, 'font-weight');
-
-    @media (min-width: 48rem) {
-      font-size: map.get($H2-tablet, 'font-size');
-      line-height: map.get($H2-tablet, 'line-height');
-      font-weight: map.get($H2-tablet, 'font-weight');
-    }
-
-    @media (min-width: 64rem) {
-      font-size: map.get($H2-desktop, 'font-size');
-      line-height: map.get($H2-desktop, 'line-height');
-      font-weight: map.get($H2-desktop, 'font-weight');
-    }
+  &__text {
+    @include type(body);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    text-wrap: pretty;
   }
 
-  .desc {
-    font-size: map.get($Body-mobile, 'font-size');
-    line-height: map.get($Body-mobile, 'line-height');
-    font-weight: map.get($Body-mobile, 'font-weight');
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
 
-    @media (min-width: 48rem) {
-      font-size: map.get($Body-tablet, 'font-size');
-      line-height: map.get($Body-tablet, 'line-height');
-      font-weight: map.get($Body-tablet, 'font-weight');
+  &__checks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.75rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      @include type(body);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+      font-weight: 600;
     }
 
-    @media (min-width: 64rem) {
-      font-size: map.get($Body-desktop, 'font-size');
-      line-height: map.get($Body-desktop, 'line-height');
-      font-weight: map.get($Body-desktop, 'font-weight');
+    svg {
+      flex: none;
+      fill: none;
+      stroke: $green;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
-  }
-}
-
-.banner-cta__button {
-  margin-top: 1.25rem;
-
-  @media (min-width: 48rem) {
-    margin-top: 1.875rem;
-  }
-}
-
-.why-choose-us-section + .banner-cta {
-  margin-top: 2rem;
-
-  @media (min-width: 48rem) {
-    margin-top: 0;
   }
 }

@@ -1,19 +1,10 @@
 @use 'sass:map';
 @use './variables.scss' as *;
+@use './button-mixins' as *;
 
 .cardPregunta {
   width: 100%;
-  margin-bottom: 1.875rem;
-
-  @media (min-width: 48rem) {
-    margin: 1.875rem 0 3.75rem 0;
-  }
-  @media (min-width: 64rem) {
-    margin: 2.5rem 0 5rem 0;
-  }
-  @media (min-width: 90rem) {
-    margin: 3.125rem 0 6.25rem 0;
-  }
+  margin: var(--home-head, 3rem) 0 0; // el espacio de abajo lo pone la sección de precios
 
   &__content {
     position: relative;
@@ -21,9 +12,9 @@
     border-radius: 1.5rem;
     color: #fff;
     overflow: hidden;
-    box-shadow: 0 16px 50px rgba(30, 14, 98, 0.32);
+    box-shadow: 0 16px 50px rgba($blue-dark, 0.32);
     padding: 2.25rem 1.75rem;
-    margin: 1rem auto 0;
+    margin: 0 auto;
 
     @media (min-width: 48rem) {
       max-width: 48rem;
@@ -45,7 +36,7 @@
     transform: translateX(-50%);
     width: 60%;
     height: 3.75rem;
-    background: radial-gradient(ellipse at center, rgba(100, 30, 255, 0.18) 0%, transparent 70%);
+    background: radial-gradient(ellipse at center, rgba($blue-primary, 0.18) 0%, transparent 70%);
     filter: blur(20px);
     pointer-events: none;
   }
@@ -57,7 +48,7 @@
     font-size: 13.75rem;
     line-height: 0.85;
     font-weight: 700;
-    color: rgba(100, 30, 255, 0.28);
+    color: rgba($blue-primary, 0.28);
     pointer-events: none;
     user-select: none;
     letter-spacing: -0.05em;
@@ -81,7 +72,7 @@
     width: 17.5rem;
     height: 17.5rem;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(100, 30, 255, 0.3) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba($blue-primary, 0.3) 0%, transparent 70%);
     pointer-events: none;
   }
 
@@ -112,9 +103,9 @@
     margin: 0 0 0.875rem;
     color: $green;
     font-family: $font-primary;
-    font-size: 0.72rem;
+    font-size: $fs-xs;
     line-height: 1;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
 
@@ -131,21 +122,11 @@
   }
 
   &__title {
+    @include type(h2);
     margin: 0 0 0.875rem;
     color: #fff;
     font-family: $font-primary;
-    font-size: 1.5rem;
-    line-height: 1.15;
     font-weight: 700;
-    letter-spacing: -0.015em;
-
-    @media (min-width: 48rem) {
-      font-size: 2rem;
-    }
-
-    @media (min-width: 64rem) {
-      font-size: 2.5rem;
-    }
   }
 
   &__description {
@@ -153,16 +134,16 @@
     margin: 0;
     color: rgba(255, 255, 255, 0.75);
     font-family: $font-primary;
-    font-size: 0.92rem;
+    font-size: $fs-sm;
     line-height: 1.55;
     font-weight: 400;
 
     @media (min-width: 48rem) {
-      font-size: 0.98rem;
+      font-size: $fs-base;
     }
 
     @media (min-width: 64rem) {
-      font-size: 1.05rem;
+      font-size: $fs-base;
     }
   }
 
@@ -176,38 +157,11 @@
   }
 
   &__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
+    @include btn-on-dark;
     width: 100%;
-    padding: 0.875rem 1.5rem;
-    border-radius: 999px;
-    background: $green;
-    color: $blue-dark;
-    box-shadow: 0 8px 24px rgba(187, 255, 0, 0.3);
-    text-decoration: none;
-    font-family: $font-primary;
-    font-size: 0.95rem;
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
 
     @media (min-width: 48rem) {
       width: auto;
-    }
-
-    @media (min-width: 64rem) {
-      padding: 1rem 1.75rem;
-      font-size: 1rem;
-    }
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(187, 255, 0, 0.45);
     }
   }
 }

@@ -1,0 +1,22 @@
+---
+// Datos estructurados BreadcrumbList (ruta de navegación) para cualquier página.
+// Uso: <SchemaBreadcrumb items={[{ name: 'Blog', path: '/blog/' }]} />  (Inicio se añade solo)
+interface Props {
+  items: { name: string; path: string }[];
+}
+
+const { items } = Astro.props;
+const site = 'https://astracodelab.com';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Inicio', path: '/' }, ...items].map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    item: new URL(item.path, site).href,
+  })),
+};
+---
+
+<script type='application/ld+json' set:html={JSON.stringify(schema)} />

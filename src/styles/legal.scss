@@ -33,7 +33,7 @@
 
   &__title {
     text-transform: uppercase;
-    font-size: 2rem;
+    font-size: $fs-3xl;
     text-align: center;
   }
 
@@ -91,7 +91,7 @@
 
     &-link {
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       word-break: break-word;
     }
   }
@@ -103,7 +103,7 @@
   }
 
   &__section-subtitle {
-    font-size: 1.25rem;
+    @include type(h4);
     font-family: $font-primary;
     margin-top: 1.5em;
     margin-bottom: 0.5em;
@@ -214,10 +214,10 @@
     th {
       background-color: rgba($title-color, 0.15);
       color: $title-color;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      font-size: 0.85rem;
+      font-size: $fs-sm;
       position: sticky;
       left: 0;
     }
@@ -242,7 +242,7 @@
       padding: 0.25rem 0.5rem;
       border-radius: 4px;
       font-family: monospace;
-      font-size: 0.85rem;
+      font-size: $fs-sm;
       color: $title-color;
     }
   }
@@ -252,7 +252,7 @@
     padding: 1rem;
     
     .cookie-table {
-      font-size: 0.8rem;
+      font-size: $fs-xs;
       min-width: 550px;
       
       th, td {
@@ -261,7 +261,7 @@
       }
       
       th {
-        font-size: 0.75rem;
+        font-size: $fs-xs;
       }
     }
     
@@ -281,7 +281,7 @@
       th, td {
         padding: 0.5rem;
         max-width: 180px;
-        font-size: 0.75rem;
+        font-size: $fs-xs;
       }
     }
   }

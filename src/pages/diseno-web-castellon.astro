@@ -1,34 +1,36 @@
 ---
+import { desdeTexto, desdeTextoMinus, resumenPlanes } from '../data/precios.js';
 import Layout from '../layouts/Layout.astro';
 import PricingPlans from '../layouts/components/PricingPlans.astro';
 import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
+import ZonaFondo from '../layouts/components/Zona/ZonaFondo.astro';
 import ZonaIcon from '../layouts/components/Zona/ZonaIcon.astro';
 import ZonaProyectos from '../layouts/components/Zona/ZonaProyectos.astro';
 import ZonaComun from '../layouts/components/Zona/ZonaComun.astro';
 import { schemaLocal } from '../data/schemas/paginas-locales.js';
 import lliureeDesktop from '../images/mockups/scroll-lliuree-desktop.webp';
 import lliureeMobile from '../images/mockups/scroll-lliuree-mobile.webp';
-import qjubilosoDesktop from '../images/mockups/scroll-qjubiloso-desktop.webp';
-import qjubilosoMobile from '../images/mockups/scroll-qjubiloso-mobile.webp';
+import qjubilosoDesktop from '../images/mockups/qjubiloso-castellon-desktop.png';
+import qjubilosoMobile from '../images/mockups/qjubiloso-castellon-mobile.png';
 import '../styles/PaginasLocales.scss';
+import Breadcrumb from '../layouts/components/Breadcrumb.astro';
 
-const title = 'Diseño web en Castellón | Estudio local · AstracodeLAB';
+const title = 'Diseño web en Castellón: estudio local | AstracodeLAB';
 const description =
-  'Diseñamos y desarrollamos webs a medida para negocios de Castellón. Trato cercano, sin tecnicismos y con precios claros desde 500 € + IVA. Cuéntanos tu proyecto.';
+  `Diseñamos y desarrollamos webs a medida para negocios de Castellón. Trato cercano, sin tecnicismos y con precios claros ${desdeTextoMinus}.`;
 const permalink = Astro.url.href;
 const image = 'https://astracodelab.com/og_diseño_web_ desarrollo_web _castellón.png';
 const robots = 'index, follow';
 
-// Mientras no exista la calculadora (/calcula-tu-presupuesto/), los botones llevan a contacto.
 const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
 const whatsapp = 'https://wa.me/34623752940';
 // Enlace a la ficha de Google Business: el bloque no se muestra hasta tenerlo.
-const fichaGoogle = '';
+const fichaGoogle = 'https://share.google/Lcdc9RGrXV5ESPkH6';
 
 const datosRapidos = [
   { icono: 'clock', texto: 'Respuesta en menos de 24 h' },
   { icono: 'gift', texto: 'Primera asesoría gratuita' },
-  { icono: 'euro', texto: 'Desde 500 € + IVA' },
+  { icono: 'euro', texto: desdeTexto },
 ];
 
 const problemas = [
@@ -43,7 +45,7 @@ const problemas = [
   },
   {
     frase: 'No sé cuánto me va a costar',
-    solucion: 'Precios publicados desde 500 € + IVA, iguales para todos, y te orientamos sin compromiso.',
+    solucion: `Precios publicados ${desdeTextoMinus}, iguales para todos, y te orientamos sin compromiso.`,
     enlace: { texto: 'Ver precios', href: '#precios' },
   },
   {
@@ -87,7 +89,7 @@ const proyectos = [
     zona: 'Castellón',
     desc: 'Web para una empresa de cuidados a domicilio, con un diseño cálido y accesible que transmite confianza a las familias.',
     services: ['Diseño web', 'Astro', 'Accesibilidad'],
-    img: { desktop: qjubilosoDesktop, mobile: qjubilosoMobile },
+    img: { desktop: qjubilosoDesktop, mobile: qjubilosoMobile, fit: 'width' },
   },
 ];
 
@@ -95,7 +97,7 @@ const pasos = [
   {
     titulo: 'Primera reunión',
     texto: 'En persona o por videollamada, como prefieras. Hablamos de tu negocio y tus objetivos.',
-    confirmar: '[CONFIRMAR: si la primera reunión puede ser en persona en Castellón]',
+
   },
   { titulo: 'Estructura y contenido', texto: 'Definimos juntas las páginas, las funciones y los textos clave.' },
   { titulo: 'Diseño y desarrollo', texto: 'Te enseñamos un prototipo para revisarlo y, con tu visto bueno, desarrollamos la web.' },
@@ -112,14 +114,12 @@ const faqs = [
   {
     q: '¿Podemos reunirnos en persona?',
     a: 'Si lo prefieres, también trabajamos por videollamada, teléfono, email o WhatsApp.',
-    confirmar: '[CONFIRMAR: si os reunís en persona en Castellón y en qué zonas]',
   },
   {
     q: '¿Cuánto cuesta una web en Castellón?',
-    a: 'Landing Page desde 500 €, Impulso Web desde 900 € y E-commerce desde 1.400 €, IVA no incluido. Los precios son los mismos estés donde estés.',
+    a: `${resumenPlanes}, IVA no incluido. Los precios son los mismos estés donde estés.`,
   },
-  { q: '¿Cuánto tarda en estar lista mi web?', a: '', confirmar: '[CONFIRMAR: plazo habitual de entrega por tipo de web]' },
-  { q: '¿Me ayudáis con la ficha de Google de mi negocio?', a: '', confirmar: '[CONFIRMAR: si lo ofrecéis y qué incluye]' },
+  { q: '¿Me ayudáis con la ficha de Google de mi negocio?', a: 'si, si todavía no tienes ficha de Google, podemos ayudarte también con esto. Optimizamos tu ficha para que aparezcas en los resultados de búsqueda.' },
   { q: '¿Seré propietario de mi web?', a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.' },
   { q: '¿Los precios incluyen IVA?', a: 'No. Todos los precios indicados son sin IVA.' },
 ];
@@ -140,11 +140,13 @@ const schema = schemaLocal({
 <Layout title={title} description={description} permalink={permalink} image={image} robots={robots}>
   <script type='application/ld+json' set:html={JSON.stringify(schema)} />
 
-  <main class='es-page'>
+  <main class='es-page es-page--fondo'>
+    <ZonaFondo />
     <!-- 1. HERO -->
     <section class='es-hero es-hero--local' aria-labelledby='h-hero'>
       <div class='es-wrap es-hero__inner'>
         <div class='es-hero__text'>
+          <Breadcrumb items={[{ name: 'Diseño web en Castellón', path: '/diseno-web-castellon/' }]} />
           <span class='es-pin'><ZonaIcon name='pin' size={18} />Estudio de diseño y desarrollo web en Castellón</span>
           <h1 id='h-hero' class='es-hero__title'>
             Diseño web en <span>Castellón</span> para negocios que quieren clientes, no solo una web bonita
@@ -276,11 +278,14 @@ const schema = schemaLocal({
       </div>
       <PricingPlans />
       <div class='es-wrap es-center'>
-        <p class='es-note'>¿No sabes cuál encaja contigo? Cuéntanos tu proyecto y te orientamos sin compromiso.</p>
-        <a class='es-btn es-btn--primary' href={presupuesto.href}>
-          {presupuesto.texto}
-          <ZonaIcon name='arrow' size={20} />
-        </a>
+        <p class='es-note'>¿No sabes cuál encaja contigo? Calcula tu precio en un minuto o cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <div class='es-actions es-actions--center'>
+          <a class='es-btn es-btn--primary' href='/calcula-tu-presupuesto/'>
+            Calcula tu presupuesto
+            <ZonaIcon name='arrow' size={20} />
+          </a>
+          <a class='es-btn es-btn--secondary' href={presupuesto.href}>{presupuesto.texto}</a>
+        </div>
       </div>
     </section>
 
@@ -302,10 +307,6 @@ const schema = schemaLocal({
             <p>
               Conocemos los negocios de la provincia porque trabajamos aquí. Hablas siempre con las personas que diseñan y
               programan tu web.
-            </p>
-            <p class='es-confirm es-confirm--dark'>
-              [CONFIRMAR: dónde está el equipo en Castellón, a qué zonas de la provincia os desplazáis y si las reuniones
-              pueden ser en persona]
             </p>
           </div>
           <ul class='es-team__list'>
@@ -367,8 +368,5 @@ const schema = schemaLocal({
   .es-btn :global(.es-icon) {
     stroke: currentColor;
     stroke-width: 2.2;
-  }
-  .es-team .es-confirm {
-    margin-top: 0.25rem;
   }
 </style>
