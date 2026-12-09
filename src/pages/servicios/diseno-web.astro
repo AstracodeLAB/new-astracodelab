@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import backgroundWhiteB from '../../images/backgroundWhiteB.jpg';
 import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
 import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
@@ -278,7 +280,22 @@ const schema = schemaDisenoWeb({ servicios, beneficios, ventajas, pasos, faqs })
   <main class='rw'>
     <div class='es-page'>
       <!-- 1. HERO, con «¿Qué web necesitas?» -->
-      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+      <section class='es-hero rw-hero rw-hero--home dw-hero' aria-labelledby='h-hero'>
+        <!-- Mismo fondo que la home -->
+        <div class='rw-hero__fondo' aria-hidden='true'>
+          <Image
+            src={backgroundWhiteB}
+            alt=''
+            class='rw-hero__fondo-img'
+            format='avif'
+            widths={[768, 1280, 1600]}
+            sizes='100vw'
+            loading='eager'
+            fetchpriority='high'
+            decoding='async'
+            quality={60}
+          />
+        </div>
         <div class='es-wrap es-hero__inner'>
           <div class='es-hero__text'>
             <Breadcrumb items={[{ name: 'Diseño y desarrollo web', path: '/servicios/diseno-web/' }]} />
@@ -294,7 +311,7 @@ const schema = schemaDisenoWeb({ servicios, beneficios, ventajas, pasos, faqs })
                 {presupuesto.texto}
                 <ZonaIcon name='arrow' size={20} />
               </a>
-              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <a class='es-textlink rw-hero__whatsapp' href={whatsapp} target='_blank' rel='noopener noreferrer'>
                 <ZonaIcon name='whatsapp' size={22} />
                 Escríbenos por WhatsApp
               </a>
@@ -309,6 +326,7 @@ const schema = schemaDisenoWeb({ servicios, beneficios, ventajas, pasos, faqs })
 
           <div class='rw-hero__art'>
             <div class='dw-finder' data-finder={JSON.stringify(opciones)}>
+              <span class='dw-finder__blob' aria-hidden='true'></span>
               <div class='dw-finder__card'>
                 <p class='dw-finder__title' id='dw-pregunta'>¿Qué web necesitas?</p>
                 <p class='dw-finder__hint'>Elige una opción y te decimos por dónde empezar.</p>
@@ -326,7 +344,7 @@ const schema = schemaDisenoWeb({ servicios, beneficios, ventajas, pasos, faqs })
                   <p class='dw-finder__plan' data-plan>{opciones[opcionInicial].plan}</p>
                   <p class='dw-finder__desc' data-desc>{opciones[opcionInicial].desc}</p>
                   <p class='dw-finder__price'>Desde <strong data-precio>{opciones[opcionInicial].precio}</strong> + IVA</p>
-                  <a class='es-btn es-btn--primary dw-finder__link' href={opciones[opcionInicial].href} data-link>
+                  <a class='es-btn es-btn--secondary dw-finder__link' href={opciones[opcionInicial].href} data-link>
                     <span data-enlace>{opciones[opcionInicial].enlace}</span>
                     <ZonaIcon name='arrow' size={20} />
                   </a>

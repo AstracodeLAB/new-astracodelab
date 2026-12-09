@@ -25,7 +25,7 @@
     bottom: -2.5rem;
     width: 9rem;
     height: 9rem;
-    background: var(--lime);
+    background: color-mix(in srgb, var(--lime) 30%, transparent); // verde suavizado
   }
 
   &::after {
@@ -33,7 +33,20 @@
     left: -3rem;
     width: 10rem;
     height: 10rem;
-    border: 2px dashed var(--t3);
+    border: 2px dashed color-mix(in srgb, var(--t3) 50%, transparent);
+  }
+
+  // Segundo círculo verde, más pequeño, arriba a la derecha
+  &__blob {
+    position: absolute;
+    z-index: -1;
+    top: -1.75rem;
+    right: 2rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--lime) 30%, transparent);
+    pointer-events: none;
   }
 
   &__card {
@@ -164,4 +177,18 @@
 // Botón de la calculadora debajo de los servicios
 .es-page .dw-calc {
   margin-top: 2.5rem;
+}
+
+// Hero en escritorio: el texto ocupa lo justo para que los dos botones vayan en fila
+// (como en funcionalidades); la caja «¿Qué web necesitas?» mantiene su tamaño.
+@media (min-width: 64rem) {
+  .dw-hero {
+    .es-hero__inner {
+      gap: 2rem;
+    }
+
+    .es-hero__text {
+      flex: 0 1 38rem;
+    }
+  }
 }

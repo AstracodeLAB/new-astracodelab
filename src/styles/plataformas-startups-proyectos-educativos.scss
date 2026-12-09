@@ -69,12 +69,20 @@
 }
 
 // Caso real: separación entre el proyecto y los tres puntos
-.pl-case-points {
-  margin-top: 3rem;
+// Más aire entre el portátil (con el móvil, que sobresale por abajo) y las columnas de debajo
+// («.pl-case» delante para ganar a «.es-page ul», que pone margin: 0)
+.pl-case .pl-case-points {
+  margin-top: 3.5rem;
 
   @media (min-width: 64rem) {
-    margin-top: 4rem;
+    margin-top: 4.5rem;
   }
+}
+
+// Base del portátil oscura, a juego con el marco
+.pl-case .es-device__base {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 78%, #fff) 0%, var(--ink) 100%);
+  box-shadow: 0 14px 24px -10px rgba(30, 14, 98, 0.35);
 }
 
 .pl-case .es-btn .es-icon {

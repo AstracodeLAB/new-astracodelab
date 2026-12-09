@@ -52,8 +52,8 @@
 }
 
 .cd-phone {
-  --cd-w: 280px;
-  --cd-s: 0.7179; // 280 / 390
+  --cd-w: 250px; // antes 280px: más pequeño para que quepa entero en pantalla
+  --cd-s: 0.641; // 250 / 390
 
   position: relative;
   padding: 12px;
@@ -64,8 +64,8 @@
     inset 0 0 0 2px rgba(255, 255, 255, 0.08);
 
   @media (max-width: 23.5rem) {
-    --cd-w: 250px;
-    --cd-s: 0.641; // 250 / 390
+    --cd-w: 230px;
+    --cd-s: 0.5897; // 230 / 390
   }
 
   // Formas de fondo, detrás del móvil
@@ -83,7 +83,7 @@
     bottom: 3rem;
     width: 9rem;
     height: 9rem;
-    background: var(--lime);
+    background: color-mix(in srgb, var(--lime) 30%, transparent); // verde suavizado, como en diseño web
   }
 
   &::after {
@@ -91,7 +91,20 @@
     left: -4rem;
     width: 11rem;
     height: 11rem;
-    border: 2px dashed var(--t3);
+    border: 2px dashed color-mix(in srgb, var(--t3) 50%, transparent);
+  }
+
+  // Segundo círculo verde, más pequeño, arriba a la derecha (como en diseño web)
+  &__blob {
+    position: absolute;
+    z-index: -1;
+    top: 2.5rem;
+    right: -2.25rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--lime) 30%, transparent);
+    pointer-events: none;
   }
 
   &__notch {

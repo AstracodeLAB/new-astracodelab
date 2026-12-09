@@ -6,7 +6,8 @@
 // Los «.ml-demo &…» ganan a «.es-page p», que pone margin: 0 y el color gris.
 
 .ml-demo {
-  max-width: 34rem;
+  // Más estrecha que los dibujos SVG: es un bloque macizo y, a igual ancho, pesa más que ellos
+  max-width: 28rem;
   margin: 0 auto;
 
   figcaption {
@@ -61,7 +62,7 @@
   }
 
   &__page {
-    padding: 1.25rem 1.5rem 1.5rem;
+    padding: 1rem 1.25rem 1.25rem;
   }
 
   &__nav {
@@ -70,7 +71,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-bottom: 1rem;
+    padding-bottom: 0.75rem;
     border-bottom: 1px solid var(--bd);
   }
 
@@ -145,8 +146,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     align-items: center;
-    gap: 1.25rem;
-    padding-top: 1.25rem;
+    gap: 1rem;
+    padding-top: 1rem;
   }
 
   &__tag {
@@ -163,7 +164,7 @@
   }
 
   .ml-demo &__title {
-    font-size: $fs-xl;
+    font-size: $fs-lg;
     font-weight: 700;
     line-height: 1.2;
     color: var(--ink);

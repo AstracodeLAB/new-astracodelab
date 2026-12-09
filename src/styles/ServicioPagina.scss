@@ -574,3 +574,80 @@
     font-size: $fs-5xl;
   }
 }
+
+// ------------------------------------------------------------------
+// Hero con el mismo fondo que la home (.rw-hero--home) y la columna derecha
+// un poco más arriba. Se usa en diseño web y en funcionalidades.
+// ------------------------------------------------------------------
+.rw-hero--home {
+  background: none;
+
+  // Sin los halos de color de las otras páginas de servicio
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  .rw-hero__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    // Fundido abajo: el hero corta la imagen y sin esto se ve un borde recto con la sección siguiente
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+
+  .rw-hero__fondo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  // En escritorio la columna derecha se alinea arriba en vez de al centro del texto
+  @media (min-width: 64rem) {
+    .rw-hero__art {
+      align-self: flex-start;
+      margin-top: 2.5rem;
+    }
+  }
+}
+
+// WhatsApp del hero como enlace sencillo (sin caja), para que el único botón
+// relleno sea «Pide tu presupuesto»
+.rw-hero__whatsapp {
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+// Subpáginas de diseño web: botones en fila y dibujo de la derecha más grande y centrado.
+// El texto ocupa lo justo para que los dos botones quepan uno al lado del otro.
+@media (min-width: 64rem) {
+  .rw-hero--fila {
+    .es-hero__inner {
+      gap: 2rem;
+    }
+
+    .es-hero__text {
+      flex: 0 1 40rem;
+    }
+
+    .rw-hero__art {
+      align-self: center;
+      margin-top: 0;
+    }
+  }
+}
+
+// Textos de los dibujos del hero con el mismo color que el texto normal (--mut = #2E1E52F2).
+// Se excluyen los números blancos de los círculos (llevan fill='#fff' o una clase __num).
+.rw-hero .rw-hero__art {
+  figcaption,
+  figcaption li {
+    color: var(--mut);
+  }
+
+  svg text:not([fill]):not([class*='__num']) {
+    fill: var(--mut);
+  }
+}

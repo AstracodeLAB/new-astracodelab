@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import backgroundSubpaginas from '../../images/backgroundSubpaginas.jpg'; // fondo propio de las subpáginas
+import { Image } from 'astro:assets';
 import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
 import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
@@ -124,7 +126,22 @@ const schema = schemaAccesibilidadWeb({ beneficios, incluye, faqs });
   <main class='rw'>
     <div class='es-page'>
       <!-- 1. HERO, con un ejemplo «sin / con accesibilidad» -->
-      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+      <section class='es-hero rw-hero rw-hero--home rw-hero--fila' aria-labelledby='h-hero'>
+        <!-- Mismo fondo que las subpáginas -->
+        <div class='rw-hero__fondo' aria-hidden='true'>
+          <Image
+            src={backgroundSubpaginas}
+            alt=''
+            class='rw-hero__fondo-img'
+            format='avif'
+            widths={[768, 1280, 1600]}
+            sizes='100vw'
+            loading='eager'
+            fetchpriority='high'
+            decoding='async'
+            quality={60}
+          />
+        </div>
         <div class='es-wrap es-hero__inner'>
           <div class='es-hero__text'>
             <Breadcrumb

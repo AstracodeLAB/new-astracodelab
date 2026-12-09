@@ -72,3 +72,23 @@
   font-size: $fs-sm;
   font-weight: 700;
 }
+
+// Hero en escritorio: el texto ocupa justo lo necesario para que los dos botones quepan
+// uno al lado del otro, y el dibujo se lleva el resto del ancho (sale más grande)
+// y se centra en vertical con el texto para que no quede hueco debajo.
+@media (min-width: 64rem) {
+  .fo-hero {
+    .es-hero__inner {
+      gap: 2rem;
+    }
+
+    .es-hero__text {
+      flex: 0 1 38rem;
+    }
+
+    .rw-hero__art {
+      align-self: center;
+      margin-top: 0;
+    }
+  }
+}

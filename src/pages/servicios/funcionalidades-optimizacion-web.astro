@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import backgroundWhiteB from '../../images/backgroundWhiteB.jpg';
 import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
 import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
@@ -147,7 +149,22 @@ const schema = schemaFuncionalidadesOptimizacion({ funcionalidades, optimizacion
   <main class='rw'>
     <div class='es-page'>
       <!-- 1. HERO, con las funcionalidades alrededor de una web -->
-      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+      <section class='es-hero rw-hero rw-hero--home fo-hero' aria-labelledby='h-hero'>
+        <!-- Mismo fondo que la home -->
+        <div class='rw-hero__fondo' aria-hidden='true'>
+          <Image
+            src={backgroundWhiteB}
+            alt=''
+            class='rw-hero__fondo-img'
+            format='avif'
+            widths={[768, 1280, 1600]}
+            sizes='100vw'
+            loading='eager'
+            fetchpriority='high'
+            decoding='async'
+            quality={60}
+          />
+        </div>
         <div class='es-wrap es-hero__inner'>
           <div class='es-hero__text'>
             <Breadcrumb items={[{ name: 'Funcionalidades y optimización web', path: '/servicios/funcionalidades-optimizacion-web/' }]} />
@@ -164,7 +181,7 @@ const schema = schemaFuncionalidadesOptimizacion({ funcionalidades, optimizacion
                 {presupuesto.texto}
                 <ZonaIcon name='arrow' size={20} />
               </a>
-              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <a class='es-textlink rw-hero__whatsapp' href={whatsapp} target='_blank' rel='noopener noreferrer'>
                 <ZonaIcon name='whatsapp' size={22} />
                 Escríbenos por WhatsApp
               </a>
@@ -182,15 +199,12 @@ const schema = schemaFuncionalidadesOptimizacion({ funcionalidades, optimizacion
                 viewBox='0 0 640 400'
                 role='img'
                 aria-label='Tu web en el centro, con funcionalidades conectadas: reservas, idiomas, accesibilidad, velocidad, SEO técnico y chat online'>
-                <path d='M612 8q3 12 15 15-12 3-15 15-3-12-15-15 12-3 15-15z' class='fl'></path>
-                <circle cx='626' cy='384' r='6' class='f2'></circle>
-                <circle cx='14' cy='388' r='5' class='fl'></circle>
                 {
                   mapa.map((s) =>
                     s.lado === 'izq' ? (
-                      <path class='fo-map__link' d={`M240 200 C215 200 215 ${s.y} 190 ${s.y}`} />
+                      <path class='fo-map__link' d={`M240 200 C215 200 215 ${s.y} 197 ${s.y}`} />
                     ) : (
-                      <path class='fo-map__link' d={`M400 200 C425 200 425 ${s.y} 450 ${s.y}`} />
+                      <path class='fo-map__link' d={`M400 200 C425 200 425 ${s.y} 443 ${s.y}`} />
                     )
                   )
                 }
@@ -212,10 +226,10 @@ const schema = schemaFuncionalidadesOptimizacion({ funcionalidades, optimizacion
                 <!-- funcionalidades -->
                 {
                   mapa.map((s) => {
-                    const x = s.lado === 'izq' ? 10 : 450;
+                    const x = s.lado === 'izq' ? 1 : 443; // tarjetas más anchas para que «Accesibilidad» respire
                     return (
                       <Fragment>
-                        <rect class='fo-map__card' x={x} y={s.y - 36} width='180' height='72' rx='16' />
+                        <rect class='fo-map__card' x={x} y={s.y - 36} width='196' height='72' rx='16' />
                         <circle cx={x + 34} cy={s.y} r='18' class='f1' />
                         <g class='fo-map__icon' transform={`translate(${x + 25} ${s.y - 9}) scale(.75)`} set:html={iconos[s.icono]} />
                         <text x={x + 62} y={s.y} dy='.35em'>

@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import backgroundSubpaginas from '../../images/backgroundSubpaginas.jpg'; // fondo propio de las subpáginas
+import { Image } from 'astro:assets';
 import ZonaComun from '../../layouts/components/Zona/ZonaComun.astro';
 import ZonaIcon from '../../layouts/components/Zona/ZonaIcon.astro';
 import Contact from '../../layouts/components/Contact.astro';
@@ -182,7 +184,22 @@ const schema = schemaRedisenioWeb({ senales, pasos, faqs });
   <main class='rw'>
     <div class='es-page'>
       <!-- 1. HERO -->
-      <section class='es-hero rw-hero' aria-labelledby='h-hero'>
+      <section class='es-hero rw-hero rw-hero--home rw-hero--fila' aria-labelledby='h-hero'>
+        <!-- Mismo fondo que la home -->
+        <div class='rw-hero__fondo' aria-hidden='true'>
+          <Image
+            src={backgroundSubpaginas}
+            alt=''
+            class='rw-hero__fondo-img'
+            format='avif'
+            widths={[768, 1280, 1600]}
+            sizes='100vw'
+            loading='eager'
+            fetchpriority='high'
+            decoding='async'
+            quality={60}
+          />
+        </div>
         <div class='es-wrap es-hero__inner'>
           <div class='es-hero__text'>
             <Breadcrumb
@@ -322,8 +339,6 @@ const schema = schemaRedisenioWeb({ senales, pasos, faqs });
                       <clipPath id='rw-new-phone'><rect x='428' y='168' width='96' height='186' rx='12'></rect></clipPath>
                       <clipPath id='rw-new-phone-img'><rect x='438' y='270' width='76' height='48' rx='8'></rect></clipPath>
                     </defs>
-                    <path d='M520 40q4 16 20 20-16 4-20 20-4-16-20-20 16-4 20-20z' class='fl'></path>
-                    <circle cx='12' cy='120' r='6' class='f2'></circle>
                     <!-- ventana -->
                     <rect x='32' y='38' width='440' height='320' rx='22' class='f3'></rect>
                     <rect x='22' y='26' width='440' height='320' rx='22' class='fw'></rect>
