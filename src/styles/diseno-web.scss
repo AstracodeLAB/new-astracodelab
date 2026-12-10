@@ -151,9 +151,31 @@
     }
   }
 
+  // Enlace de texto con flecha: más discreto que los botones del hero (WhatsApp manda)
+  // Precio a la izquierda y enlace a la derecha, en la misma línea
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .dw-finder &__foot &__price {
+    margin-top: 0;
+  }
+
   &__link {
-    width: 100%;
-    margin-top: 1rem;
+    gap: 0.5rem;
+
+    .es-icon {
+      transition: transform 0.2s ease;
+    }
+
+    &:hover .es-icon {
+      transform: translateX(3px);
+    }
   }
 }
 

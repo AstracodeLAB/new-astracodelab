@@ -613,13 +613,6 @@
   }
 }
 
-// WhatsApp del hero como enlace sencillo (sin caja), para que el único botón
-// relleno sea «Pide tu presupuesto»
-.rw-hero__whatsapp {
-  gap: 0.5rem;
-  padding: 0 0.5rem;
-}
-
 // Subpáginas de diseño web: botones en fila y dibujo de la derecha más grande y centrado.
 // El texto ocupa lo justo para que los dos botones quepan uno al lado del otro.
 @media (min-width: 64rem) {
@@ -649,5 +642,55 @@
 
   svg text:not([fill]):not([class*='__num']) {
     fill: var(--mut);
+  }
+}
+
+// Tablet, móvil y portátiles pequeños (hasta 1200px): título y texto arriba, luego el dibujo,
+// y debajo los botones y las etiquetas. Entre 1024 y 1200px no caben texto y dibujo lado a lado
+// (el dibujo se caía debajo y todo quedaba descolocado), así que se usa también esta disposición.
+// El bloque de texto se «deshace» (display: contents) para poder meter el dibujo en medio.
+@media (max-width: 74.99rem) {
+  .rw-hero {
+    .es-hero__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.5rem;
+    }
+
+    .es-hero__text {
+      display: contents;
+
+      > * {
+        width: 100%;
+        max-width: 38rem; // lo justo para que los dos botones quepan en fila
+        margin-inline: auto;
+      }
+
+      > .es-actions,
+      > .es-pills {
+        order: 2;
+      }
+
+      > .es-hero__lede {
+        max-width: 38rem; // mismo ancho que el resto, sin hueco a la derecha
+      }
+    }
+
+    .rw-hero__art {
+      order: 1;
+      flex: none;
+      width: 100%;
+      margin-block: 1rem;
+    }
+  }
+}
+
+// Menos espacio entre el hero y la primera sección: la sección de abajo ya trae su propio
+// margen de arriba, y con el del hero se sumaban casi 190 px en escritorio.
+.rw-hero .es-hero__inner {
+  padding-bottom: 1.5rem;
+
+  @media (min-width: 64rem) {
+    padding-bottom: 2rem;
   }
 }

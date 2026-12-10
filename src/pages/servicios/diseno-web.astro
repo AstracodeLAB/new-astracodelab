@@ -311,7 +311,7 @@ const schema = schemaDisenoWeb({ servicios, beneficios, ventajas, pasos, faqs })
                 {presupuesto.texto}
                 <ZonaIcon name='arrow' size={20} />
               </a>
-              <a class='es-textlink rw-hero__whatsapp' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <a class='es-btn es-btn--secondary' href={whatsapp} target='_blank' rel='noopener noreferrer'>
                 <ZonaIcon name='whatsapp' size={22} />
                 Escríbenos por WhatsApp
               </a>
@@ -343,11 +343,14 @@ const schema = schemaDisenoWeb({ servicios, beneficios, ventajas, pasos, faqs })
                   <p class='dw-finder__label'>Te recomendamos</p>
                   <p class='dw-finder__plan' data-plan>{opciones[opcionInicial].plan}</p>
                   <p class='dw-finder__desc' data-desc>{opciones[opcionInicial].desc}</p>
-                  <p class='dw-finder__price'>Desde <strong data-precio>{opciones[opcionInicial].precio}</strong> + IVA</p>
-                  <a class='es-btn es-btn--secondary dw-finder__link' href={opciones[opcionInicial].href} data-link>
-                    <span data-enlace>{opciones[opcionInicial].enlace}</span>
-                    <ZonaIcon name='arrow' size={20} />
-                  </a>
+                  <!-- precio y enlace en la misma línea -->
+                  <div class='dw-finder__foot'>
+                    <p class='dw-finder__price'>Desde <strong data-precio>{opciones[opcionInicial].precio}</strong> + IVA</p>
+                    <a class='es-textlink dw-finder__link' href={opciones[opcionInicial].href} data-link>
+                      <span data-enlace>{opciones[opcionInicial].enlace}</span>
+                      <ZonaIcon name='arrow' size={20} />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

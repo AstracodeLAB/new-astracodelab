@@ -5,6 +5,10 @@ import { ciudadesEquipoTexto } from '../data/sitio.js';
 import Layout from '../layouts/Layout.astro';
 import '../styles/Projects.scss';
 
+import abbDesktop from '../images/mockups/scroll-abb-desktop.webp';
+import abbTablet  from '../images/mockups/scroll-abb-tablet.webp';
+import abbMobile  from '../images/mockups/scroll-abb-mobile.webp';
+
 import lliureeDesktop from '../images/mockups/scroll-lliuree-desktop.webp';
 import lliureeTablet  from '../images/mockups/scroll-lliuree-tablet.webp';
 import lliureeMobile  from '../images/mockups/scroll-lliuree-mobile.webp';
@@ -36,6 +40,21 @@ import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
  const robots = 'index, follow';
   
  const projects = [
+   {
+     id: 'abb',
+     name: 'ABB Soluciones Comerciales',
+     sector: 'Ahorro energético · Castellón',
+     type: 'Web corporativa',
+     url: 'abbsolucionescomerciales.com',
+     services: ['Diseño web', 'Formulario de presupuesto', 'SEO local', 'WhatsApp integrado'],
+     desc: 'Web para ABB Soluciones Comerciales, empresa de ahorro energético en Castellón: placas solares, aire acondicionado eficiente y cambio de compañía de luz, con formulario para pedir un estudio gratuito y contacto directo por WhatsApp.',
+
+     img: {
+      desktop: abbDesktop.src,
+      tablet:  abbTablet.src,
+      mobile:  abbMobile.src,
+     },
+   },
    {
      id: 'sodepaz',
      name: 'SODePAZ',

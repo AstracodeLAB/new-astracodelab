@@ -232,3 +232,31 @@
     transition: none;
   }
 }
+
+// Móvil: la tarjeta no cabe en dos columnas (el título y el email se cortaban).
+// El formulario ocupa todo el ancho y la imagen va debajo, con su texto alternativo al lado.
+@media (max-width: 30rem) {
+  .ac-demo {
+    &__mode {
+      padding: 0 0.75rem;
+      font-size: $fs-xs;
+      white-space: nowrap;
+    }
+
+    &__card {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1.25rem;
+    }
+
+    &__img {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+
+      svg {
+        width: 45%;
+        flex: none;
+      }
+    }
+  }
+}

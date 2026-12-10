@@ -229,6 +229,13 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+
+    // Tablet y móvil (texto y dibujo uno debajo del otro): el bloque de texto
+    // va centrado en la página, con el texto alineado a la izquierda
+    @media (max-width: 63.99rem) {
+      max-width: 38rem; // lo justo para que los dos botones quepan en fila
+      margin-inline: auto;
+    }
   }
 
   &__title {
@@ -245,6 +252,11 @@
     font-size: $fs-md;
     color: var(--mut);
     max-width: 33.75rem;
+
+    // En tablet ocupa todo el bloque, para que no quede más hueco a la derecha
+    @media (max-width: 63.99rem) {
+      max-width: none;
+    }
 
     @media (min-width: 64rem) {
       font-size: $fs-lg;
