@@ -1,0 +1,197 @@
+---
+// REGLAS DE LA CALCULADORA (solo en local: npm run dev → /reglas-calculadora/)
+// Se genera con los mismos datos que usa la calculadora, así que siempre está al día.
+// No se publica: en el build no se crea ninguna página.
+//   · Los precios se cambian en src/data/precios.js
+//   · Las preguntas y las reglas de cálculo están en src/scripts/calculadora.js
+import Layout from '../layouts/Layout.astro';
+import { planes, extras, mantenimientoMensual, margenRango, eur } from '../data/precios.js';
+import { preguntas } from '../scripts/calculadora.js';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { reglasCalculadora: 'reglas-calculadora' } }] : [];
+}
+
+// La calculadora usa estos planes para cada tipo de web (paso 1)
+const tipos = [
+  { id: 'landing', nombre: 'Landing page', plan: planes.landing },
+  { id: 'corporativa', nombre: 'Web corporativa', plan: planes.impulso },
+  { id: 'tienda', nombre: 'Tienda online', plan: planes.ecommerce },
+  { id: 'rediseno', nombre: 'Rediseño', plan: planes.rediseno },
+];
+
+const precio = (p) => (p === null ? 'sin decidir (sale «a valorar»)' : eur(p));
+
+// Preguntas 2 a 6 con lo que muestra cada opción según el tipo de web
+const pasos = preguntas({ tipo: null, funcs: {} }).slice(1).map((q, i) => {
+  const porTipo = tipos.map((t) => preguntas({ tipo: t.id, funcs: {} })[i + 1]);
+  const ids = [...new Set(porTipo.flatMap((pq) => pq.opciones.map((o) => o.id)))];
+  return {
+    titulo: q.titulo,
+    nombre: q.nombre,
+    filas: ids.map((id) => {
+      const opciones = porTipo.map((pq) => pq.opciones.find((o) => o.id === id));
+      return { titulo: opciones.find(Boolean).titulo, celdas: opciones.map((o) => (o ? o.precio || '—' : 'no aparece')) };
+    }),
+  };
+});
+---
+
+<Layout title='Reglas de la calculadora' description='Solo en local' permalink={Astro.url.href} robots='noindex, nofollow'>
+  <main class='reglas'>
+    <h1>Reglas de la calculadora</h1>
+    <p class='reglas__aviso'>
+      Esta página solo existe en local y se genera sola con los datos reales. Para cambiar un precio edita
+      <code>src/data/precios.js</code> y recarga.
+    </p>
+
+    <h2>1. Planes (paso «¿Qué necesitas?»)</h2>
+    <table>
+      <thead>
+        <tr><th>Tipo de web</th><th>Plan</th><th>Desde</th><th>Idiomas incluidos</th><th>Incluido gratis</th><th>Otros límites</th></tr>
+      </thead>
+      <tbody>
+        {
+          tipos.map((t) => (
+            <tr>
+              <td>{t.nombre}</td>
+              <td>{t.plan.nombre}</td>
+              <td>{eur(t.plan.precio)}</td>
+              <td>{t.plan.idiomasIncluidos ?? 1}</td>
+              <td>{t.plan.incluyeGratis.join(', ') || '—'}</td>
+              <td>
+                {t.plan.paginasIncluidas && `Hasta ${t.plan.paginasIncluidas} páginas`}
+                {t.plan.productosIncluidos && `Hasta ${t.plan.productosIncluidos} productos`}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <h2>2. Extras</h2>
+    <table>
+      <thead>
+        <tr><th>Clave en precios.js</th><th>Concepto</th><th>Precio</th></tr>
+      </thead>
+      <tbody>
+        {
+          Object.entries(extras).map(([clave, e]) => (
+            <tr>
+              <td><code>{clave}</code></td>
+              <td>{e.nombre}</td>
+              <td>{e.desde ? 'desde ' : ''}{precio(e.precio)}</td>
+            </tr>
+          ))
+        }
+        <tr><td><code>mantenimientoMensual</code></td><td>Mantenimiento</td><td>desde {eur(mantenimientoMensual)}/mes</td></tr>
+        <tr>
+          <td><code>margenRango</code></td>
+          <td>Margen del rango del resultado</td>
+          <td>{margenRango === null ? 'sin rango: el resultado sale como «Desde X €»' : `${margenRango} %`}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Lo que ve el cliente en cada paso</h2>
+    <p>Cada columna es el tipo de web elegido en el paso 1.</p>
+    {
+      pasos.map((p, i) => (
+        <section>
+          <h3>Paso {i + 2}. {p.titulo}</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Opción</th>
+                {tipos.map((t) => <th>{t.nombre}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {p.filas.map((f) => (
+                <tr>
+                  <td>{f.titulo}</td>
+                  {f.celdas.map((c) => <td>{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))
+    }
+
+    <h2>4. Cómo se calcula el total</h2>
+    <ul>
+      <li>Se parte del precio del plan.</li>
+      <li>Páginas: de {planes.impulso.paginasIncluidas + 1} a 10 suma una página adicional como precio de partida; más de 10 es «a valorar».</li>
+      <li>Tienda con más de {planes.ecommerce.productosIncluidos} productos: «a medida».</li>
+      <li>Idiomas: se cobra {precio(extras.idiomaAdicional.precio)} por cada idioma por encima de los incluidos en el plan. «Tres o más» cuenta como tres y sale como «desde».</li>
+      <li>Funciones (reservas, carta, blog, accesibilidad): se suma su precio. Si el plan las incluye gratis, salen como «incluido».</li>
+      <li>Textos: gratis si el plan los incluye; si no, se suma su precio.</li>
+      <li>Si algo es «a valorar» o «a medida», el resultado sale como «Desde X € + IVA» y avisa de que hay que afinarlo.</li>
+      <li>El mantenimiento no suma al total: se muestra aparte, al mes.</li>
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .reglas {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 5rem;
+    color: #1e0e62;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .reglas h1 {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+  }
+  .reglas h2 {
+    margin: 3rem 0 1rem;
+    font-size: 1.5rem;
+  }
+  .reglas h3 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.125rem;
+  }
+  .reglas__aviso {
+    padding: 1rem 1.25rem;
+    background: #f3f1ff;
+    border-left: 4px solid #641eff;
+    border-radius: 0 0.75rem 0.75rem 0;
+  }
+  .reglas table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .reglas th,
+  .reglas td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e1def0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .reglas th {
+    background: #1e0e62;
+    color: #fff;
+  }
+  .reglas tbody tr:nth-child(odd) {
+    background: #f8f6ff;
+  }
+  .reglas code {
+    padding: 0.1rem 0.35rem;
+    background: #f3f1ff;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+  }
+  .reglas ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .reglas li {
+    margin-bottom: 0.5rem;
+  }
+</style>

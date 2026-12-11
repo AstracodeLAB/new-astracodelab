@@ -1,0 +1,31 @@
+---
+// Ruta de navegación visible (breadcrumb).
+// Uso: <Breadcrumb items={[{ name: 'Diseño y desarrollo web', path: '/servicios/diseno-web/' }, { name: 'Rediseño web', path: '/servicios/redisenio-web/' }]} />
+// "Inicio" se añade solo y el último elemento es la página actual (sin enlace).
+// Usa los mismos nombres que el BreadcrumbList de los datos estructurados de la página.
+import '../../styles/Breadcrumb.scss';
+
+interface Props {
+  items: { name: string; path: string }[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+const trail = [{ name: 'Inicio', path: '/' }, ...items];
+---
+
+<nav class={`breadcrumb ${className}`} aria-label='Ruta de navegación'>
+  <ol>
+    {
+      trail.map((item, i) =>
+        i === trail.length - 1 ? (
+          <li aria-current='page'>{item.name}</li>
+        ) : (
+          <li>
+            <a href={item.path}>{item.name}</a>
+          </li>
+        )
+      )
+    }
+  </ol>
+</nav>

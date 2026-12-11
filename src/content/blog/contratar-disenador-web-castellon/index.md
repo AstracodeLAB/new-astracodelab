@@ -1,8 +1,9 @@
 ---
 title: "¿Buscas diseñador web en Castellón? 9 cosas que deberías revisar antes de contratar"
-excerpt: "¿Cómo saber si un presupuesto está completo o qué tecnología necesita realmente tu negocio? Esta checklist te explica los 9 puntos clave para elegir bien a tu diseñador web en Castellón y evitar sorpresas después del lanzamiento."
+excerpt: "Los 9 puntos que debes revisar para elegir bien a tu diseñador web en Castellón: presupuesto completo, tecnología adecuada y sin sorpresas."
 cover: "./disenador-web-castellon-checklist.jpg"
 coverAlt: "Persona revisando diseño web en Castellón en su portátil"
+tema: "Contratar tu web"
 date: 2026-08-05
 ---
 

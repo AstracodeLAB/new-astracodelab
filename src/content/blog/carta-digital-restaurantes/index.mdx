@@ -1,0 +1,109 @@
+---
+title: "Carta digital para restaurantes: idiomas, alérgenos y QR"
+excerpt: "Qué debe tener una buena carta digital: varios idiomas, los 14 alérgenos bien señalados, precios que cambias en un minuto y un QR que no abre un PDF."
+cover: "./carta-digital.jpg"
+coverAlt: "Mesa de la terraza de un restaurante con un cartel con código QR para consultar la carta"
+tema: "Restaurantes"
+date: 2026-12-02
+featured: true
+---
+
+import { extras, eur } from '../../../data/precios.js';
+import PdfVsCarta from '../../../layouts/components/Blog/PdfVsCarta.astro';
+import Alergenos from '../../../layouts/components/Blog/Alergenos.astro';
+
+Una buena carta digital es una página web pensada para el móvil: se abre al escanear el QR de la mesa, se lee sin hacer zoom, está en los idiomas de tus clientes, marca los alérgenos de cada plato y la puedes cambiar tú en un minuto cuando cambia el menú del día. Si tu QR abre un PDF, tienes una carta escaneada, no una carta digital.
+
+## Carta digital frente a PDF: la diferencia que nota el cliente
+
+Muchos restaurantes pusieron un QR en la mesa que abre la carta en PDF. Funciona, pero tiene problemas que el cliente nota enseguida:
+
+- **Hay que hacer zoom** y moverse por la página para leer cada plato.
+- **Tarda en cargar** si el archivo es pesado y la cobertura del local no ayuda.
+- **No se actualiza sola.** Cada cambio de precio o de plato obliga a rehacer el archivo y volver a subirlo, y es fácil que quede una versión antigua circulando.
+- **Traducirlo es caro y lento**, así que muchas veces solo existe en un idioma.
+- **No es accesible.** Un lector de pantalla tiene muchas dificultades con un PDF hecho a partir de una imagen.
+
+Una carta digital hecha como página web resuelve todo eso: el texto se adapta a la pantalla, pesa poco y se edita como cualquier contenido.
+
+<PdfVsCarta />
+
+## Qué debe tener una buena carta digital
+
+### 1. Varios idiomas, bien traducidos
+
+Si en tu zona hay turismo o residentes extranjeros, la carta en su idioma marca la diferencia entre pedir con confianza o pedir lo que entienden. Lo ideal es que el cliente elija el idioma con un botón visible y que la traducción la revise una persona: los nombres de platos traducidos de forma automática suelen dar resultados extraños.
+
+### 2. Los alérgenos, claros en cada plato
+
+La normativa europea (Reglamento UE 1169/2011) obliga a informar de los 14 alérgenos principales, también en los alimentos que se sirven sin envasar, como los de un restaurante. Una carta digital permite mostrar iconos en cada plato y una leyenda que los explique, e incluso filtrar la carta por alérgeno.
+
+<Alergenos />
+
+<aside class="post-tip">
+
+<p class="post-tip__label">Consejo práctico</p>
+
+Aunque tengas carta digital, ten preparada la información de alérgenos para quien no use el móvil o la pida en persona. Las normas concretas sobre cómo debe estar disponible esa información pueden variar según la comunidad autónoma, así que consúltalas o pregunta a tu asesoría.
+
+</aside>
+
+### 3. Precios y platos que cambias tú
+
+El menú del día, un plato que se acaba o una subida de precio no deberían depender de nadie más. Una buena carta digital tiene un panel sencillo para marcar un plato como agotado, cambiar un precio o añadir una sugerencia del día, sin tocar código.
+
+### 4. Rápida y sin aplicaciones
+
+El cliente escanea el QR y la carta se abre en el navegador, sin descargar nada ni registrarse. Las fotos, si las hay, deben estar optimizadas para que la página cargue rápido incluso con mala cobertura.
+
+### 5. Fácil de leer para todo el mundo
+
+Letra de buen tamaño, buen contraste entre el texto y el fondo, y una estructura que funcione con los lectores de pantalla. Una carta accesible es más cómoda para cualquiera, no solo para quien tiene una discapacidad visual.
+
+### 6. Conectada con el resto de tu presencia en internet
+
+La misma carta puede estar enlazada desde tu ficha de Google, tu Instagram y tu web. Así, quien te busca antes de venir ya puede ver qué ofreces.
+
+## Errores frecuentes
+
+- Usar un QR que apunta a una dirección que caduca o depende de una herramienta que deja de funcionar si no pagas.
+- Tener la carta en tres sitios distintos con precios diferentes.
+- Fotos enormes que hacen que la carta tarde en abrirse.
+- Traducciones automáticas sin revisar.
+- Iconos de alérgenos sin leyenda que explique qué significa cada uno.
+
+Si has marcado menos de cuatro, tu carta está perdiendo oportunidades.
+
+## ¿Cuánto cuesta una carta digital?
+
+Depende de los idiomas, del número de platos y de si quieres un panel para editarla. En AstracodeLAB, la carta digital parte de {eur(extras.cartaDigital.precio)} + IVA con 2 idiomas incluidos, y cada idioma más cuesta {eur(extras.idiomaCartaAdicional.precio)}. La carta es tuya: sin permanencias ni aplicaciones de terceros con cuota por restaurante. Puedes ver [cómo hacemos las cartas digitales](/servicios/cartas-digitales-restaurantes/).
+
+## Preguntas frecuentes
+
+### ¿Necesito una web para tener carta digital?
+
+No. La carta puede funcionar sola con su propia dirección. Si ya tienes web, lo lógico es que forme parte de ella.
+
+### ¿Puedo seguir teniendo carta en papel?
+
+Sí. Muchos restaurantes combinan las dos: la digital para quien prefiere el móvil y otros idiomas, y la de papel para quien la pide.
+
+### ¿Qué pasa si cambio el menú cada día?
+
+Con un panel de edición, cambias el menú del día en un momento y el QR sigue siendo el mismo.
+
+### ¿Tengo que imprimir QR nuevos cada vez que cambio la carta?
+
+No. El QR apunta siempre a la misma dirección; lo que cambia es el contenido.
+
+<div class="consejo-astracodelab">
+
+## ¿Revisamos tu carta?
+
+Si tu QR abre un PDF o cambiar un precio te lleva más de un minuto, tu carta puede trabajar mucho mejor. Te preparamos una carta digital en los idiomas de tus clientes, con los alérgenos señalados y un panel para que la cambies tú.
+
+**Cuéntanos cómo es tu carta ahora** y te decimos qué mejorar y cuánto costaría, sin compromiso.
+
+[Quiero mi carta digital](/servicios/cartas-digitales-restaurantes/)
+
+</div>

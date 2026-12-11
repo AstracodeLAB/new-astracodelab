@@ -1,5 +1,7 @@
 ---
-const { showSuccess = false } = Astro.props;
+// enlaceCalculadora: muestra «¿Prefieres saber el precio antes?» (en la página de contacto)
+const { showSuccess = false, headingLevel = 'h2', enlaceCalculadora = false } = Astro.props;
+const Heading = headingLevel;
 
 const perks = [
   {
@@ -44,7 +46,7 @@ const perks = [
         Contacto
       </p>
 
-      <h2 id='contact-title' class='contact__title'>Hablemos de tu proyecto</h2>
+      <Heading id='contact-title' class='contact__title'>Hablemos de tu proyecto</Heading>
 
       <p class='contact__lead'>¡Transforma tu idea en una web profesional!</p>
 
@@ -59,6 +61,14 @@ const perks = [
         Completa el formulario y nos pondremos en contacto contigo para una asesoría gratuita. Es el primer paso para
         conseguir la página web que siempre soñaste.
       </p>
+
+      {
+        enlaceCalculadora && (
+          <p class='contact__text contact__calc'>
+            ¿Prefieres saber el precio antes? <a href='/calcula-tu-presupuesto/'>Calcula tu presupuesto en un minuto</a>.
+          </p>
+        )
+      }
 
       <ul class='contact__perks' aria-label='Ventajas del contacto'>
         {

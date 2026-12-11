@@ -1,19 +1,38 @@
 ---
 import '../../../styles/BannerCta.scss';
 import Buttons from '../Buttons/Buttons.astro';
-import Subtitle from '../Titles/Subtitle.astro';
 
-const { titulo, descripcion, texto, className = 'btnPrimaryBanner' } = Astro.props;
+// Llamada a la acción de la home: llamada gratis por Calendly o mensaje por WhatsApp.
+// garantias: frases cortas con marca de verificación bajo los botones (opcional).
+const { titulo, descripcion, texto = 'Agenda una llamada gratis', garantias = [] } = Astro.props;
+const whatsapp = 'https://wa.me/34623752940';
 ---
 
-<section class='banner-cta'>
-  <article class='banner-cta__container'>
-    <Subtitle className='banner text' text={titulo} />
-    <Subtitle className='banner desc' description={descripcion} />
-    <div class='banner-cta__button'>
-      <Buttons className={className} href='https://calendly.com/astracodelab' target='_blank' rel='noopener noreferrer'>
+<section class='banner-cta' aria-labelledby='h-banner-cta'>
+  <div class='banner-cta__inner'>
+    <h2 id='h-banner-cta' class='banner-cta__title'>{titulo}</h2>
+    {descripcion && <p class='banner-cta__text'>{descripcion}</p>}
+    <div class='banner-cta__actions'>
+      <Buttons className='btnOnDark' href='https://calendly.com/astracodelab' target='_blank' rel='noopener noreferrer'>
         {texto}
       </Buttons>
+      <Buttons className='btnSecondaryOnDark' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+        Escríbenos por WhatsApp
+      </Buttons>
     </div>
-  </article>
+    {
+      garantias.length > 0 && (
+        <ul class='banner-cta__checks'>
+          {garantias.map((g) => (
+            <li>
+              <svg width='20' height='20' viewBox='0 0 24 24' aria-hidden='true'>
+                <path d='M5 12.5l4 4L19 6.5' />
+              </svg>
+              {g}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </section>

@@ -1,3 +1,6 @@
+import { planes, precioSchema, desdeTexto } from '../precios.js';
+import { ciudadesEquipo, ciudadesEquipoTexto, dondeTrabajamosTexto } from '../sitio.js';
+
 export const schemaMainHome = {
   "@context": "https://schema.org",
   "@graph": [
@@ -5,7 +8,12 @@ export const schemaMainHome = {
       "@type": "Organization",
       "@id": "https://astracodelab.com/#organization",
       "name": "AstracodeLAB",
-      "alternateName": ["Astracode LAB", "Astracode", "AstracodeLab","astracodelab, astracodeLAB"],
+      "alternateName": [
+        "Astracode LAB",
+        "Astracode",
+        "AstracodeLab",
+        "astracodelab, astracodeLAB"
+      ],
       "url": "https://astracodelab.com",
       "logo": {
         "@type": "ImageObject",
@@ -14,7 +22,7 @@ export const schemaMainHome = {
         "height": 60
       },
       "image": "https://astracodelab.com/logoColor.svg",
-      "description": "Agencia de diseño y desarrollo web especializada en crear páginas web a medida, tiendas online y landing pages. Equipo 100% femenino con sede en Castellón, Barcelona y Málaga. Sin plantillas genéricas, solo diseño personalizado.",
+      "description": `Estudio de diseño y desarrollo web para autónomos y pymes. Webs a medida, tiendas online y landing pages, sin plantillas genéricas. Equipo en ${ciudadesEquipoTexto}.`,
       "slogan": "Tu página web profesional, diseñada a medida",
       "foundingDate": "2023",
       "founder": [
@@ -37,68 +45,30 @@ export const schemaMainHome = {
         "maxValue": 3
       },
       "areaServed": [
-        {
-          "@type": "Country",
-          "name": "España"
-        },
-        {
-          "@type": "City",
-          "name": "Castellón de la Plana"
-        },
-        {
-          "@type": "City",
-          "name": "Barcelona"
-        },
-        {
-          "@type": "City",
-          "name": "Málaga"
-        },
-        {
-          "@type": "City",
-          "name": "Valencia"
-        },
-        {
-          "@type": "City",
-          "name": "Alicante"
-        },
-        {
-          "@type": "City",
-          "name": "Granada"
-        },
-        {
-          "@type": "City",
-          "name": "Madrid"
-        },
-        {
-          "@type": "City",
-          "name": "Orense"
-        },
-        {
-          "@type": "City",
-          "name": "Oviedo"
-        },
-        {
-          "@type": "City",
-          "name": "Sevilla"
-        },
-        {
-          "@type": "City",
-          "name": "Zaragoza"
-        }
+        { '@type': 'Country', name: 'España' },
+        ...ciudadesEquipo.map((name) => ({ '@type': 'City', name })),
       ],
       "contactPoint": [
         {
           "@type": "ContactPoint",
           "telephone": "+34-623-752-940",
           "contactType": "customer service",
-          "availableLanguage": ["Spanish", "Catalan", "English"],
+          "availableLanguage": [
+            "Spanish",
+            "Catalan",
+            "English"
+          ],
           "areaServed": "ES"
         },
         {
           "@type": "ContactPoint",
           "email": "info@astracodelab.com",
           "contactType": "sales",
-          "availableLanguage": ["Spanish", "Catalan", "English"]
+          "availableLanguage": [
+            "Spanish",
+            "Catalan",
+            "English"
+          ]
         }
       ],
       "sameAs": [
@@ -110,7 +80,6 @@ export const schemaMainHome = {
         "https://www.goodfirms.co/company/astracodelab",
         "https://castellon-de-la-plana.infoisinfo.es/ficha/astracodelab/3785787",
         "https://clutch.co/profile/astracodelab"
-
       ],
       "knowsAbout": [
         "Diseño web",
@@ -135,16 +104,15 @@ export const schemaMainHome = {
         }
       ]
     },
-
     {
       "@type": "ProfessionalService",
       "@id": "https://astracodelab.com/#localbusiness",
-      "name": "AstracodeLAB - Agencia de Diseño Web en Castellón",
+      "name": "AstracodeLAB - Estudio de diseño y desarrollo web",
       "image": "https://astracodelab.com/logoColor.svg",
       "url": "https://astracodelab.com",
       "telephone": "+34-623-752-940",
       "email": "info@astracodelab.com",
-      "priceRange": "€€",
+      "priceRange": desdeTexto,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Paseo Morella, 39",
@@ -161,20 +129,24 @@ export const schemaMainHome = {
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
           "opens": "09:00",
           "closes": "18:00"
         }
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5",
-        "reviewCount": "12",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "parentOrganization": {
         "@id": "https://astracodelab.com/#organization"
+      },
+      "description": "Estudio de diseño y desarrollo web para autónomos y pymes.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "España"
       }
     },
     {
@@ -182,26 +154,18 @@ export const schemaMainHome = {
       "@id": "https://astracodelab.com/#website",
       "url": "https://astracodelab.com",
       "name": "AstracodeLAB",
-      "description": "Agencia de diseño y desarrollo web en Castellón, Barcelona y Málaga. Creamos páginas web profesionales a medida para empresas y autónomos.",
+      "description": `Estudio de diseño y desarrollo web con equipo en ${ciudadesEquipoTexto}. Creamos páginas web a medida para autónomos y pymes de toda España.`,
       "publisher": {
         "@id": "https://astracodelab.com/#organization"
       },
-      "inLanguage": "es-ES",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://astracodelab.com/?s={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "es-ES"
     },
     {
       "@type": "WebPage",
       "@id": "https://astracodelab.com/#webpage",
       "url": "https://astracodelab.com",
       "name": "Diseño Web Profesional a Medida | AstracodeLAB",
-      "description": "Agencia de diseño y desarrollo web en Castellón, Barcelona y Málaga. Creamos webs corporativas, tiendas online y landing pages sin plantillas genéricas. Consultoría gratuita.",
+      "description": `Estudio de diseño y desarrollo web con equipo en ${ciudadesEquipoTexto}. Webs corporativas, tiendas online y landing pages sin plantillas genéricas. Primera asesoría gratuita.`,
       "isPartOf": {
         "@id": "https://astracodelab.com/#website"
       },
@@ -221,7 +185,9 @@ export const schemaMainHome = {
       "potentialAction": [
         {
           "@type": "ReadAction",
-          "target": ["https://astracodelab.com"]
+          "target": [
+            "https://astracodelab.com"
+          ]
         },
         {
           "@type": "ContactAction",
@@ -268,11 +234,11 @@ export const schemaMainHome = {
             },
             "offers": {
               "@type": "Offer",
-              "price": "500.00",
+              "price": precioSchema(planes.landing.precio),
               "priceCurrency": "EUR",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "500.00",
+                "price": precioSchema(planes.landing.precio),
                 "priceCurrency": "EUR",
                 "unitText": "desde"
               },
@@ -298,11 +264,11 @@ export const schemaMainHome = {
             },
             "offers": {
               "@type": "Offer",
-              "price": "900.00",
+              "price": precioSchema(planes.impulso.precio),
               "priceCurrency": "EUR",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "900.00",
+                "price": precioSchema(planes.impulso.precio),
                 "priceCurrency": "EUR",
                 "unitText": "desde"
               },
@@ -328,11 +294,11 @@ export const schemaMainHome = {
             },
             "offers": {
               "@type": "Offer",
-              "price": "1400.00",
+              "price": precioSchema(planes.ecommerce.precio),
               "priceCurrency": "EUR",
               "priceSpecification": {
                 "@type": "UnitPriceSpecification",
-                "price": "1400.00",
+                "price": precioSchema(planes.ecommerce.precio),
                 "priceCurrency": "EUR",
                 "unitText": "desde"
               },
@@ -515,126 +481,16 @@ export const schemaMainHome = {
           "name": "¿Dónde presta sus servicios AstracodeLAB?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AstracodeLAB está ubicada en Barcelona, Castellón y Málaga, pero presta servicios para toda España."
+            "text": dondeTrabajamosTexto
           }
         }
       ]
     },
     {
-      "@type": "AggregateRating",
-      "@id": "https://astracodelab.com/#aggregaterating",
-      "itemReviewed": {
-        "@id": "https://astracodelab.com/#organization"
-      },
-      "ratingValue": "5.0",
-      "bestRating": "5",
-      "worstRating": "1",
-      "ratingCount": "5",
-      "reviewCount": "5"
-    },
-    {
-      "@type": "Review",
-      "@id": "https://astracodelab.com/#review1",
-      "itemReviewed": {
-        "@id": "https://astracodelab.com/#organization"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Helena Heras"
-      },
-      "datePublished": "2025-12-13",
-      "reviewBody": "La experiencia con Astracodelab está siendo fantástica. Acompañan tu proyecto con una gran atención, flexibilidad, disponibilidad, haciendo propuestas interesantes y buscando responder de la mejor manera a las exigencias del proyecto. El hecho de que propongan un servicio de accesibilidad web me parece algo fundamental."
-    },
-    {
-      "@type": "Review",
-      "@id": "https://astracodelab.com/#review2",
-      "itemReviewed": {
-        "@id": "https://astracodelab.com/#organization"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Thais Hidalgo"
-      },
-      "datePublished": "2025-12-09",
-      "reviewBody": "Las chicas son estupendas. Atentas y profesionales. Adaptan perfectamente tus ideas a la web. 100% recomendables!!"
-    },
-    {
-      "@type": "Review",
-      "@id": "https://astracodelab.com/#review3",
-      "itemReviewed": {
-        "@id": "https://astracodelab.com/#organization"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Elisa Martin-Caro Zapardiel"
-      },
-      "datePublished": "2025-08-16",
-      "reviewBody": "Ha sido genial trabajar con el equipo AstraCodeLab. Desde el principio han mostrado una gran profesionalidad y han cumplido con todo lo acordado y plazos propuestos. Su implicación en el proyecto ha hecho obtener un diseño de la web maravilloso. Nos encanta el resultado. Sin duda cuento con ellas para futuros trabajos."
-    },
-    {
-      "@type": "Review",
-      "@id": "https://astracodelab.com/#review4",
-      "itemReviewed": {
-        "@id": "https://astracodelab.com/#organization"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Alex N"
-      },
-      "datePublished": "2025-06-16",
-      "reviewBody": "Muy satisfecho con el resultado obtenido, la web que me han diseñado funciona estupendamente y a un precio muy competitivo. El trato recibido estupendo, no se puede ser más profesional."
-    },
-    {
-      "@type": "Review",
-      "@id": "https://astracodelab.com/#review5",
-      "itemReviewed": {
-        "@id": "https://astracodelab.com/#organization"
-      },
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Roji M"
-      },
-      "datePublished": "2025-06-16",
-      "reviewBody": "Muy contenta con el trabajo de esta empresa. Les di el contacto para un familiar y ha quedado encantado. Estuvieron en todo momento en contacto, supieron plasmar sus ideas y, además, aportaron mucha creatividad al proyecto."
-    },
-
-    {
       "@type": "HowTo",
       "@id": "https://astracodelab.com/#howto",
       "name": "Cómo trabajamos en AstracodeLAB: Proceso de creación de tu web",
       "description": "Nuestro método de trabajo en 4 fases para crear tu página web profesional",
-      "totalTime": "P4W",
-      "estimatedCost": {
-        "@type": "MonetaryAmount",
-        "currency": "EUR",
-        "minValue": "500",
-        "maxValue": "5000"
-      },
       "step": [
         {
           "@type": "HowToStep",
@@ -670,7 +526,11 @@ export const schemaMainHome = {
       "@type": "WebPage",
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": [".hero-title", ".hero-description", ".services-intro"]
+        "cssSelector": [
+          ".hero-title",
+          ".hero-description",
+          ".services-intro"
+        ]
       },
       "url": "https://astracodelab.com"
     }

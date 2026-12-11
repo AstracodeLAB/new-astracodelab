@@ -1,0 +1,70 @@
+---
+// Ilustración del hero de las páginas de zona (web en construcción, engranajes y chat).
+const { label = 'Ilustración de una web en construcción con engranajes, un chat y dos ubicaciones conectadas a distancia' } = Astro.props;
+---
+
+<svg viewBox='0 0 560 480' width='100%' role='img' aria-label={label}>
+  <defs><clipPath id='es-imgclip'><rect x='290' y='144' width='150' height='144' rx='16'></rect></clipPath></defs>
+  <path d='M118 92C190 22 332 10 424 62c92 52 128 152 98 252s-132 150-252 150S58 404 38 292C24 212 56 140 118 92z' class='f1'></path>
+  <path d='M60 104C130 8 380 -4 482 62' fill='none' class='s4' stroke-width='3' stroke-dasharray='2 9' stroke-linecap='round'></path>
+  <rect x='104' y='96' width='372' height='290' rx='22' class='f3'></rect>
+  <rect x='92' y='84' width='372' height='290' rx='22' class='fw'></rect>
+  <path d='M92 106a22 22 0 0 1 22-22h328a22 22 0 0 1 22 22v18H92z' class='f5'></path>
+  <circle cx='116' cy='104' r='5' class='fw'></circle>
+  <circle cx='134' cy='104' r='5' class='fw' fill-opacity='.7'></circle>
+  <circle cx='152' cy='104' r='5' class='fw' fill-opacity='.45'></circle>
+  <rect x='190' y='96' width='150' height='16' rx='8' class='fw' fill-opacity='.28'></rect>
+  <rect x='116' y='148' width='132' height='14' rx='7' class='f5'></rect>
+  <rect x='116' y='172' width='100' height='14' rx='7' class='f5'></rect>
+  <rect x='116' y='204' width='150' height='8' rx='4' class='f2'></rect>
+  <rect x='116' y='220' width='130' height='8' rx='4' class='f2'></rect>
+  <rect x='116' y='236' width='88' height='8' rx='4' class='f2'></rect>
+  <rect x='116' y='262' width='92' height='26' rx='13' class='f4'></rect>
+  <rect x='132' y='272' width='60' height='6' rx='3' class='fw'></rect>
+  <rect x='290' y='144' width='150' height='144' rx='16' class='f1'></rect>
+  <g clip-path='url(#es-imgclip)'>
+    <circle cx='340' cy='186' r='16' class='f4'></circle>
+    <path d='M290 296v-44c28-30 52-20 76-4 20 14 44 10 74-14v62z' class='f3'></path>
+    <path d='M290 296v-20c26-18 50-12 70 0 22 14 50 10 80-6v26z' class='f5'></path>
+  </g>
+  <rect x='116' y='308' width='100' height='48' rx='12' class='f1'></rect>
+  <circle cx='136' cy='332' r='8' class='f4'></circle>
+  <rect x='152' y='324' width='48' height='6' rx='3' class='f3'></rect>
+  <rect x='152' y='336' width='34' height='6' rx='3' class='f2'></rect>
+  <rect x='228' y='308' width='100' height='48' rx='12' class='f1'></rect>
+  <circle cx='248' cy='332' r='8' class='f4'></circle>
+  <rect x='264' y='324' width='48' height='6' rx='3' class='f3'></rect>
+  <rect x='264' y='336' width='34' height='6' rx='3' class='f2'></rect>
+  <rect x='340' y='308' width='100' height='48' rx='12' class='f1'></rect>
+  <circle cx='360' cy='332' r='8' class='f4'></circle>
+  <rect x='376' y='324' width='48' height='6' rx='3' class='f3'></rect>
+  <rect x='376' y='336' width='34' height='6' rx='3' class='f2'></rect>
+  <g transform='translate(488 372)'>
+    <g class='f5'>
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => <rect x='-8' y='-46' width='16' height='22' rx='4' transform={`rotate(${r})`}></rect>)}
+      <circle r='32'></circle>
+    </g>
+    <circle r='13' class='fw'></circle>
+  </g>
+  <g transform='translate(428 424) rotate(22.5)'>
+    <g class='f3'>
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => <rect x='-5' y='-27' width='10' height='14' rx='3' transform={`rotate(${r})`}></rect>)}
+      <circle r='19'></circle>
+    </g>
+    <circle r='7' class='fw'></circle>
+  </g>
+  <path d='M46 196c-22-26-34-42-34-60a34 34 0 0 1 68 0c0 18-12 34-34 60z' class='fd'></path>
+  <circle cx='46' cy='136' r='12' class='fw'></circle>
+  <path d='M500 132c-15-18-23-29-23-41a23 23 0 0 1 46 0c0 12-8 23-23 41z' class='f4'></path>
+  <circle cx='500' cy='91' r='8' class='fw'></circle>
+  <rect x='18' y='392' width='96' height='54' rx='24' class='f5'></rect>
+  <path d='M36 440l-8 22 26-16z' class='f5'></path>
+  <circle cx='48' cy='419' r='5' class='fw'></circle>
+  <circle cx='66' cy='419' r='5' class='fw'></circle>
+  <circle cx='84' cy='419' r='5' class='fw'></circle>
+  <circle cx='530' cy='230' r='7' class='f3'></circle>
+  <circle cx='34' cy='268' r='9' class='f2'></circle>
+  <circle cx='270' cy='440' r='8' class='f2'></circle>
+  <circle cx='520' cy='296' r='4' class='f4'></circle>
+  <path d='M516 156q4 16 20 20-16 4-20 20-4-16-20-20 16-4 20-20z' class='fl'></path>
+</svg>

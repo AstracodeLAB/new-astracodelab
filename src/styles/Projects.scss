@@ -35,14 +35,14 @@
 .blob {
   position: absolute; border-radius: 50%; filter: blur(70px);
  
-  &-1 { width: 480px; height: 480px; background: rgba(100, 30, 255, 0.14); left: -160px; top: 60px; }
-  &-2 { width: 340px; height: 340px; background: rgba(187, 255, 0, 0.22);  right: -100px; top: 300px; }
-  &-3 { width: 420px; height: 420px; background: rgba(100, 30, 255, 0.10); left: 28%; bottom: -100px; }
+  &-1 { width: 480px; height: 480px; background: rgba($blue-primary, 0.14); left: -160px; top: 60px; }
+  &-2 { width: 340px; height: 340px; background: rgba($green, 0.22);  right: -100px; top: 300px; }
+  &-3 { width: 420px; height: 420px; background: rgba($blue-primary, 0.10); left: 28%; bottom: -100px; }
 }
  
 .dots {
   position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(100, 30, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba($blue-primary, 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: radial-gradient(ellipse 70% 55% at 50% 25%, black 20%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 25%, black 20%, transparent 70%);
@@ -67,21 +67,21 @@
   letter-spacing: 0.18em; text-transform: uppercase;
   color: $blue-primary;
   padding: 8px 18px;
-  border: 1px solid rgba(100, 30, 255, 0.25);
+  border: 1px solid rgba($blue-primary, 0.25);
   border-radius: 999px;
   background: white;
  
   &__dot {
     width: 6px; height: 6px; border-radius: 50%;
     background: $blue-primary;
-    box-shadow: 0 0 0 4px rgba(100, 30, 255, 0.18);
+    box-shadow: 0 0 0 4px rgba($blue-primary, 0.18);
     animation: pulse 2.4s ease-in-out infinite;
   }
 }
  
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(100, 30, 255, 0.18); }
-  50%       { box-shadow: 0 0 0 8px rgba(100, 30, 255, 0.04); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba($blue-primary, 0.18); }
+  50%       { box-shadow: 0 0 0 8px rgba($blue-primary, 0.04); }
 }
  
 .projects-title {
@@ -171,7 +171,7 @@
 // ── Card ─────────────────────────────────────────────────────────────────────
 .proj-card {
   background: $cardWhite;
-  border: 1px solid rgba(100, 30, 255, 0.12);
+  border: 1px solid rgba($blue-primary, 0.12);
   border-radius: 20px;
   overflow: hidden;
   box-shadow: $shadow;
@@ -185,8 +185,8 @@
   }
  
   &:hover {
-    border-color: rgba(100, 30, 255, 0.30);
-    box-shadow: 0px 4px 48px 0px rgba(100, 30, 255, 0.20);
+    border-color: rgba($blue-primary, 0.30);
+    box-shadow: 0px 4px 48px 0px rgba($blue-primary, 0.20);
   }
 }
  
@@ -217,8 +217,8 @@
   font-weight: map.get($SmallText-mobile, 'font-weight');
   letter-spacing: 0.08em; text-transform: uppercase;
   color: $blue-primary;
-  background: rgba(100, 30, 255, 0.07);
-  border: 1px solid rgba(100, 30, 255, 0.20);
+  background: rgba($blue-primary, 0.07);
+  border: 1px solid rgba($blue-primary, 0.20);
   padding: 5px 12px; border-radius: 6px;
   width: 100%;
   text-align: center;
@@ -228,7 +228,7 @@
   font-family: $font-primary;
   font-size: map.get($SmallText-mobile, 'font-size');
   font-weight: 400;
-  color: rgba(42, 17, 96, 0.50);
+  color: rgba($title-color, 0.50);
   letter-spacing: 0.04em;
 }
  
@@ -270,8 +270,8 @@
   letter-spacing: 0.06em;
   color: $text-bg-color;
   padding: 4px 10px;
-  background: rgba(100, 30, 255, 0.05);
-  border: 1px solid rgba(100, 30, 255, 0.15);
+  background: rgba($blue-primary, 0.05);
+  border: 1px solid rgba($blue-primary, 0.15);
   border-radius: 5px;
 }
  
@@ -280,64 +280,17 @@
   display: flex; gap: 10px; margin-top: auto; padding-top: 4px;
 }
  
-// ── Botones ──────────────────────────────────────────────────────────────────
+// ── Botones ── el aspecto lo da el sistema común (btnPrimary / btnSecondary)
 .btn {
   flex: 1;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-family: $font-primary;
-  font-weight: map.get($Button-mobile, 'font-weight');
-  font-size: map.get($Button-mobile, 'font-size');
-  letter-spacing: map.get($Button-mobile, 'letter-spacing');
-  padding: 11px 16px; border-radius: 999px;
-  text-decoration: none; border: 1px solid transparent;
-  cursor: pointer; appearance: none;
-  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
- 
-  @include respond(desktop) {
-    font-size: map.get($Button-desktop, 'font-size');
-    letter-spacing: map.get($Button-desktop, 'letter-spacing');
-  }
- 
-  &--primary {
-    background: $gradientButton;
-    color: white;
- 
-    &:hover {
-      background: $blue-primary;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(100, 30, 255, 0.35);
-    }
-  }
- 
-  &--ghost {
-    background: white; color: $blue-dark;
-    border-color: rgba(100, 30, 255, 0.25);
- 
-    &:hover {
-      border-color: $blue-primary;
-      color: $blue-primary;
-      transform: translateY(-2px);
-    }
-  }
- 
-  &--lg {
-    flex: none;
-    padding: 14px 36px;
-    font-size: map.get($Button-desktop, 'font-size');
-  }
- 
-  &:focus-visible {
-    outline: 2px solid $blue-primary;
-    outline-offset: 3px;
-  }
 }
- 
+
 // ── Mockup carousel ──────────────────────────────────────────────────────────
 .mc-thumb {
   position: relative;
   aspect-ratio: 16 / 11;
-  background: radial-gradient(ellipse at 50% 40%, rgba(243, 241, 255, 1) 0%, $blue-secondary 60%);
-  border-bottom: 1px solid rgba(100, 30, 255, 0.12);
+  background: radial-gradient(ellipse at 50% 40%, rgba($blue-secondary, 1) 0%, $blue-secondary 60%);
+  border-bottom: 1px solid rgba($blue-primary, 0.12);
   overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   @include respond(mobile) { aspect-ratio: 16 / 13; }
@@ -345,7 +298,7 @@
   &::after {
     content: "";
     position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(100, 30, 255, 0.12) 1px, transparent 1.2px);
+    background-image: radial-gradient(circle, rgba($blue-primary, 0.12) 1px, transparent 1.2px);
     background-size: 22px 22px;
     mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 30%, transparent 80%);
     -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 30%, transparent 80%);
@@ -468,7 +421,7 @@
   background: rgba(245, 245, 248, 0.96);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   display: flex; align-items: center; padding: 0 10px; gap: 8px;
-  z-index: 3; font-family: $font-primary; font-size: 9px; color: #6a6a72;
+  z-index: 3; font-family: $font-primary; font-size: 9px; color: #6a6a72; // decorativo
 }
  
 .mc-chrome-dots {
@@ -538,7 +491,7 @@
  
 .mc-floor-shadow {
   position: absolute; bottom: 8%; left: 18%; right: 18%; height: 18px;
-  background: radial-gradient(ellipse, rgba(42, 17, 96, 0.18), transparent 70%);
+  background: radial-gradient(ellipse, rgba($title-color, 0.18), transparent 70%);
   filter: blur(6px); pointer-events: none;
 }
  
@@ -547,14 +500,14 @@
   position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 4px;
   background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px);
-  border: 1px solid rgba(100, 30, 255, 0.18); border-radius: 999px;
+  border: 1px solid rgba($blue-primary, 0.18); border-radius: 999px;
   padding: 4px; z-index: 6;
 }
  
 .mc-dot {
   display: inline-flex; align-items: center; gap: 6px;
-  font-family: $font-primary; font-size: 10px; font-weight: 500;
-  letter-spacing: 0.04em; color: rgba(42, 17, 96, 0.50);
+  font-family: $font-primary; font-size: $fs-xs; font-weight: 500;
+  letter-spacing: 0.04em; color: rgba($title-color, 0.50);
   padding: 5px 10px; border-radius: 999px;
   border: none; background: transparent; cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
@@ -567,17 +520,17 @@
 .mc-hint {
   position: absolute; left: 14px; top: 12px; z-index: 5;
   display: inline-flex; align-items: center; gap: 7px;
-  font-family: $font-primary; font-size: 10.5px; font-weight: 500;
+  font-family: $font-primary; font-size: $fs-xs; font-weight: 500;
   letter-spacing: 0.06em; color: $blue-dark;
   padding: 6px 12px;
   background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(4px);
-  border: 1px solid rgba(100, 30, 255, 0.18); border-radius: 999px;
+  border: 1px solid rgba($blue-primary, 0.18); border-radius: 999px;
 }
  
 .mc-hint-dot {
   width: 6px; height: 6px; border-radius: 50%;
   background: $blue-primary;
-  box-shadow: 0 0 0 3px rgba(100, 30, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba($blue-primary, 0.18);
 }
  
 // ── CTA final ────────────────────────────────────────────────────────────────
@@ -599,7 +552,7 @@
   &::before, &::after {
     content: ""; position: absolute; border-radius: 50%; pointer-events: none;
   }
-  &::before { width: 320px; height: 320px; background: rgba(187,255,0,0.07); top: -80px; right: -60px; }
+  &::before { width: 320px; height: 320px; background: rgba($green, 0.07); top: -80px; right: -60px; }
   &::after  { width: 200px; height: 200px; background: rgba(255,255,255,0.04); bottom: -60px; left: 35%; }
 
   @include respond(mobile) { padding: 36px 24px; }
@@ -632,19 +585,12 @@
 }
 
 .projects-cta__title {
+  @include type(h2);
   font-family: $font-primary; font-weight: 700;
   color: white; margin: 0; max-width: 20ch;
 
-  font-size: map.get($H2-mobile, 'font-size');
-  line-height: map.get($H2-mobile, 'line-height');
-
-  .highlight { color: #bbff00; white-space: nowrap; }
+  .highlight { color: $green; white-space: nowrap; }
   .highlight::after { display: none; } // sin subrayado aquí
-
-  @include respond(desktop) {
-    font-size: map.get($H2-desktop, 'font-size');
-    line-height: map.get($H2-desktop, 'line-height');
-  }
 }
 
 .projects-cta__sub {

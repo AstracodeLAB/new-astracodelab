@@ -6,7 +6,7 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: rgb(30, 14, 98, 0.9);
+  background-color: rgba($blue-dark, 0.9);
   color: #fff;
   padding: 1rem 1rem;
   display: none;
@@ -46,7 +46,7 @@
     font-family: $font-primary;
     font-size: map.get($Body-mobile, 'font-size');
     line-height: map.get($Body-mobile, 'line-height');
-    font-weight: 300;
+    font-weight: 400;
     letter-spacing: map.get($Body-mobile, 'letter-spacing');
     color: $blue-secondary;
 
@@ -92,14 +92,14 @@
     justify-content: end;
   }
 }
-.btn {
+.cookie-btn {
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   background-color: $blue-secondary;
   color: $blue-dark;
-  font-weight: bold;
+  font-weight: 700;
   min-width: 9.375rem;
 
   &:hover {
@@ -107,7 +107,7 @@
     color: $blue-secondary;
   }
 }
-.btn-secondary {
+.cookie-btn--secondary {
   background-color: #263238;
   color: $blue-secondary;
 }}

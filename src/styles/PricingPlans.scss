@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use './variables.scss' as *;
+@use './button-mixins' as *;
 
 .pricing-plans {
   width: 100%;
@@ -38,7 +39,7 @@
   border-radius: 24px;
   background: #fff;
   color: $title-color;
-  box-shadow: 0 1px 30px rgba(42, 17, 96, 0.08);
+  box-shadow: 0 1px 30px rgba($title-color, 0.08);
   overflow: hidden;
 
   @media (min-width: 48rem) {
@@ -52,7 +53,7 @@
   &--featured {
     background: $gradientButton;
     color: #fff;
-    box-shadow: 0 24px 60px rgba(100, 30, 255, 0.4);
+    box-shadow: 0 24px 60px rgba($blue-primary, 0.4);
 
     @media (min-width: 48rem) {
       transform: translateY(-1rem);
@@ -84,7 +85,7 @@
     .pricing-plan__cta {
       background: $green;
       color: $blue-dark;
-      box-shadow: 0 8px 24px rgba(187, 255, 0, 0.28);
+      box-shadow: 0 8px 24px rgba($green, 0.28);
 
       &:hover {
         background: $blue-secondary;
@@ -102,7 +103,7 @@
     border-radius: 999px;
     background: $green;
     color: $blue-dark;
-    font-size: 0.65rem;
+    font-size: $fs-xs;
     line-height: 1;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -124,7 +125,7 @@
   &__title {
     margin: 0 0 0.5rem;
     color: $blue-primary;
-    font-size: 0.78rem;
+    font-size: $fs-sm;
     line-height: 1.2;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -139,7 +140,7 @@
     font-weight: 400;
 
     @media (min-width: 64rem) {
-      font-size: 0.95rem;
+      font-size: $fs-base;
     }
   }
 
@@ -148,37 +149,37 @@
     align-items: baseline;
     gap: 0.375rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgba(100, 30, 255, 0.1);
+    border-bottom: 1px solid rgba($blue-primary, 0.1);
     flex-wrap: nowrap;
   }
 
   &__from {
     margin-right: 0.25rem;
     color: $text-bg-white;
-    font-size: 0.78rem;
+    font-size: $fs-xs;
   }
 
   &__price {
     color: $title-color;
-    font-size: 2.75rem;
+    font-size: $fs-5xl;
     line-height: 1;
     font-weight: 700;
     letter-spacing: -0.03em;
     white-space: nowrap;
 
     @media (min-width: 48rem) {
-      font-size: 2.75rem;
+      font-size: $fs-5xl;
     }
 
     @media (min-width: 64rem) {
-      font-size: 3.5rem;
+      font-size: $fs-6xl;
     }
   }
 
   &__note {
     margin-left: auto;
     color: $text-bg-white;
-    font-size: 0.7rem;
+    font-size: $fs-xs;
     line-height: 1.2;
     text-align: right;
   }
@@ -201,7 +202,7 @@
       line-height: 1.45;
 
       @media (min-width: 64rem) {
-        font-size: 0.9rem;
+        font-size: $fs-sm;
       }
     }
   }
@@ -215,26 +216,9 @@
   }
 
   &__cta {
-    display: block;
-    margin-top: 0.5rem;
-    padding: 0.813rem 1.25rem;
-    border-radius: 999px;
-    background: $gradientButton;
-    color: #fff;
-    text-align: center;
-    text-decoration: none;
-    font-size: 0.9rem;
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    box-shadow: 0 8px 24px rgba(100, 30, 255, 0.28);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(100, 30, 255, 0.34);
-    }
+    @include btn-primary;
+    width: 100%;
+    margin-top: auto;
+    padding-inline: 1rem; // que "Solicitar información →" quepa en una línea
   }
 }

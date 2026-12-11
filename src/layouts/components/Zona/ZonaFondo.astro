@@ -1,0 +1,20 @@
+---
+// Fondo decorativo de la portada (manchas moradas y trazos verdes), para las páginas de zona.
+// Va dentro de <main class='es-page es-page--fondo'>.
+import { Image } from 'astro:assets';
+import backgroundWhiteB from '../../../images/backgroundWhiteB.jpg';
+---
+
+<div class='es-fondo' aria-hidden='true'>
+  <Image
+    src={backgroundWhiteB}
+    alt=''
+    class='es-fondo__img'
+    format='avif'
+    widths={[768, 1280, 1600]}
+    sizes='100vw'
+    loading='eager'
+    decoding='async'
+    quality={60}
+  />
+</div>

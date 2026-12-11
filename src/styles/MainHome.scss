@@ -1,7 +1,18 @@
 @use 'sass:map';
 @use './variables.scss' as *;
 
+// ===========================
+// RITMO VERTICAL DE LA HOME
+// Todas las secciones usan los mismos espacios:
+//   --home-space  margen de arriba y de abajo de cada sección (48 / 64 / 80 px),
+//                 así entre una sección y la siguiente hay siempre lo mismo (96 / 128 / 160 px)
+//   --home-head   de la cabecera (título + subtítulo) al contenido (48 / 56 px)
+//   Del título al subtítulo siempre 1rem (.titleSecondary + .description, en Titles.scss).
+// ===========================
 .mainHome {
+  --home-space: 3rem;
+  --home-head: 3rem;
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -11,6 +22,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  @media (min-width: 48rem) {
+    --home-space: 4rem;
+  }
+
+  @media (min-width: 64rem) {
+    --home-space: 5rem;
+    --home-head: 3.5rem;
+  }
 
   > :not(.mainHome__background) {
     position: relative;
@@ -35,23 +55,60 @@
 .section-prices {
   background-color: $blue-secondary;
   width: 100%;
-  padding: 1.875rem 1.25rem 0 1.25rem;
+  box-sizing: border-box;
+  padding: var(--home-space) 1.25rem;
 
   @media (min-width: 48rem) {
-    padding: 3.75rem 0 0 0;
+    padding-inline: 0;
   }
 
+  // Cabecera centrada, como en el resto de la home
   &-header {
-    text-align: left;
-    padding-bottom: 1.25rem;
+    margin-bottom: var(--home-head);
+    text-align: center;
 
-    @media (min-width: 48rem) {
-      text-align: center;
-    }
     @media (min-width: 64rem) {
-      padding-top: 3.75rem;
-      padding-left: 1.875rem;
-      padding-right: 1.875rem;
+      padding-inline: 1.875rem;
     }
   }
+
+  // Enlace a la calculadora debajo de los planes
+  &-calc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 46rem;
+    margin: 2.5rem auto 0;
+    text-align: center;
+
+    p {
+      @include type(body);
+      margin: 0;
+      color: $title-color;
+      font-weight: 600;
+    }
+  }
+
+  &-zonas {
+    max-width: 46rem;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $title-color;
+
+    a {
+      color: $blue-primary;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// Contacto: se comparte con otras páginas, así que en la home solo se ajusta su margen vertical
+.mainHome > .contact {
+  padding-top: var(--home-space);
+  padding-bottom: var(--home-space);
 }

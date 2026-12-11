@@ -1,0 +1,36 @@
+---
+// Ilustración para el blog: los 14 alérgenos de declaración obligatoria (Reglamento UE 1169/2011, anexo II).
+import '../../../styles/BlogFiguras.scss';
+
+const alergenos = [
+  'Cereales con gluten',
+  'Crustáceos',
+  'Huevos',
+  'Pescado',
+  'Cacahuetes',
+  'Soja',
+  'Leche',
+  'Frutos de cáscara',
+  'Apio',
+  'Mostaza',
+  'Granos de sésamo',
+  'Dióxido de azufre y sulfitos',
+  'Altramuces',
+  'Moluscos',
+];
+---
+
+<figure class='post-figure alg'>
+  <p class='alg__title'>Los 14 alérgenos que hay que señalar</p>
+  <ol class='alg__list'>
+    {
+      alergenos.map((a, i) => (
+        <li>
+          <span class='alg__num' aria-hidden='true'>{i + 1}</span>
+          {a}
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>Alérgenos de declaración obligatoria según el anexo II del Reglamento (UE) 1169/2011.</figcaption>
+</figure>

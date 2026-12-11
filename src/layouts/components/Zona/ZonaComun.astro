@@ -1,0 +1,155 @@
+---
+// Bloques comunes de las páginas de zona: proceso, reseñas, preguntas frecuentes y llamada final.
+// Uso: <ZonaComun bloque='proceso' ... />
+import { resenas, googleReviewsUrl } from '../../../data/resenas.js';
+import ZonaIcon from './ZonaIcon.astro';
+
+const {
+  bloque,
+  titulo,
+  subtitulo,
+  pasos = [],
+  faqs = [],
+  texto,
+  presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' },
+  tinted = false,
+} = Astro.props;
+const whatsapp = 'https://wa.me/34623752940';
+---
+
+{
+  bloque === 'proceso' && (
+    <section class={`es-section ${tinted ? 'es-section--tint' : ''}`} aria-labelledby='h-pasos'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class={`es-eyebrow ${tinted ? 'es-eyebrow--white' : ''}`}>Proceso</span>
+          <h2 id='h-pasos' class='es-h2'>{titulo}</h2>
+          {subtitulo && <p class='es-sub'>{subtitulo}</p>}
+        </div>
+        <ol class='es-timeline'>
+          {pasos.map((p, i) => (
+            <li>
+              <span class='es-timeline__num' aria-hidden='true'>{i + 1}</span>
+              <div class='es-timeline__text'>
+                <h3 class='es-h3'>{p.titulo}</h3>
+                <p>{p.texto}</p>
+                {p.confirmar && <p class='es-confirm'>{p.confirmar}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+{
+  bloque === 'resenas' && resenas.length > 0 && (
+    <section class='es-section es-section--tint' aria-labelledby='h-resenas'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow es-eyebrow--white'>Opiniones</span>
+          <h2 id='h-resenas' class='es-h2'>{titulo}</h2>
+        </div>
+        <ul class='es-reviews'>
+          {resenas.slice(0, 3).map((r) => (
+            <li class='es-review'>
+              <div class='es-review__head'>
+                <div class='es-review__avatar' aria-hidden='true'>
+                  <svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke-linecap='round' class='sa'>
+                    <circle cx='12' cy='8.5' r='3.5' />
+                    <path d='M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6' />
+                  </svg>
+                </div>
+                <div>
+                  <p class='es-review__name'>{r.nombre}</p>
+                  {r.fecha && <p class='es-review__date'>{r.fecha}</p>}
+                </div>
+              </div>
+              {r.rating && (
+                <p class='es-review__stars' aria-label={`Valoración: ${r.rating} de 5`}>
+                  <span aria-hidden='true'>{'★'.repeat(Number(r.rating))}</span>
+                </p>
+              )}
+              <blockquote class='es-review__text'>
+                <p>{r.testimonial}</p>
+              </blockquote>
+              <p class='es-review__source'>Reseña de Google</p>
+            </li>
+          ))}
+        </ul>
+        <div class='es-center'>
+          <a class='es-textlink' href={googleReviewsUrl} target='_blank' rel='noopener noreferrer'>
+            Ver todas las reseñas en Google<span aria-hidden='true'> →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  bloque === 'faqs' && (
+    <section class='es-section' aria-labelledby='h-faq'>
+      <div class='es-wrap es-wrap--narrow'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>FAQ</span>
+          <h2 id='h-faq' class='es-h2'>Preguntas frecuentes</h2>
+        </div>
+        <div class='es-faqs'>
+          {faqs.map((f, i) => (
+            <details class='es-faq' open={i === 0}>
+              <summary>
+                <h3 class='es-faq__q'>{f.q}</h3>
+                <span class='es-faq__icon' aria-hidden='true'>
+                  <svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke-width='2.6' stroke-linecap='round'>
+                    <path class='es-faq__v' d='M12 5v14' />
+                    <path d='M5 12h14' />
+                  </svg>
+                </span>
+              </summary>
+              <div class='es-faq__a'>
+                {f.a && <p set:html={f.a} />}
+                {f.confirmar && <p class='es-confirm'>{f.confirmar}</p>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  bloque === 'cta' && (
+    <section class='es-section es-section--flush' aria-labelledby='h-final'>
+      <div class='es-wrap'>
+        <div class='es-final'>
+          <h2 id='h-final' class='es-h2'>{titulo}</h2>
+          <p>{texto}</p>
+          <div class='es-actions es-actions--center'>
+            <a class='es-btn es-btn--white' href={presupuesto.href}>
+              {presupuesto.texto}
+              <ZonaIcon name='arrow' size={20} />
+            </a>
+            <a class='es-btn es-btn--outline' href={whatsapp} target='_blank' rel='noopener noreferrer'>
+              <ZonaIcon name='whatsapp' size={22} />
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .es-btn :global(.es-icon) {
+    stroke: currentColor;
+    stroke-width: 2.2;
+  }
+  .es-faq__a .es-confirm,
+  .es-timeline__text .es-confirm {
+    margin-top: 0.75rem;
+  }
+</style>

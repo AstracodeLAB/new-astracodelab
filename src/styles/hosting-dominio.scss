@@ -1,25 +1,70 @@
 @use './variables.scss' as *;
 
-.hosting-process {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 1.875rem 1.25rem 0 1.25rem;
+// Página /servicios/hosting-dominio/: solo lo propio de esta página
+// (esquema dominio, hosting, SSL y correo en el hero).
+// Hero, columnas con líneas, proceso y precio están en ServicioPagina.scss.
 
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0 7.5rem;
+.hd-map {
+  max-width: 36rem;
+  margin: 0 auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  @media (min-width: 64rem) {
-    padding: 7.5rem 0 0 0;
-    max-width: 56.5rem;
-    margin: 0 auto;
+  text {
+    font-family: $font-primary;
+    font-weight: 700;
+    fill: var(--ink);
   }
 
-  @media (min-width: 90rem) {
-    max-width: 64rem;
+  .hd-map__num {
+    font-size: 14px;
+    fill: #fff;
+  }
+
+  &__icon {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // Leyenda («.hd-map &» para ganar a «.es-page ol», que pone margin: 0)
+  .hd-map &__legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    margin-top: 1.25rem;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: $fs-sm;
+      line-height: 1.35;
+      color: var(--mut);
+
+      strong {
+        display: block;
+        color: var(--ink);
+      }
+    }
+  }
+
+  &__n {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--ac);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $fs-xs;
+    font-weight: 700;
   }
 }

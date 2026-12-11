@@ -1,0 +1,58 @@
+---
+// Ilustración para el blog: la misma carta en PDF (texto diminuto, hay que ampliar)
+// y como carta digital (la carta de ejemplo de public/ejemplos/carta-digital/, que se puede tocar).
+import '../../../styles/BlogFiguras.scss';
+
+const platos = Array.from({ length: 9 });
+---
+
+<figure class='post-figure pvc'>
+  <div class='pvc__grid'>
+    <div class='pvc__item'>
+      <div class='pvc__phone' aria-hidden='true'>
+        <div class='pvc__screen pvc__screen--pdf'>
+          <div class='pvc__sheet'>
+            <span class='pvc__sheet-title'>CARTA</span>
+            {
+              ['Entrantes', 'Principales', 'Postres'].map(() => (
+                <div class='pvc__sheet-block'>
+                  <span class='pvc__sheet-head' />
+                  {platos.slice(0, 3).map(() => (
+                    <span class='pvc__sheet-line'>
+                      <span />
+                      <span />
+                    </span>
+                  ))}
+                </div>
+              ))
+            }
+          </div>
+          <span class='pvc__zoom'>
+            <svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round'>
+              <circle cx='11' cy='11' r='7'></circle><path d='M21 21l-4.3-4.3M11 8v6M8 11h6'></path>
+            </svg>
+            Hay que ampliar
+          </span>
+        </div>
+      </div>
+      <p class='pvc__label pvc__label--no'>Carta en PDF</p>
+    </div>
+
+    <div class='pvc__item'>
+      <div class='pvc__phone'>
+        <div class='pvc__screen'>
+          <iframe
+            src='/ejemplos/carta-digital/index.html'
+            title='Carta digital de ejemplo de una cafetería ficticia'
+            loading='lazy'
+            tabindex='-1'></iframe>
+        </div>
+      </div>
+      <p class='pvc__label pvc__label--si'>Carta digital</p>
+    </div>
+  </div>
+  <figcaption>
+    La misma carta en el móvil. A la izquierda, un PDF: letra diminuta y hay que ampliar para leer cada plato. A la
+    derecha, una carta digital de ejemplo: se lee a la primera y puedes tocarla.
+  </figcaption>
+</figure>

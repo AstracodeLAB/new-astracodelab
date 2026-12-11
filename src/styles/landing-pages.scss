@@ -1,105 +1,54 @@
-@use 'sass:map';
 @use './variables.scss' as *;
 
-.landing {
-  padding: 1.875rem 1.25rem 0 1.25rem;
+// Página /servicios/landing-page/: solo lo propio de esta página (esquema de una landing page en el hero).
+// Hero, columnas con líneas, lista con marcas y precio están en ServicioPagina.scss.
 
-  @media (min-width: 48rem) {
-    padding: 3.75rem 7.5rem 0 7.5rem;
+.lp-anatomy {
+  max-width: 36rem;
+  margin: 0 auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  @media (min-width: 64rem) {
-    padding: 7.5rem 0 0 0;
-    max-width: 56.5rem;
-    margin: 0 auto;
+  text {
+    font-family: $font-primary;
+    font-size: 14px;
+    font-weight: 700;
   }
 
-  @media (min-width: 90rem) {
-    max-width: 64rem;
-  }
-}
+  // Leyenda: qué señala cada número del esquema
+  // («.lp-anatomy &» para ganar a «.es-page ol», que pone margin: 0)
+  .lp-anatomy &__legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    margin-top: 1.25rem;
 
-.beneficios {
-  @media (min-width: 64rem) {
-    padding-top: 1.25rem;
-    max-width: 56.5rem;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 90rem) {
-    max-width: 64rem;
-  }
-}
-
-.incluye {
-  &__title {
-    @media (min-width: 64rem) {
+    li {
       display: flex;
-      gap: 5rem;
-    }
-
-    & img {
-      border-radius: 15px;
-      box-shadow: $shadow;
-
-      @media (min-width: 48rem) {
-        margin-top: 1.25rem;
-        margin-bottom: 1.25rem;
-      }
-
-      @media (min-width: 64rem) {
-        max-width: 25rem;
-      }
+      align-items: center;
+      gap: 0.5rem;
+      font-size: $fs-sm;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
     }
   }
 
-  &__numbers {
-    padding-bottom: 0.625rem;
-    text-align: center;
-
-    @media (min-width: 64rem) {
-      text-align: left;
-    }
-  }
-}
-
-.cuando {
-  &__title {
-    padding: 0 1.25rem;
-
-    @media (min-width: 48rem) {
-      padding: 3.75rem 7.5rem 0 7.5rem;
-    }
-
-    @media (min-width: 64rem) {
-      padding: 7.5rem 0 0 0;
-      max-width: 56.5rem;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 90rem) {
-      max-width: 64rem;
-    }
-  }
-
-  &__table {
-    padding-bottom: 3.75rem;
-
-    @media (min-width: 48rem) {
-      margin-top: 1.25rem;
-      padding-bottom: 0;
-    }
-  }
-}
-
-.preguntas {
-  @media (min-width: 64rem) {
-    padding: 0;
-    max-width: 56.5rem;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 90rem) {
-    max-width: 64rem;
+  &__num {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--ac);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $fs-xs;
+    font-weight: 700;
   }
 }

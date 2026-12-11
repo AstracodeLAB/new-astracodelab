@@ -81,22 +81,14 @@
 }
 
 .heroHome--home {
+  // Igual que el título de las páginas de servicios y de zona (.es-hero__title)
   .heroHome__h1 {
-    font-size: 2rem;
+    @include type(h1);
+    font-weight: 700;
+    text-wrap: balance;
 
-    @media (min-width: 48rem) and (max-width: 63.938rem) {
-      font-size: 2.75rem;
-      line-height: 3rem;
-    }
-
-    @media (min-width: 64rem) {
-      font-size: map.get($H1-desktop, 'font-size');
-      line-height: map.get($H1-desktop, 'line-height');
-    }
-
-    @media (min-width: 90rem) {
-      font-size: map.get($H1-desktop-xl, 'font-size');
-      line-height: map.get($H1-desktop-xl, 'line-height');
+    span {
+      color: $blue-primary;
     }
   }
 }
@@ -108,7 +100,7 @@
   font-weight: map.get($H2-mobile, 'font-weight');
   letter-spacing: map.get($H2-mobile, 'letter-spacing');
   color: $title-color;
-  margin: 0.5rem 0;
+  margin: 0; // los espacios los pone cada sección (ritmo vertical en MainHome.scss)
 
   @media (min-width: 48rem) {
     font-size: map.get($H2-tablet, 'font-size');
@@ -175,14 +167,13 @@
   font-weight: map.get($Body-mobile, 'font-weight');
   letter-spacing: map.get($Body-mobile, 'letter-spacing');
   color: $text-bg-color;
-  margin: 0.625rem 0;
+  margin: 1rem 0 0; // del título al subtítulo siempre 1rem
 
   @media (min-width: 48rem) {
     font-size: map.get($Body-tablet, 'font-size');
     line-height: map.get($Body-tablet, 'line-height');
     font-weight: map.get($Body-tablet, 'font-weight');
     letter-spacing: map.get($Body-tablet, 'letter-spacing');
-    margin: 1.25rem 0;
   }
   @media (min-width: 64rem) {
     font-size: map.get($Body-desktop, 'font-size');
