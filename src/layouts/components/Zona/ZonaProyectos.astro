@@ -43,6 +43,16 @@ const { titulo, subtitulo, proyectos = [] } = Astro.props;
                 <span class='es-project__meta'>{p.tipo} · {p.zona}</span>
                 <h3 class='es-project__title'>{p.name}</h3>
                 <p class='es-project__desc'>{p.desc}</p>
+                {p.puntos && (
+                  <ul class='es-project__points' aria-label={`Qué incluye la web de ${p.name}`}>
+                    {p.puntos.map((punto) => (
+                      <li>
+                        <ZonaIcon name='check' size={18} />
+                        <span>{punto}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <ul class='es-project__tags' aria-label='Servicios'>
                   {p.services.map((s) => (
                     <li>{s}</li>

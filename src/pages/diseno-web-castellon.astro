@@ -12,14 +12,16 @@ import lliureeDesktop from '../images/mockups/scroll-lliuree-desktop.webp';
 import lliureeMobile from '../images/mockups/scroll-lliuree-mobile.webp';
 import qjubilosoDesktop from '../images/mockups/qjubiloso-castellon-desktop.png';
 import qjubilosoMobile from '../images/mockups/qjubiloso-castellon-mobile.png';
+import abbDesktop from '../images/mockups/scroll-abb-desktop.webp';
+import abbMobile from '../images/mockups/scroll-abb-mobile.webp';
 import '../styles/PaginasLocales.scss';
 import Breadcrumb from '../layouts/components/Breadcrumb.astro';
 
 const title = 'Diseño web en Castellón: estudio local | AstracodeLAB';
 const description =
-  `Diseñamos y desarrollamos webs a medida para negocios de Castellón. Trato cercano, sin tecnicismos y con precios claros ${desdeTextoMinus}.`;
+  `Diseñamos webs a medida para negocios de Castellón. Vamos a tu negocio, te lo explicamos sin tecnicismos y con precios claros ${desdeTextoMinus}.`;
 const permalink = Astro.url.href;
-const image = 'https://astracodelab.com/og_diseño_web_ desarrollo_web _castellón.png';
+const image = 'https://astracodelab.com/og_diseño_web_desarrollo_web_castellón.png';
 const robots = 'index, follow';
 
 const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
@@ -63,41 +65,96 @@ const incluye = [
   { icono: 'chat', titulo: 'Te acompañamos', texto: '30 días de acompañamiento después del lanzamiento.' },
 ];
 
-const tiposWeb = [
-  { texto: 'Web corporativa', href: '/servicios/web-corporativa/' },
-  { texto: 'Landing page', href: '/servicios/landing-page/' },
-  { texto: 'Tienda online', href: '/servicios/tienda-online/' },
-  { texto: 'Rediseño web', href: '/servicios/redisenio-web/' },
-  { texto: 'Sistema de reservas', href: '/servicios/sistemas-de-reservas/' },
-  { texto: 'Web multilingüe', href: '/servicios/web-multilingue/' },
+// Qué web encaja con cada tipo de negocio. Son recomendaciones, no sectores en los que digamos tener experiencia.
+const sectores = [
+  {
+    icono: 'menu',
+    titulo: 'Bares y restaurantes',
+    texto: 'Una carta digital que cambias tú en un minuto y en varios idiomas, útil si en temporada atiendes a turistas.',
+    enlace: { texto: 'Ver cartas digitales', href: '/servicios/cartas-digitales-restaurantes/' },
+  },
+  {
+    icono: 'calendar',
+    titulo: 'Clínicas, estudios y centros',
+    texto: 'Horarios y precios a la vista y, si te hace falta, reserva de cita online para no depender del teléfono.',
+    enlace: { texto: 'Ver sistemas de reservas', href: '/servicios/sistemas-de-reservas/' },
+  },
+  {
+    icono: 'pin',
+    titulo: 'Servicios a domicilio e instaladores',
+    texto: 'Una página para cada servicio y un formulario que te llegue con los datos que necesitas para responder.',
+    enlace: { texto: 'Ver web corporativa', href: '/servicios/web-corporativa/' },
+  },
+  {
+    icono: 'euro',
+    titulo: 'Comercios',
+    texto: 'Una tienda online para vender también cuando tienes la persiana bajada, con pedidos que gestionas tú.',
+    enlace: { texto: 'Ver tienda online', href: '/servicios/tienda-online/' },
+  },
+  {
+    icono: 'globe',
+    titulo: 'Empresas que venden fuera',
+    texto: 'Catálogo y web en varios idiomas para clientes y distribuidores de otros países, por ejemplo en el sector cerámico.',
+    enlace: { texto: 'Ver web multilingüe', href: '/servicios/web-multilingue/' },
+  },
+  {
+    icono: 'bolt',
+    titulo: 'Autónomos que empiezan',
+    texto: `Una sola página que explica qué haces y cómo contactarte. Es la forma más sencilla de empezar, ${desdeTextoMinus}.`,
+    enlace: { texto: 'Ver landing page', href: '/servicios/landing-page/' },
+  },
 ];
 
+// «puntos» recoge solo lo que se puede comprobar entrando en la web de cada cliente.
 const proyectos = [
   {
     name: 'Lliuree',
     url: 'lliuree.com',
-    tipo: 'Bienestar',
+    tipo: 'Estudio de yoga',
     zona: 'Castellón',
-    desc: 'Web personalizada para un estudio de yoga: un diseño que transmite calma, con horarios, precios y formulario de admisión integrado.',
+    desc: 'Una web tranquila, como el propio estudio, que responde a lo primero que pregunta quien busca clases: cuáles hay, cuándo son y cuánto cuestan.',
+    puntos: [
+      'Página propia para horarios y precios',
+      'Formulario para probar una clase gratis, apuntarse o pedir una tarjeta regalo',
+      'Apartado para regalar clases y bonos',
+    ],
     services: ['Diseño web', 'Astro', 'Branding'],
     img: { desktop: lliureeDesktop, mobile: lliureeMobile },
   },
   {
     name: 'QJubiloso',
     url: 'qjubiloso.es',
-    tipo: 'Salud',
+    tipo: 'Cuidados a domicilio',
     zona: 'Castellón',
-    desc: 'Web para una empresa de cuidados a domicilio, con un diseño cálido y accesible que transmite confianza a las familias.',
+    desc: 'Web para una empresa de cuidados a domicilio para personas mayores, con un diseño cálido y accesible que transmite confianza a las familias.',
+    puntos: [
+      'Una página para cada servicio: noches, festivos, hospital, ayuda a domicilio y estimulación cognitiva',
+      'En castellano y en inglés',
+      'Contacto por formulario o por WhatsApp',
+    ],
     services: ['Diseño web', 'Astro', 'Accesibilidad'],
     img: { desktop: qjubilosoDesktop, mobile: qjubilosoMobile, fit: 'width' },
+  },
+  {
+    name: 'ABB Soluciones Comerciales',
+    url: 'abbsolucionescomerciales.com',
+    tipo: 'Ahorro energético',
+    zona: 'Castellón',
+    desc: 'Web para una empresa de placas solares, aire acondicionado y cambio de compañía de luz, pensada para que quien entra pida su estudio gratuito.',
+    puntos: [
+      'Formulario que recoge localidad, factura media y tipo de vivienda para preparar el estudio',
+      'Contacto directo por WhatsApp',
+      'Textos preparados para búsquedas de ahorro energético en Castellón',
+    ],
+    services: ['Diseño web', 'Formulario de presupuesto', 'SEO local'],
+    img: { desktop: abbDesktop, mobile: abbMobile },
   },
 ];
 
 const pasos = [
   {
     titulo: 'Primera reunión',
-    texto: 'En persona o por videollamada, como prefieras. Hablamos de tu negocio y tus objetivos.',
-
+    texto: 'Vamos a tu negocio o hablamos por videollamada, como prefieras. Nos cuentas qué haces y qué necesitas.',
   },
   { titulo: 'Estructura y contenido', texto: 'Definimos juntas las páginas, las funciones y los textos clave.' },
   { titulo: 'Diseño y desarrollo', texto: 'Te enseñamos un prototipo para revisarlo y, con tu visto bueno, desarrollamos la web.' },
@@ -105,7 +162,7 @@ const pasos = [
 ];
 
 const equipo = [
-  { titulo: 'Trato cercano', texto: 'Te respondemos en menos de 24 horas y sin tecnicismos.' },
+  { titulo: 'Vamos a tu negocio', texto: 'Nos reunimos contigo en Castellón y alrededores, o por videollamada si te viene mejor.' },
   { titulo: 'Primera asesoría gratuita', texto: 'Nos cuentas tu idea y te decimos qué necesitas y qué no.' },
   { titulo: 'Tu web es tuya', texto: 'Al completar el pago, sin licencias ocultas ni permanencias.' },
 ];
@@ -113,13 +170,18 @@ const equipo = [
 const faqs = [
   {
     q: '¿Podemos reunirnos en persona?',
-    a: 'Si lo prefieres, también trabajamos por videollamada, teléfono, email o WhatsApp.',
+    a: 'Sí. Vamos a tu negocio, en Castellón de la Plana y alrededores. Si lo prefieres, también podemos hablar por videollamada, teléfono, email o WhatsApp.',
   },
   {
     q: '¿Cuánto cuesta una web en Castellón?',
     a: `${resumenPlanes}, IVA no incluido. Los precios son los mismos estés donde estés.`,
   },
-  { q: '¿Me ayudáis con la ficha de Google de mi negocio?', a: 'si, si todavía no tienes ficha de Google, podemos ayudarte también con esto. Optimizamos tu ficha para que aparezcas en los resultados de búsqueda.' },
+  { q: '¿Me ayudáis con la ficha de Google de mi negocio?', a: 'Sí. Si todavía no tienes ficha, te ayudamos a crearla y a completarla para que te encuentren en las búsquedas de tu zona. En el plan Impulso Web va incluida.' },
+  {
+    q: '¿En qué me fijo para elegir diseñador web en Castellón?',
+    a: 'En que el presupuesto diga exactamente qué incluye, en que puedas visitar proyectos reales y en saber quién llevará tu web y qué pasa cuando esté publicada. Lo explicamos punto por punto en <a href="/blog/contratar-disenador-web-castellon/">esta guía para contratar diseñador web en Castellón</a>.',
+    aText: 'En que el presupuesto diga exactamente qué incluye, en que puedas visitar proyectos reales y en saber quién llevará tu web y qué pasa cuando esté publicada.',
+  },
   { q: '¿Seré propietario de mi web?', a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.' },
   { q: '¿Los precios incluyen IVA?', a: 'No. Todos los precios indicados son sin IVA.' },
 ];
@@ -152,8 +214,8 @@ const schema = schemaLocal({
             Diseño web en <span>Castellón</span> para negocios que quieren clientes, no solo una web bonita
           </h1>
           <p class='es-hero__lede'>
-            Webs a medida, con trato cercano y sin tecnicismos. Te explicamos cada paso y sabes lo que pagas desde el
-            principio.
+            Webs a medida, con trato cercano y sin tecnicismos. Vamos a tu negocio, te explicamos cada paso y sabes lo que
+            pagas desde el principio.
           </p>
           <div class='es-actions'>
             <a class='es-btn es-btn--primary' href={presupuesto.href}>
@@ -242,29 +304,45 @@ const schema = schemaLocal({
             ))
           }
         </ul>
-        <div class='es-center'>
-          <p class='es-label'>¿Qué tipo de web necesitas?</p>
-          <ul class='es-chips'>
-            {
-              tiposWeb.map((t) => (
-                <li>
-                  <a href={t.href}>{t.texto}</a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
       </div>
     </section>
 
-    <!-- 4. PROYECTOS -->
+    <!-- 4. QUÉ WEB NECESITA CADA NEGOCIO -->
+    <section class='es-section' aria-labelledby='h-sectores'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>Según tu negocio</span>
+          <h2 id='h-sectores' class='es-h2'>¿Qué web necesita tu negocio en Castellón?</h2>
+          <p class='es-sub'>No todos los negocios necesitan lo mismo. Esto es lo que te recomendaríamos según a qué te dedicas.</p>
+        </div>
+        <ul class='es-includes'>
+          {
+            sectores.map((s) => (
+              <li>
+                <span class='es-includes__icon'>
+                  <ZonaIcon name={s.icono} size={28} />
+                </span>
+                <h3 class='es-h3'>{s.titulo}</h3>
+                <p>{s.texto}</p>
+                <a class='es-textlink' href={s.enlace.href}>
+                  {s.enlace.texto}
+                  <span aria-hidden='true'> →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. PROYECTOS -->
     <ZonaProyectos
       titulo='Webs que hemos hecho para negocios de Castellón'
       subtitulo='Proyectos reales de clientes de la provincia.'
       proyectos={proyectos}
     />
 
-    <!-- 5. PRECIOS -->
+    <!-- 6. PRECIOS -->
     <section id='precios' class='es-section es-section--tint' aria-labelledby='h-precios'>
       <div class='es-wrap'>
         <div class='es-head'>
@@ -289,7 +367,7 @@ const schema = schemaLocal({
       </div>
     </section>
 
-    <!-- 6. PROCESO -->
+    <!-- 7. PROCESO -->
     <ZonaComun
       bloque='proceso'
       titulo='Así trabajamos contigo, paso a paso'
@@ -297,7 +375,7 @@ const schema = schemaLocal({
       pasos={pasos}
     />
 
-    <!-- 7. EQUIPO LOCAL -->
+    <!-- 8. EQUIPO LOCAL -->
     <section class='es-section es-section--flush' aria-labelledby='h-equipo'>
       <div class='es-wrap'>
         <div class='es-team'>
@@ -329,13 +407,17 @@ const schema = schemaLocal({
       </div>
     </section>
 
-    <!-- 8. RESEÑAS -->
-    <ZonaComun bloque='resenas' titulo='Lo que dicen nuestros clientes' />
+    <!-- 9. RESEÑAS -->
+    <ZonaComun
+      bloque='resenas'
+      titulo='Lo que dicen nuestros clientes'
+      elegir={['Thais Hidalgo', 'Roji M', 'Alex N', 'Helena Heras', 'Elisa Martin-Caro Zapardiel', 'Secretaría Sodepaz']}
+    />
 
-    <!-- 9. PREGUNTAS FRECUENTES -->
+    <!-- 10. PREGUNTAS FRECUENTES -->
     <ZonaComun bloque='faqs' faqs={faqs} />
 
-    <!-- 10. FICHA DE GOOGLE (solo cuando haya enlace) -->
+    <!-- 11. FICHA DE GOOGLE (solo cuando haya enlace) -->
     {
       fichaGoogle && (
         <section class='es-section es-section--flush' aria-labelledby='h-google'>
@@ -354,7 +436,7 @@ const schema = schemaLocal({
       )
     }
 
-    <!-- 11. LLAMADA FINAL -->
+    <!-- 12. LLAMADA FINAL -->
     <ZonaComun
       bloque='cta'
       titulo='¿Tienes un negocio en Castellón? Hablemos'

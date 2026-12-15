@@ -1,5 +1,5 @@
 ---
-import { desdeTexto, desdeTextoMinus, resumenPlanes } from '../data/precios.js';
+import { desdeTexto, resumenPlanes, extras, eur } from '../data/precios.js';
 import Layout from '../layouts/Layout.astro';
 import PricingPlans from '../layouts/components/PricingPlans.astro';
 import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
@@ -15,11 +15,11 @@ import wildcaresMobile from '../images/mockups/scroll-wildcaressp-mobile.png';
 import '../styles/PaginasLocales.scss';
 import Breadcrumb from '../layouts/components/Breadcrumb.astro';
 
-const title = 'Diseño web en Málaga: estudio local | AstracodeLAB';
+const title = 'Diseño web en Málaga, en uno o varios idiomas | AstracodeLAB';
 const description =
-  `Diseño y desarrollo web en Málaga para autónomos y pymes. Webs a medida, multilingües y con reservas, con un equipo que está aquí. ${desdeTexto}.`;
+  `Webs a medida para negocios de Málaga, con reservas, carta digital o varios idiomas si atiendes a clientes de fuera. ${desdeTexto}.`;
 const permalink = Astro.url.href;
-const image = 'https://astracodelab.com/og_diseño_web_desarrollo_web_malaga.png';
+const image = 'https://astracodelab.com/og_diseño_web_desarrollo_web_málaga.png';
 const robots = 'index, follow';
 
 const presupuesto = { href: '/contacto/', texto: 'Pide tu presupuesto' };
@@ -31,87 +31,138 @@ const datosRapidos = [
   { icono: 'euro', texto: desdeTexto },
 ];
 
-const destacados = [
+const precioIdioma = eur(extras.idiomaAdicional.precio);
+const precioReservas = eur(extras.reservas.precio);
+
+// El recorrido de un cliente que viene de fuera: qué necesita de la web en cada momento.
+const momentos = [
   {
-    icono: 'globe',
-    titulo: 'Web multilingüe',
-    texto: 'Tu web en los idiomas de tus clientes, para que entiendan qué ofreces y cómo contactar contigo.',
-    href: '/servicios/web-multilingue/',
+    titulo: 'Antes de viajar',
+    texto: 'Te busca desde su casa y en su idioma. Si tu web está en inglés, alemán o francés, sabe qué ofreces antes de llegar.',
+    enlace: { texto: 'Ver web multilingüe', href: '/servicios/web-multilingue/' },
   },
   {
-    icono: 'calendar',
-    titulo: 'Sistema de reservas',
-    texto: 'Que tus clientes reserven mesa, cita o actividad desde la web, a cualquier hora y sin llamarte.',
-    href: '/servicios/sistemas-de-reservas/',
+    titulo: 'Cuando se decide',
+    texto: 'Quiere mesa, cita o plaza en una actividad, a veces de madrugada. Reserva desde la web sin esperar a que cojas el teléfono.',
+    enlace: { texto: 'Ver sistemas de reservas', href: '/servicios/sistemas-de-reservas/' },
   },
   {
-    icono: 'menu',
-    titulo: 'Carta digital',
-    texto: 'Tu carta en el móvil de tus clientes, en varios idiomas y siempre al día.',
-    href: '/servicios/cartas-digitales-restaurantes/',
+    titulo: 'Cuando ya está en la calle',
+    texto: 'Te mira en el móvil y con prisa. La dirección, el horario y el botón para llamar tienen que salir a la primera.',
+    enlace: { texto: 'Ver web corporativa', href: '/servicios/web-corporativa/' },
+  },
+  {
+    titulo: 'Cuando se sienta a la mesa',
+    texto: 'Abre tu carta con un QR y la lee en su idioma, con los alérgenos de cada plato y los precios al día.',
+    enlace: { texto: 'Ver cartas digitales', href: '/servicios/cartas-digitales-restaurantes/' },
+  },
+];
+
+const clientesLocales = [
+  {
+    icono: 'chat',
+    titulo: 'Despachos y profesionales',
+    texto: 'Tu formación, tus servicios y a quién ayudas, bien explicados, para que quien te llame ya confíe en ti.',
+    enlace: { texto: 'Ver web corporativa', href: '/servicios/web-corporativa/' },
+  },
+  {
+    icono: 'gift',
+    titulo: 'Asociaciones y ONG',
+    texto: 'Que donar, hacerse voluntario o pedir ayuda se haga en dos toques, también desde el móvil y con urgencia.',
+    enlace: { texto: 'Ver diseño web a medida', href: '/servicios/diseno-web/' },
+  },
+  {
+    icono: 'pin',
+    titulo: 'Negocios de barrio',
+    texto: 'Peluquerías, talleres, academias o tiendas: una página clara con lo que haces, dónde estás y cómo pedir cita.',
+    enlace: { texto: 'Ver landing page', href: '/servicios/landing-page/' },
   },
 ];
 
 const otrosServicios = [
-  { texto: 'Web corporativa', href: '/servicios/web-corporativa/' },
-  { texto: 'Landing page', href: '/servicios/landing-page/' },
   { texto: 'Tienda online', href: '/servicios/tienda-online/' },
   { texto: 'Rediseño web', href: '/servicios/redisenio-web/' },
   { texto: 'Accesibilidad web', href: '/servicios/accesibilidad-web/' },
 ];
 
-const pasos = [
-  {
-    titulo: 'Primera reunión',
-    texto: 'Nos vemos en Málaga o por videollamada y hablamos de tu negocio, tus clientes y tus objetivos.',
-   
-  },
-  { titulo: 'Estructura y contenido', texto: 'Definimos las páginas, los idiomas y las funciones que necesitas, como reservas o carta digital.' },
-  { titulo: 'Diseño y desarrollo', texto: 'Te enseñamos un prototipo para revisarlo y, con tu visto bueno, desarrollamos la web.' },
-  { titulo: 'Lanzamiento y 30 días', texto: 'Publicamos tu web y te acompañamos durante los 30 días siguientes.' },
-];
-
+// «puntos» recoge solo lo que se puede comprobar entrando en la web de cada cliente.
 const proyectos = [
-  {
-    name: 'Alexis Navas',
-    url: 'alexisnavas.com',
-    tipo: 'Legal',
-    zona: 'Málaga',
-    desc: 'Portfolio profesional para un perito judicial en tasación de obras de arte: de una web funcional a una que inspira confianza.',
-    services: ['Diseño web', 'Astro', 'SEO'],
-    img: { desktop: alexisDesktop, mobile: alexisMobile },
-  },
   {
     name: 'WildCares SP',
     url: 'wildcaressp.org',
-    tipo: 'ONG',
+    tipo: 'Rescate de fauna silvestre',
     zona: 'Málaga',
-    desc: 'Web para una asociación dedicada al rescate de aves heridas, con guía de actuación, donaciones y voluntariado.',
-    services: ['Diseño web', 'Landing page', 'Donaciones', 'Voluntariado'],
+    desc: 'Web para una asociación malagueña que rescata aves heridas. Quien encuentra una tiene prisa, así que la web le dice qué hacer paso a paso.',
+    puntos: [
+      'Guía de actuación en cuatro pasos y fichas por tipo de ave',
+      'Botones para llamar o escribir por WhatsApp en el momento',
+      'Apartados para donar, hacerse voluntario o colaborar como empresa',
+    ],
+    services: ['Diseño web', 'Donaciones', 'Voluntariado'],
     img: { desktop: wildcaresDesktop, mobile: wildcaresMobile },
   },
+  {
+    name: 'Alexis Navas',
+    url: 'alexisnavas.com',
+    tipo: 'Peritaje de arte y caligráfico',
+    zona: 'Málaga',
+    desc: 'Web para un perfil muy especializado: peritaje judicial, tasación de obras de arte y pericia caligráfica. Tenía que transmitir rigor desde la primera línea.',
+    puntos: [
+      'Una página para los servicios: pericia caligráfica, tasación e investigación',
+      'Explica a quién ayuda: despachos, coleccionistas, galerías y museos',
+      'Enlace a sus publicaciones académicas y formulario de contacto',
+    ],
+    services: ['Diseño web', 'Astro', 'SEO'],
+    img: { desktop: alexisDesktop, mobile: alexisMobile },
+  },
+];
+
+const idiomas = [
+  {
+    titulo: 'Empieza por los que te piden',
+    texto: 'Fíjate en qué idioma te escriben y te llaman. Con esos basta para empezar; los demás se añaden después.',
+  },
+  {
+    titulo: 'Cada idioma, una web completa',
+    texto: 'Servicios, precios, horarios y contacto, todo en el mismo idioma. Nadie se encuentra media página sin traducir.',
+  },
+  {
+    titulo: 'Que Google sepa cuál enseñar',
+    texto: 'Configuramos cada versión para que el buscador entienda a quién va dirigida.',
+  },
+];
+
+const pasos = [
+  {
+    titulo: 'Nos conocemos',
+    texto: 'Quedamos en Málaga o por videollamada. Nos cuentas quiénes son tus clientes, de dónde vienen y qué quieres que hagan en tu web.',
+  },
+  { titulo: 'Decidimos qué lleva', texto: 'Cuántas páginas, en qué idiomas y si te hacen falta reservas o carta digital.' },
+  { titulo: 'La ves antes de programarla', texto: 'Te enseñamos un prototipo, lo ajustamos contigo y entonces la desarrollamos.' },
+  { titulo: 'Sale publicada y seguimos', texto: 'Durante los primeros 30 días estamos pendientes de cualquier duda o ajuste.' },
 ];
 
 const faqs = [
   {
-    q: '¿Podéis hacer mi web en varios idiomas?',
-    a: 'Sí. Diseñamos webs multilingües para que tus clientes extranjeros entiendan qué ofreces y puedan contactar contigo o reservar en su idioma.',
-  },
-  {
-    q: '¿Mis clientes pueden reservar desde la web?',
-    a: 'Sí. Podemos integrar un sistema de reservas para mesas, citas o actividades, para que reserven a cualquier hora sin llamarte.',
-  },
-  {
-    q: '¿Podemos reunirnos en persona en Málaga?',
-    a: 'Si lo prefieres, también trabajamos por videollamada, teléfono, email o WhatsApp.',
-
+    q: '¿Podemos vernos en Málaga?',
+    a: 'Sí. Parte de nuestro equipo está en Málaga y podemos quedar para hablar de tu proyecto. Si te viene mejor, lo hacemos por videollamada, teléfono, email o WhatsApp.',
   },
   {
     q: '¿Cuánto cuesta una web en Málaga?',
-    a: `${resumenPlanes}, IVA no incluido.`,
+    a: `${resumenPlanes}. Cada idioma adicional son ${precioIdioma} y un sistema de reservas, desde ${precioReservas}. Todo sin IVA.`,
   },
- 
-  { q: '¿Seré propietario de mi web?', a: 'Sí. Al completar el pago, la web es de tu negocio, sin licencias ocultas ni permanencias.' },
+  {
+    q: '¿Puedo empezar solo en español y añadir idiomas más adelante?',
+    a: 'Sí. Puedes publicar la web en un idioma y sumar otros cuando veas que tus clientes los necesitan.',
+  },
+  {
+    q: '¿Las reservas se apuntan en mi calendario?',
+    a: 'Sí. Las sincronizamos con Google Calendar u Outlook. Tus clientes pueden cambiar o cancelar su reserva dentro de las condiciones que tú marques.',
+  },
+  {
+    q: '¿La web será mía?',
+    a: 'Sí. Cuando completas el pago es de tu negocio, sin permanencia y sin licencias ocultas.',
+  },
 ];
 
 const schema = schemaLocal({
@@ -170,27 +221,54 @@ const schema = schemaLocal({
       </div>
     </section>
 
-    <!-- 2. QUÉ HACEMOS PARA NEGOCIOS DE MÁLAGA -->
-    <section class='es-section' aria-labelledby='h-servicios'>
+    <!-- 2. EL CLIENTE QUE VIENE DE FUERA -->
+    <section class='es-section' aria-labelledby='h-momentos'>
       <div class='es-wrap'>
         <div class='es-head'>
-          <span class='es-eyebrow'>Para negocios de Málaga</span>
-          <h2 id='h-servicios' class='es-h2'>Qué hacemos para negocios de Málaga</h2>
+          <span class='es-eyebrow'>Clientes de fuera</span>
+          <h2 id='h-momentos' class='es-h2'>¿Qué necesita de tu web un cliente que viene de fuera?</h2>
           <p class='es-sub'>
-            Muchos negocios de Málaga atienden cada día a clientes que no hablan español. Por eso empezamos por aquí:
+            Muchos negocios de Málaga atienden cada día a personas que no hablan español. Tu web puede ayudarles en cuatro
+            momentos.
           </p>
+        </div>
+        <ol class='es-steps'>
+          {
+            momentos.map((m, i) => (
+              <li class='es-step'>
+                <span class='es-step__num' aria-hidden='true'>{i + 1}</span>
+                <h3 class='es-h3'>{m.titulo}</h3>
+                <p>{m.texto}</p>
+                <a class='es-card__link' href={m.enlace.href}>
+                  {m.enlace.texto}
+                  <span aria-hidden='true'> →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. EL CLIENTE DE AQUÍ -->
+    <section class='es-section' aria-labelledby='h-locales'>
+      <div class='es-wrap'>
+        <div class='es-head'>
+          <span class='es-eyebrow'>Clientes de aquí</span>
+          <h2 id='h-locales' class='es-h2'>¿Y si tus clientes son de Málaga?</h2>
+          <p class='es-sub'>Entonces lo importante es que te encuentren cerca y que confíen en ti antes de llamarte.</p>
         </div>
         <ul class='es-includes'>
           {
-            destacados.map((d) => (
+            clientesLocales.map((c) => (
               <li>
                 <span class='es-includes__icon'>
-                  <ZonaIcon name={d.icono} size={28} />
+                  <ZonaIcon name={c.icono} size={28} />
                 </span>
-                <h3 class='es-h3'>{d.titulo}</h3>
-                <p>{d.texto}</p>
-                <a class='es-card__link' href={d.href}>
-                  Ver {d.titulo.toLowerCase()}
+                <h3 class='es-h3'>{c.titulo}</h3>
+                <p>{c.texto}</p>
+                <a class='es-card__link' href={c.enlace.href}>
+                  {c.enlace.texto}
                   <span aria-hidden='true'> →</span>
                 </a>
               </li>
@@ -212,18 +290,60 @@ const schema = schemaLocal({
       </div>
     </section>
 
-    <!-- 3. PRECIOS -->
+    <!-- 4. PROYECTOS -->
+    <ZonaProyectos
+      titulo='Dos webs hechas para Málaga'
+      subtitulo='Una asociación y un profesional. Puedes entrar en las dos y probarlas.'
+      proyectos={proyectos}
+    />
+
+    <!-- 5. IDIOMAS -->
+    <section class='es-section es-section--flush' aria-labelledby='h-idiomas'>
+      <div class='es-wrap'>
+        <div class='es-team'>
+          <div class='es-team__text'>
+            <span class='es-team__eyebrow'>Varios idiomas</span>
+            <h2 id='h-idiomas' class='es-h2'>No hace falta empezar con cinco idiomas</h2>
+            <p>
+              Cada idioma adicional cuesta {precioIdioma} + IVA y se suma al precio de tu web. Te ayudamos a elegir por cuáles
+              empezar.
+            </p>
+          </div>
+          <ul class='es-team__list'>
+            {
+              idiomas.map((e) => (
+                <li>
+                  <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
+                    <circle cx='16' cy='16' r='16' class='fl' />
+                    <path d='M9.5 16.5l4.5 4.5 8.5-9.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' class='sd' />
+                  </svg>
+                  <div>
+                    <p class='es-team__item-title'>{e.titulo}</p>
+                    <p>{e.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRECIOS -->
     <section id='precios' class='es-section es-section--tint' aria-labelledby='h-precios'>
       <div class='es-wrap'>
         <div class='es-head'>
           <span class='es-eyebrow es-eyebrow--white'>Precios</span>
-          <h2 id='h-precios' class='es-h2'>Precios claros</h2>
-          <p class='es-sub'>Todos los planes incluyen diseño responsive, configuración inicial y soporte el primer mes.</p>
+          <h2 id='h-precios' class='es-h2'>¿Cuánto cuesta una web en Málaga?</h2>
+          <p class='es-sub'>
+            Estos son los precios de partida. Incluyen la adaptación a móvil, la configuración inicial y el soporte del primer
+            mes.
+          </p>
         </div>
       </div>
       <PricingPlans />
       <div class='es-wrap es-center'>
-        <p class='es-note'>¿No sabes cuál encaja contigo? Calcula tu precio en un minuto o cuéntanos tu proyecto y te orientamos sin compromiso.</p>
+        <p class='es-note'>¿Necesitas idiomas, reservas o carta digital? Súmalos en la calculadora y mira cuánto sube.</p>
         <div class='es-actions es-actions--center'>
           <a class='es-btn es-btn--primary' href='/calcula-tu-presupuesto/'>
             Calcula tu presupuesto
@@ -234,32 +354,29 @@ const schema = schemaLocal({
       </div>
     </section>
 
-    <!-- 4. PROCESO -->
+    <!-- 7. PROCESO -->
     <ZonaComun
       bloque='proceso'
-      titulo='Cómo trabajamos contigo'
+      titulo='De la primera charla a tu web publicada'
       subtitulo='En persona en Málaga o a distancia, como te resulte más cómodo.'
       pasos={pasos}
     />
 
-    <!-- 5. PROYECTOS -->
-    <ZonaProyectos
-      titulo='Webs que hemos hecho en Málaga'
-      subtitulo='Proyectos reales de clientes de Málaga.'
-      proyectos={proyectos}
+    <!-- 8. RESEÑAS -->
+    <ZonaComun
+      bloque='resenas'
+      titulo='Lo que dicen nuestros clientes'
+      elegir={['Wildcares Sp', 'antonio luque', 'Secretaría Sodepaz']}
     />
 
-    <!-- 6. RESEÑAS -->
-    <ZonaComun bloque='resenas' titulo='Lo que dicen nuestros clientes' />
-
-    <!-- 7. PREGUNTAS FRECUENTES -->
+    <!-- 9. PREGUNTAS FRECUENTES -->
     <ZonaComun bloque='faqs' faqs={faqs} />
 
-    <!-- 8. LLAMADA FINAL -->
+    <!-- 10. LLAMADA FINAL -->
     <ZonaComun
       bloque='cta'
-      titulo='¿Tienes un negocio en Málaga? Hablemos'
-      texto='Pide tu presupuesto o escríbenos por WhatsApp. Te respondemos en menos de 24 horas.'
+      titulo='¿Hablamos de tu negocio en Málaga?'
+      texto='Cuéntanos qué haces y qué idiomas hablan tus clientes. Te respondemos en menos de 24 horas.'
       presupuesto={presupuesto}
     />
   </main>

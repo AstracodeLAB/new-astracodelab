@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import PricingPlans from '../layouts/components/PricingPlans.astro';
 import ZonaHeroArt from '../layouts/components/Zona/ZonaHeroArt.astro';
 import ZonaFondo from '../layouts/components/Zona/ZonaFondo.astro';
-import { resenas, googleReviewsUrl } from '../data/resenas.js';
+import ZonaComun from '../layouts/components/Zona/ZonaComun.astro';
 import { schemaDisenoWebEspana } from '../data/schemas/diseno-web-espana.js';
 import '../styles/PaginasLocales.scss';
 import Breadcrumb from '../layouts/components/Breadcrumb.astro';
@@ -327,50 +327,7 @@ const schema = schemaDisenoWebEspana(faqs);
     </section>
 
     <!-- 6. RESEÑAS DE GOOGLE -->
-    {
-      resenas.length > 0 && (
-        <section class='es-section es-section--tint' aria-labelledby='h-resenas'>
-          <div class='es-wrap'>
-            <div class='es-head'>
-              <span class='es-eyebrow es-eyebrow--white'>Opiniones</span>
-              <h2 id='h-resenas' class='es-h2'>Lo que dicen quienes ya han confiado en AstracodeLAB</h2>
-            </div>
-            <ul class='es-reviews'>
-              {resenas.slice(0, 3).map((r) => (
-                <li class='es-review'>
-                  <div class='es-review__head'>
-                    <div class='es-review__avatar' aria-hidden='true'>
-                      <svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke-linecap='round' class='sa'>
-                        <circle cx='12' cy='8.5' r='3.5' />
-                        <path d='M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6' />
-                      </svg>
-                    </div>
-                    <div>
-                      <p class='es-review__name'>{r.nombre}</p>
-                      {r.fecha && <p class='es-review__date'>{r.fecha}</p>}
-                    </div>
-                  </div>
-                  {r.rating && (
-                    <p class='es-review__stars' aria-label={`Valoración: ${r.rating} de 5`}>
-                      <span aria-hidden='true'>{'★'.repeat(Number(r.rating))}</span>
-                    </p>
-                  )}
-                  <blockquote class='es-review__text'>
-                    <p>{r.testimonial}</p>
-                  </blockquote>
-                  <p class='es-review__source'>Reseña de Google</p>
-                </li>
-              ))}
-            </ul>
-            <div class='es-center'>
-              <a class='es-textlink' href={googleReviewsUrl} target='_blank' rel='noopener noreferrer'>
-                Ver todas las reseñas en Google<span aria-hidden='true'> →</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      )
-    }
+    <ZonaComun bloque='resenas' titulo='Lo que dicen quienes ya han confiado en AstracodeLAB' />
 
     <!-- 7. PREGUNTAS FRECUENTES -->
     <section class='es-section' aria-labelledby='h-faq'>
