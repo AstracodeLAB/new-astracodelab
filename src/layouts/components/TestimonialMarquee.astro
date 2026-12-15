@@ -23,20 +23,11 @@ const media = conNota.length ? conNota.reduce((s, t) => s + Number(t.rating), 0)
 const mediaTexto = media.toFixed(1).replace('.', ',');
 const total = items.length;
 
-// Con 6 reseñas o más: dos filas en tablet/escritorio (sentidos contrarios) y una sola en móvil
-const dosFilas = items.length >= 6;
-const pares = items.filter((_, i) => i % 2 === 0);
-const impares = items.filter((_, i) => i % 2 === 1);
-const carruseles = dosFilas
-  ? [
-      { clase: 'tm__marquee--wide', filas: [pares, impares] },
-      { clase: 'tm__marquee--narrow', filas: [items] },
-    ]
-  : [{ clase: '', filas: [items] }];
-
-// Copias de cada fila para que el bucle no deje huecos ni en pantallas muy anchas
-// (ancho mínimo de tarjeta + hueco ≈ 18.75rem; ancho máximo del carrusel 100rem)
-const copiasDe = (n) => Math.max(3, Math.ceil(100 / (n * 18.75)) + 1);
+// Con 6 reseñas o más: dos filas en tablet/escritorio (sentidos contrarios) y una sola en móvil.
+// En el HTML cada reseña está UNA vez (menos peso y sin texto repetido): las copias del bucle
+// y la fila única de móvil las monta el script de abajo.
+const filas =
+  items.length >= 6 ? [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)] : [items];
 ---
 
 {
@@ -56,26 +47,17 @@ const copiasDe = (n) => Math.max(3, Math.ceil(100 / (n * 18.75)) + 1);
         )}
       </div>
 
-      {carruseles.map((carrusel) => (
-        <div class={`tm__marquee ${carrusel.clase}`}>
-          {carrusel.filas.map((fila, f) => (
-            <div class={`tm__row${f % 2 === 1 ? ' tm__row--reverse' : ''}`} style={`--tm-dur: ${fila.length * 11}s`}>
-              {Array.from({ length: copiasDe(fila.length) }, (_, copia) => (
-                <ul
-                  class='tm__track'
-                  aria-label={copia === 0 ? 'Reseñas de clientes' : undefined}
-                  aria-hidden={copia > 0 ? 'true' : undefined}
-                  inert={copia > 0}
-                >
-                  {fila.map((t) => (
-                    <CardResena resena={t} destacada={t.destacada} />
-                  ))}
-                </ul>
+      <div class='tm__marquee'>
+        {filas.map((fila, f) => (
+          <div class={`tm__row${f % 2 === 1 ? ' tm__row--reverse' : ''}`}>
+            <ul class='tm__track' aria-label='Reseñas de clientes'>
+              {fila.map((t) => (
+                <CardResena resena={t} destacada={t.destacada} />
               ))}
-            </div>
-          ))}
-        </div>
-      ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
       <div class='tm__footer'>
         <div class='tm__controls'>
@@ -108,13 +90,17 @@ const copiasDe = (n) => Math.max(3, Math.ceil(100 / (n * 18.75)) + 1);
 }
 
 <script>
+  // Copias de cada fila para que el bucle no deje huecos ni en pantallas muy anchas
+  // (ancho mínimo de tarjeta + hueco ≈ 18.75rem; ancho máximo del carrusel 100rem)
+  const copiasDe = (n: number) => Math.max(3, Math.ceil(100 / (n * 18.75)) + 1);
+
   // Mueve una fila `dx` píxeles (positivo = hacia la derecha) adelantando o atrasando su animación CSS.
   // Así el bucle sigue siendo infinito y el movimiento automático continúa justo donde se deja.
   const moverFila = (fila: HTMLElement, dx: number) => {
     const pistas = [...fila.querySelectorAll<HTMLElement>('.tm__track')];
     const ancho = pistas[0]?.getBoundingClientRect().width;
     const animaciones = pistas.flatMap((pista) => pista.getAnimations());
-    if (!ancho) return; // fila oculta en este tamaño de pantalla
+    if (!ancho) return; // en móvil, la segunda fila está oculta
     if (!animaciones.length) {
       fila.scrollLeft -= dx; // con «reducir movimiento» la fila es un scroll normal
       return;
@@ -130,6 +116,34 @@ const copiasDe = (n) => Math.max(3, Math.ceil(100 / (n * 18.75)) + 1);
     const label = root.querySelector<HTMLElement>('[data-tm-label]');
     const filas = [...root.querySelectorAll<HTMLElement>('.tm__row')];
     const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+    const esMovil = matchMedia('(max-width: 47.99rem)');
+    const tarjetas = filas.map((fila) => [...fila.querySelectorAll<HTMLElement>('.card-resena')]);
+
+    // Reparte las tarjetas (en móvil, todas en la primera fila y en su orden) y crea las copias del bucle
+    const montar = () => {
+      const [pares, impares = []] = tarjetas;
+      const grupos = esMovil.matches ? [pares.flatMap((t, i) => (impares[i] ? [t, impares[i]] : [t])), []] : tarjetas;
+      root.classList.remove('is-ready');
+      filas.forEach((fila, f) => {
+        const [pista, ...copias] = fila.querySelectorAll<HTMLElement>('.tm__track');
+        const total = grupos[f].length;
+        copias.forEach((copia) => copia.remove());
+        pista.replaceChildren(...grupos[f]);
+        fila.hidden = total === 0;
+        fila.style.setProperty('--tm-dur', `${total * 11}s`);
+        for (let i = 1; total > 0 && i < copiasDe(total); i++) {
+          const copia = pista.cloneNode(true) as HTMLElement;
+          copia.removeAttribute('aria-label');
+          copia.setAttribute('aria-hidden', 'true'); // los lectores de pantalla solo leen el original
+          copia.inert = true;
+          fila.append(copia);
+        }
+      });
+      void root.offsetWidth; // aplica los estilos ya, para que todas las pistas arranquen a la vez
+      root.classList.add('is-ready');
+    };
+    montar();
+    esMovil.addEventListener('change', montar);
 
     // Botón de pausa (WCAG 2.2.2: todo lo que se mueve solo debe poder pararse)
     const pausar = (paused: boolean) => {

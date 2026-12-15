@@ -101,19 +101,6 @@
     margin: 0 auto;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-
-    // Con dos filas: en móvil se ve la versión de una sola fila
-    &--wide {
-      @media (max-width: 47.99rem) {
-        display: none;
-      }
-    }
-
-    &--narrow {
-      @media (min-width: 48rem) {
-        display: none;
-      }
-    }
   }
 
   &__row {
@@ -127,6 +114,10 @@
 
     &.is-dragging {
       cursor: grabbing;
+    }
+
+    &[hidden] {
+      display: none;
     }
   }
 
@@ -152,6 +143,15 @@
 
   &__row--reverse &__track {
     animation-direction: reverse;
+  }
+
+  // Hasta que el script crea las copias del bucle (o si no hay JavaScript), filas deslizables a mano
+  &:not(.is-ready) &__row {
+    overflow-x: auto;
+  }
+
+  &:not(.is-ready) &__track {
+    animation: none;
   }
 
   &__marquee:hover &__track,

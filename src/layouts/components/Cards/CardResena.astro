@@ -25,7 +25,7 @@ const tono = Math.max(0, resenas.findIndex((r) => r.nombre === nombre)) % 4;
   <div class='card-resena__top'>
     {
       estrellas > 0 && (
-        <p class='card-resena__stars' aria-label={`Valoración: ${estrellas} de 5`}>
+        <p class='card-resena__stars' role='img' aria-label={`Valoración: ${estrellas} de 5`}>
           <span aria-hidden='true'>{'★'.repeat(estrellas)}</span>
         </p>
       )
