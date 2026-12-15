@@ -115,7 +115,7 @@ export const schemaMainHome = {
       "priceRange": desdeTexto,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Paseo Morella, 39",
+        "streetAddress": "P/Mallorca, 39",
         "addressLocality": "Castellón de la Plana",
         "addressRegion": "Castellón",
         "postalCode": "12002",

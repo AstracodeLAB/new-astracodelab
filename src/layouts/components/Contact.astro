@@ -3,6 +3,17 @@
 const { showSuccess = false, headingLevel = 'h2', enlaceCalculadora = false } = Astro.props;
 const Heading = headingLevel;
 
+// Formulario: prefijos de teléfono con su bandera
+const prefijos = [
+  { codigo: '+34', pais: 'España', flag: 'es' },
+  { codigo: '+351', pais: 'Portugal', flag: 'pt' },
+  { codigo: '+33', pais: 'Francia', flag: 'fr' },
+  { codigo: '+39', pais: 'Italia', flag: 'it' },
+  { codigo: '+49', pais: 'Alemania', flag: 'de' },
+  { codigo: '+376', pais: 'Andorra', flag: 'ad' },
+  { codigo: 'Otro', pais: 'Otro país', flag: 'otro' },
+];
+
 const perks = [
   {
     label: 'Respuesta en menos de 24h',
@@ -46,20 +57,18 @@ const perks = [
         Contacto
       </p>
 
-      <Heading id='contact-title' class='contact__title'>Hablemos de tu proyecto</Heading>
+      <Heading id='contact-title' class='contact__title'>Cuéntanos qué necesitas</Heading>
 
-      <p class='contact__lead'>¡Transforma tu idea en una web profesional!</p>
+      <p class='contact__lead'>No hace falta que sepas de webs ni que tengas claro qué pedir.</p>
 
       <p class='contact__text'>
-        En Astracodelab, diseñamos y desarrollamos soluciones web pensadas para tu marca. Desde una página web a medida
-        hasta un e-commerce potente, nuestro equipo está listo para convertir tu visión en realidad.
+        Explícanos qué quieres conseguir con tus propias palabras: más reservas, vender online, que te encuentren en
+        Google…
       </p>
 
-      <p class='contact__highlight'>¿Tienes un proyecto en mente?</p>
-
       <p class='contact__text'>
-        Completa el formulario y nos pondremos en contacto contigo para una asesoría gratuita. Es el primer paso para
-        conseguir la página web que siempre soñaste.
+        Lo leemos nosotras y te contestamos con lo que haríamos y cuánto costaría, en una primera asesoría gratuita y sin
+        compromiso.
       </p>
 
       {
@@ -113,62 +122,95 @@ const perks = [
           <form class='contact__form' action='https://formspree.io/f/xzzaoaya' method='POST'>
             <input type='hidden' name='redirect' value='https://astracodelab.com/contacto?success=true' />
 
-            <div class='contact__field'>
-              <input
-                type='text'
-                id='name'
-                name='name'
-                placeholder=' '
-                minlength='3'
-                maxlength='50'
-                autocomplete='name'
-                required
-              />
-              <label for='name'>Nombre</label>
+            <div class='contact__form-head'>
+              <p class='contact__form-title'>Escríbenos</p>
+              <p class='contact__form-mail'>
+                ¿Prefieres el correo? <a href='mailto:info@astracodelab.com'>info@astracodelab.com</a>
+              </p>
             </div>
 
             <div class='contact__field'>
-              <input type='email' id='email' name='email' placeholder=' ' autocomplete='email' required />
-              <label for='email'>Email</label>
-            </div>
-
-            <div class='contact__field contact__field--textarea'>
+              <label for='message'>¿Qué necesitas? <span class='contact__req' aria-hidden='true'>*</span></label>
               <textarea
                 id='message'
                 name='message'
                 rows='5'
-                placeholder=' '
+                placeholder='Por ejemplo: quiero que mis clientes puedan reservar mesa desde la web.'
                 minlength='10'
-                maxlength='500'
+                maxlength='1000'
                 required></textarea>
-              <label for='message'>Cuéntanos tu idea</label>
             </div>
 
-            <label class='contact__consent'>
-              <input
-                id='privacy'
-                name='privacy'
-                type='checkbox'
-                aria-label='Acepto que se traten mis datos para gestionar la consulta'
-                required
-              />
-              <span class='contact__consent-box' aria-hidden='true'>
-                <svg viewBox='0 0 24 24' width='11' height='11' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
-                  <polyline points='20 6 9 17 4 12'></polyline>
-                </svg>
-              </span>
-              <span>Acepto que se traten mis datos para gestionar la consulta.</span>
-            </label>
+            <div class='contact__row'>
+              <div class='contact__field'>
+                <label for='name'>Nombre <span class='contact__req' aria-hidden='true'>*</span></label>
+                <input type='text' id='name' name='name' placeholder='Tu nombre' minlength='2' maxlength='50' autocomplete='name' required />
+              </div>
+              <div class='contact__field'>
+                <label for='email'>Correo electrónico <span class='contact__req' aria-hidden='true'>*</span></label>
+                <input type='email' id='email' name='email' placeholder='tu@negocio.com' autocomplete='email' aria-describedby='email-ayuda' required />
+                <p class='contact__help' id='email-ayuda'>Aquí te llegará nuestra respuesta.</p>
+              </div>
+            </div>
 
-            <button type='submit' class='contact__submit'>
-              Enviar mensaje
-              <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-                <path d='M5 12h14M13 5l7 7-7 7'></path>
-              </svg>
-            </button>
+            <fieldset class='contact__callme'>
+              <legend>¿Prefieres que te llamemos? Déjanos tu teléfono <span>(opcional)</span></legend>
+              <div class='contact__phone'>
+                <div class='contact__field contact__field--prefijo'>
+                  <label for='prefijo'>Prefijo</label>
+                  <div class='contact__prefijo' data-flag='es'>
+                    <span class='contact__flag' aria-hidden='true'></span>
+                    <select id='prefijo' name='prefijo' data-prefijo>
+                      {prefijos.map((p) => <option value={p.codigo} data-flag={p.flag} aria-label={`${p.pais} ${p.codigo}`}>{p.codigo}</option>)}
+                    </select>
+                  </div>
+                </div>
+                <div class='contact__field'>
+                  <label for='telefono'>Teléfono</label>
+                  <input type='tel' id='telefono' name='telefono' placeholder='600 000 000' inputmode='tel' autocomplete='tel-national' maxlength='20' />
+                </div>
+              </div>
+            </fieldset>
+
+            <div class='contact__foot'>
+              <label class='contact__consent'>
+                <input id='privacy' name='privacy' type='checkbox' required />
+                <span class='contact__consent-box' aria-hidden='true'>
+                  <svg viewBox='0 0 24 24' width='11' height='11' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+                    <polyline points='20 6 9 17 4 12'></polyline>
+                  </svg>
+                </span>
+                <span>He leído y acepto la <a href='/privacy-policy/' target='_blank' rel='noopener'>política de privacidad</a>.</span>
+              </label>
+
+              <div class='contact__send'>
+                <p class='contact__promise'>
+                  <span class='contact__promise-big'><strong>&lt; 24 h</strong> laborables</span>
+                  <span>Te responde una persona del equipo</span>
+                </p>
+                <button type='submit' class='contact__submit'>
+                  Envía tu mensaje
+                  <span class='contact__submit-icon' aria-hidden='true'>
+                    <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'>
+                      <path d='M5 12h14M13 5l7 7-7 7'></path>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
           </form>
         )
       }
     </div>
   </div>
 </section>
+
+<script>
+  // Cambia la bandera del prefijo al elegir otro país
+  document.querySelectorAll<HTMLSelectElement>('[data-prefijo]').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      const flag = sel.selectedOptions[0]?.dataset.flag ?? 'otro';
+      sel.parentElement!.dataset.flag = flag;
+    });
+  });
+</script>

@@ -24,7 +24,7 @@ export const schemaLocal = ({ slug, nombre, descripcion, ciudad, region, provinc
           { '@type': 'State', name: provincia },
         ],
         sameAs: ['https://www.linkedin.com/company/astracodelab', 'https://www.instagram.com/astracodelab'],
-        provider: { '@id': 'https://astracodelab.com#AstracodeLAB' },
+        parentOrganization: { '@type': 'Organization', '@id': 'https://astracodelab.com/#organization', name: 'AstracodeLAB', url: 'https://astracodelab.com/' },
       },
       {
         '@type': 'BreadcrumbList',

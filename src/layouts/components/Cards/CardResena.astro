@@ -1,0 +1,45 @@
+---
+// Tarjeta de una reseña de Google. Es la misma en toda la web.
+// Uso: <CardResena resena={r} destacada />   (destacada = fondo violeta)
+import { resenas } from '../../../data/resenas.js';
+import logoGoogle from '../../../images/logoGoogle.png';
+import '../../../styles/CardResena.scss';
+
+const { resena, destacada = false } = Astro.props;
+const { nombre = '', rating, fecha, testimonial } = resena;
+const estrellas = Number(rating) || 0;
+
+// «Roji M» → RM. Solo cuentan las palabras que empiezan por letra («Laraglass 85» → L)
+const iniciales = nombre
+  .split(/\s+/)
+  .filter((parte) => /^\p{L}/u.test(parte))
+  .slice(0, 2)
+  .map((parte) => parte[0].toUpperCase())
+  .join('');
+
+// El color del avatar depende de la posición en resenas.js: cada persona tiene el mismo en todas las páginas
+const tono = Math.max(0, resenas.findIndex((r) => r.nombre === nombre)) % 4;
+---
+
+<li class:list={['card-resena', { 'card-resena--dark': destacada }]}>
+  <div class='card-resena__top'>
+    {
+      estrellas > 0 && (
+        <p class='card-resena__stars' aria-label={`Valoración: ${estrellas} de 5`}>
+          <span aria-hidden='true'>{'★'.repeat(estrellas)}</span>
+        </p>
+      )
+    }
+    <img class='card-resena__google' src={logoGoogle.src} alt='Reseña de Google' width='18' height='18' loading='lazy' />
+  </div>
+  <blockquote class='card-resena__quote'>
+    {testimonial ? <p>{testimonial}</p> : <p class='card-resena__sin-texto'>Valoración sin comentario.</p>}
+  </blockquote>
+  <div class='card-resena__author'>
+    <span class={`card-resena__avatar card-resena__avatar--${tono}`} aria-hidden='true'>{iniciales}</span>
+    <div>
+      {nombre && <p class='card-resena__name'>{nombre}</p>}
+      {fecha && <p class='card-resena__date'>{fecha}</p>}
+    </div>
+  </div>
+</li>

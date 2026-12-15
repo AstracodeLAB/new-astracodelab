@@ -7,7 +7,8 @@ import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import TitleSecondary from '../components/Titles/TitleSecondary.astro';
 import BannerCta from '../components/Banners/BannerCta.astro';
-import TestimonialGrid from '../components/TestimonialGrid.astro';
+// Reseñas: antes TestimonialGrid (se conserva en components/TestimonialGrid.astro por si hay que recuperar algo)
+import TestimonialMarquee from '../components/TestimonialMarquee.astro';
 import WorkSection from '../components/WorkSection.astro';
 import FaqsSection from '../components/FaqsSection.astro';
 import Contact from '../components/Contact.astro';
@@ -166,7 +167,7 @@ const motivos = [
     garantias={['Sin tecnicismos', 'Sin permanencias', 'La web es tuya']}
   />
 
-  <TestimonialGrid
+  <TestimonialMarquee
     titulo='Lo que dicen quienes ya han confiado en AstracodeLAB'
     subtitulo='Reseñas reales de clientes que han trabajado con nosotras en proyectos web.'
     testimonials={resenas}

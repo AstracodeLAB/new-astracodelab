@@ -1,0 +1,1142 @@
+---
+// ⚠️ PÁGINA TEMPORAL DE PROPUESTAS — borrar cuando se elija diseño (no subir a producción).
+// El «_» del nombre hace que Astro no la publique ni la meta en el sitemap. Para verla en local, quítale el «_» un momento.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import TitleSecondary from '../layouts/components/Titles/TitleSecondary.astro';
+import Buttons from '../layouts/components/Buttons/Buttons.astro';
+import backgroundWhiteB from '../images/backgroundWhiteB.jpg';
+import logoGoogle from '../images/logoGoogle.png';
+import { resenas, googleReviewsUrl } from '../data/resenas.js';
+import '../styles/MainHome.scss';
+
+// Las reseñas 6-9 son huecos: hay que copiar los textos reales de la ficha de Google.
+const huecos = [6, 7, 8, 9].map((n) => ({
+  nombre: `Reseña ${n} de Google`,
+  iniciales: '?',
+  rating: 5,
+  fecha: 'Pendiente de copiar',
+  testimonial: 'Texto pendiente: aquí irá la reseña tal cual aparece en la ficha de Google.',
+  pendiente: true,
+}));
+
+const getIniciales = (nombre = '') =>
+  nombre
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0].toUpperCase())
+    .join('');
+
+const todas = [...resenas, ...huecos].map((r, i) => ({
+  ...r,
+  iniciales: r.iniciales ?? getIniciales(r.nombre),
+  tono: i % 4,
+}));
+
+const total = todas.length;
+const media = (todas.reduce((s, r) => s + Number(r.rating || 5), 0) / total).toFixed(1).replace('.', ',');
+
+// Propuesta A: dos filas que se mueven en sentidos contrarios
+const filaA = todas.filter((_, i) => i % 2 === 0);
+const filaB = todas.filter((_, i) => i % 2 === 1);
+const filas = [
+  { items: filaA, reverse: false },
+  { items: filaB, reverse: true },
+];
+const oscuras = [0, 3]; // tarjetas con el degradado violeta, como la «Destacada» actual
+
+const titulo = 'Lo que dicen quienes ya han confiado en AstracodeLAB';
+const subtitulo = 'Reseñas reales de clientes que han trabajado con nosotras en proyectos web.';
+---
+
+<Layout
+  title='Propuestas · Sección de opiniones | AstracodeLAB'
+  description='Vista previa interna de propuestas de diseño.'
+  permalink={Astro.url.href}
+  robots='noindex, nofollow'
+  canonical={false}
+>
+  <main class='mainHome'>
+    <div class='mainHome__background' aria-hidden='true'>
+      <Image src={backgroundWhiteB} alt='' class='mainHome__background-image' loading='eager' />
+    </div>
+
+    <div class='pr-intro'>
+      <p class='pr-intro__kicker'>Vista previa interna · no indexada</p>
+      <p class='pr-intro__text'>
+        Dos propuestas para la sección de opiniones de la home. Las reseñas con borde discontinuo son huecos: faltan
+        los textos de las 4 reseñas de Google que aún no están en la web.
+      </p>
+      <nav class='pr-intro__nav' aria-label='Propuestas'>
+        <a href='#propuesta-a'>A · Carrusel continuo</a>
+        <a href='#propuesta-b'>B · Reseña destacada que rota</a>
+      </nav>
+    </div>
+
+    <!-- ============================================================
+         PROPUESTA A · Carrusel continuo (dos filas)
+         ============================================================ -->
+    <p class='pr-label' id='propuesta-a'><span>A</span> Carrusel continuo</p>
+
+    <section class='pa' data-pa aria-labelledby='pa-title'>
+      <div class='pa__header'>
+        <h2 id='pa-title' class='titleSecondary'>{titulo}</h2>
+        <p class='description'>{subtitulo}</p>
+        <a class='rating-pill' href={googleReviewsUrl} target='_blank' rel='noopener noreferrer'>
+          <img src={logoGoogle.src} alt='' width='20' height='20' />
+          <strong>{media}</strong>
+          <span class='rating-pill__stars' aria-hidden='true'>★★★★★</span>
+          <span>{total} reseñas en Google</span>
+          <span class='sr-only'>(se abre en una pestaña nueva)</span>
+        </a>
+      </div>
+
+      <div class='pa__marquee'>
+        {
+          filas.map((fila) => (
+            <div
+              class={`pa__row${fila.reverse ? ' pa__row--reverse' : ''}`}
+              style={`--pa-dur: ${fila.items.length * 11}s`}
+            >
+              {[0, 1, 2].map((copia) => (
+                <ul class='pa__track' aria-hidden={copia > 0 ? 'true' : undefined} inert={copia > 0}>
+                  {fila.items.map((r) => {
+                    const i = todas.indexOf(r);
+                    const clases = [
+                      'pa-card',
+                      oscuras.includes(i) && 'pa-card--dark',
+                      r.pendiente && 'pa-card--pendiente',
+                    ]
+                      .filter(Boolean)
+                      .join(' ');
+                    return (
+                      <li class={clases}>
+                        <div class='pa-card__top'>
+                          <p class='pa-card__stars' aria-label={`Valoración: ${r.rating} de 5`}>
+                            {'★'.repeat(Number(r.rating))}
+                          </p>
+                          <img class='pa-card__g' src={logoGoogle.src} alt='' width='18' height='18' />
+                        </div>
+                        <blockquote class='pa-card__quote'>
+                          <p>{r.testimonial}</p>
+                        </blockquote>
+                        <div class='pa-card__footer'>
+                          <span class={`rv-avatar rv-avatar--${r.tono}`} aria-hidden='true'>
+                            {r.iniciales}
+                          </span>
+                          <div>
+                            <p class='rv-name'>{r.nombre}</p>
+                            {r.fecha && <p class='rv-date'>{r.fecha}</p>}
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+
+      <div class='pa__footer'>
+        <button type='button' class='pa__pause' data-pa-pause aria-pressed='false'>
+          <svg class='icon-pause' viewBox='0 0 24 24' aria-hidden='true'
+            ><path d='M8 5h3v14H8zM13 5h3v14h-3z' fill='currentColor'></path></svg
+          >
+          <svg class='icon-play' viewBox='0 0 24 24' aria-hidden='true'
+            ><path d='M8 5v14l11-7z' fill='currentColor'></path></svg
+          >
+          <span data-pa-label>Pausar movimiento</span>
+        </button>
+        <Buttons className='btnSecondary' href={googleReviewsUrl} target='_blank' rel='noopener noreferrer'>
+          Ver reseñas en Google
+        </Buttons>
+      </div>
+    </section>
+
+    <hr class='pr-sep' />
+
+    <!-- ============================================================
+         PROPUESTA B · Reseña destacada que rota + panel de valoración
+         ============================================================ -->
+    <p class='pr-label' id='propuesta-b'><span>B</span> Reseña destacada que rota</p>
+
+    <section class='pb' data-pb aria-labelledby='pb-title'>
+      <div class='pb__header'>
+        <h2 id='pb-title' class='titleSecondary'>{titulo}</h2>
+        <p class='description'>{subtitulo}</p>
+      </div>
+
+      <div class='pb__layout'>
+        <aside class='pb__summary' aria-label='Valoración en Google'>
+          <p class='pb__eyebrow'>
+            <img src={logoGoogle.src} alt='' width='16' height='16' />
+            Valoración en Google
+          </p>
+          <div class='pb__score-row'>
+            <p class='pb__score'>{media}</p>
+            <div>
+              <p class='pb__stars' aria-label={`${media} de 5 estrellas`}>★★★★★</p>
+              <p class='pb__count'>{total} reseñas reales</p>
+            </div>
+          </div>
+
+          <p class='pb__who' id='pb-who'>Quiénes nos recomiendan</p>
+          <ul class='pb__avatars' aria-labelledby='pb-who'>
+            {
+              todas.map((r, i) => (
+                <li>
+                  <button
+                    type='button'
+                    class={`pb__avatar-btn${i === 0 ? ' is-active' : ''}`}
+                    data-pb-go={i}
+                    aria-label={`Ver la reseña de ${r.nombre}`}
+                    aria-current={i === 0 ? 'true' : undefined}
+                  >
+                    {r.iniciales}
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+
+          <Buttons className='btnOnDark' href={googleReviewsUrl} target='_blank' rel='noopener noreferrer'>
+            Ver reseñas en Google
+          </Buttons>
+        </aside>
+
+        <div class='pb__stage' role='region' aria-roledescription='carrusel' aria-label='Reseñas de clientes'>
+          <div class='pb__slides' aria-live='off' data-pb-live>
+            {
+              todas.map((r, i) => (
+                <article
+                  class={`pb__slide${i === 0 ? ' is-active' : ''}${r.pendiente ? ' pb__slide--pendiente' : ''}`}
+                  role='group'
+                  aria-roledescription='reseña'
+                  aria-label={`${i + 1} de ${total}`}
+                >
+                  <p class='pb__slide-stars' aria-label={`Valoración: ${r.rating} de 5`}>
+                    {'★'.repeat(Number(r.rating))}
+                  </p>
+                  <blockquote class='pb__quote'>
+                    <p>{r.testimonial}</p>
+                  </blockquote>
+                  <div class='pb__author'>
+                    <span class={`rv-avatar rv-avatar--lg rv-avatar--${r.tono}`} aria-hidden='true'>
+                      {r.iniciales}
+                    </span>
+                    <div>
+                      <p class='rv-name'>{r.nombre}</p>
+                      <p class='rv-date'>
+                        Reseña de Google{r.fecha && !r.pendiente ? ` · ${r.fecha.toLowerCase()}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+
+          <div class='pb__controls'>
+            <button type='button' class='pb__btn' data-pb-prev aria-label='Reseña anterior'>
+              <svg viewBox='0 0 24 24' aria-hidden='true'
+                ><path
+                  d='M15 6l-6 6 6 6'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'></path></svg
+              >
+            </button>
+            <button type='button' class='pb__btn' data-pb-next aria-label='Reseña siguiente'>
+              <svg viewBox='0 0 24 24' aria-hidden='true'
+                ><path
+                  d='M9 6l6 6-6 6'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'></path></svg
+              >
+            </button>
+            <button type='button' class='pb__btn pb__btn--pause' data-pb-pause aria-label='Pausar el carrusel'>
+              <svg class='icon-pause' viewBox='0 0 24 24' aria-hidden='true'
+                ><path d='M8 5h3v14H8zM13 5h3v14h-3z' fill='currentColor'></path></svg
+              >
+              <svg class='icon-play' viewBox='0 0 24 24' aria-hidden='true'
+                ><path d='M8 5v14l11-7z' fill='currentColor'></path></svg
+              >
+            </button>
+            <p class='pb__counter'>
+              <strong data-pb-current>01</strong> / {String(total).padStart(2, '0')}
+            </p>
+          </div>
+
+          <div class='pb__progress' aria-hidden='true'><span data-pb-bar></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  // ---------- Propuesta A: botón de pausa ----------
+  const pa = document.querySelector<HTMLElement>('[data-pa]');
+  const paBtn = pa?.querySelector<HTMLButtonElement>('[data-pa-pause]');
+  const paLabel = pa?.querySelector<HTMLElement>('[data-pa-label]');
+  paBtn?.addEventListener('click', () => {
+    const paused = pa!.classList.toggle('is-paused');
+    paBtn.setAttribute('aria-pressed', String(paused));
+    if (paLabel) paLabel.textContent = paused ? 'Reanudar movimiento' : 'Pausar movimiento';
+  });
+
+  // ---------- Propuesta B: reseña destacada que rota ----------
+  const pb = document.querySelector<HTMLElement>('[data-pb]');
+  if (pb) {
+    const slides = [...pb.querySelectorAll<HTMLElement>('.pb__slide')];
+    const dots = [...pb.querySelectorAll<HTMLButtonElement>('[data-pb-go]')];
+    const bar = pb.querySelector<HTMLElement>('[data-pb-bar]')!;
+    const current = pb.querySelector<HTMLElement>('[data-pb-current]')!;
+    const live = pb.querySelector<HTMLElement>('[data-pb-live]')!;
+    const pauseBtn = pb.querySelector<HTMLButtonElement>('[data-pb-pause]')!;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let paused = reduceMotion;
+
+    const setPaused = (value: boolean) => {
+      paused = value;
+      pb.classList.toggle('is-paused', paused);
+      pauseBtn.setAttribute('aria-label', paused ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+      live.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (!paused && !bar.classList.contains('is-running')) restartBar();
+    };
+
+    const restartBar = () => {
+      bar.classList.remove('is-running');
+      void bar.offsetWidth; // reinicia la animación
+      if (!reduceMotion) bar.classList.add('is-running');
+    };
+
+    const show = (n: number, fromUser = false) => {
+      index = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === index));
+      dots.forEach((d, k) => {
+        d.classList.toggle('is-active', k === index);
+        if (k === index) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      current.textContent = String(index + 1).padStart(2, '0');
+      if (fromUser) live.setAttribute('aria-live', 'polite');
+      restartBar();
+    };
+
+    // La barra de progreso marca el ritmo: al terminar, pasa a la siguiente
+    bar.addEventListener('animationend', () => show(index + 1));
+
+    pb.querySelector('[data-pb-prev]')?.addEventListener('click', () => show(index - 1, true));
+    pb.querySelector('[data-pb-next]')?.addEventListener('click', () => show(index + 1, true));
+    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.pbGo), true)));
+    pauseBtn.addEventListener('click', () => setPaused(!paused));
+
+    pb.querySelector('.pb__stage')?.addEventListener('keydown', (e) => {
+      const key = (e as KeyboardEvent).key;
+      if (key === 'ArrowRight') show(index + 1, true);
+      if (key === 'ArrowLeft') show(index - 1, true);
+    });
+
+    setPaused(paused);
+    restartBar();
+  }
+</script>
+
+<style lang='scss' is:global>
+  @use 'sass:map';
+  @use '../styles/variables.scss' as *;
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- Envoltorio de la vista previa ---------- */
+  .pr-intro {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 0;
+    text-align: center;
+    font-family: $font-primary;
+
+    &__kicker {
+      margin: 0 0 0.5rem;
+      color: $blue-primary;
+      font-size: $fs-xs;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    &__text {
+      margin: 0;
+      color: $text-bg-white;
+      font-size: $fs-sm;
+      line-height: 1.6;
+    }
+
+    &__nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-top: 1rem;
+
+      a {
+        color: $blue-primary;
+        font-size: $fs-sm;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .pr-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: var(--home-space) auto 0;
+    padding: 0.375rem 1rem 0.375rem 0.375rem;
+    border-radius: 999px;
+    background: $blue-dark;
+    color: #fff;
+    font-family: $font-primary;
+    font-size: $fs-xs;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    scroll-margin-top: 7rem;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background: $green;
+      color: $blue-dark;
+    }
+  }
+
+  .pr-sep {
+    width: min(70rem, calc(100% - 2.5rem));
+    margin: 0 auto;
+    border: 0;
+    border-top: 2px dashed rgba($blue-primary, 0.2);
+  }
+
+  /* ---------- Piezas comunes ---------- */
+  .rv-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: $blue-primary;
+    color: #fff;
+    font-family: $font-primary;
+    font-size: $fs-sm;
+    font-weight: 700;
+
+    &--1 {
+      background: $blue-dark;
+    }
+    &--2 {
+      background: #b99aff;
+      color: $blue-dark;
+    }
+    &--3 {
+      background: $blue-secondary;
+      color: $blue-primary;
+      box-shadow: inset 0 0 0 1px rgba($blue-primary, 0.25);
+    }
+
+    &--lg {
+      width: 3rem;
+      height: 3rem;
+      font-size: $fs-base;
+    }
+  }
+
+  .rv-name {
+    margin: 0;
+    color: $title-color;
+    font-family: $font-primary;
+    font-size: $fs-base;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  .rv-date {
+    margin: 0.125rem 0 0;
+    color: $text-bg-white;
+    font-family: $font-primary;
+    font-size: $fs-xs;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+  }
+
+  .icon-play {
+    display: none;
+  }
+  .is-paused .icon-pause {
+    display: none;
+  }
+  .is-paused .icon-play {
+    display: block;
+  }
+
+  /* =========================================================
+     PROPUESTA A · Carrusel continuo
+     ========================================================= */
+  .pa {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2rem 0 var(--home-space);
+
+    &__header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 56.5rem;
+      margin: 0 auto 1.5rem;
+      padding-inline: 1.25rem;
+      text-align: center;
+    }
+
+    &__marquee {
+      display: flex;
+      flex-direction: column;
+      max-width: 100rem;
+      margin: 0 auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+
+    &__row {
+      display: flex;
+      overflow: hidden;
+      padding-block: 1rem 1.5rem;
+    }
+
+    &__track {
+      display: flex;
+      flex-shrink: 0;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0 1.25rem 0 0;
+      list-style: none;
+      animation: pa-scroll var(--pa-dur, 60s) linear infinite;
+    }
+
+    &__row--reverse &__track {
+      animation-direction: reverse;
+    }
+
+    &__marquee:hover &__track,
+    &__marquee:focus-within &__track,
+    &.is-paused &__track {
+      animation-play-state: paused;
+    }
+
+    &__footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      margin-top: 1rem;
+      padding-inline: 1.25rem;
+    }
+
+    &__pause {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1rem;
+      border: 1px solid rgba($blue-primary, 0.3);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      color: $blue-primary;
+      font-family: $font-primary;
+      font-size: $fs-sm;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease;
+
+      svg {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      &:hover {
+        background: rgba($blue-primary, 0.08);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $blue-primary;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  @keyframes pa-scroll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .rating-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.625rem;
+    margin-top: 1.5rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid rgba($blue-primary, 0.14);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba($title-color, 0.1);
+    color: $title-color;
+    font-family: $font-primary;
+    font-size: $fs-sm;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    img {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    strong {
+      font-size: $fs-lg;
+      line-height: 1;
+    }
+
+    &__stars {
+      color: #fbbc04;
+      letter-spacing: 0.1em;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba($title-color, 0.16);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $blue-primary;
+      outline-offset: 3px;
+    }
+  }
+
+  .pa-card {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 0.875rem;
+    width: 17.5rem;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    border: 1px solid rgba($blue-primary, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 14px 34px rgba($title-color, 0.1);
+    text-align: left;
+
+    @media (min-width: 48rem) {
+      width: 21rem;
+    }
+
+    &__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__stars {
+      margin: 0;
+      color: #fbbc04;
+      font-size: $fs-base;
+      line-height: 1;
+      letter-spacing: 0.12em;
+    }
+
+    &__g {
+      width: 1.125rem;
+      height: 1.125rem;
+      object-fit: contain;
+    }
+
+    &__quote {
+      margin: 0;
+
+      p {
+        margin: 0;
+        color: $text-bg-color;
+        font-family: $font-primary;
+        font-size: map.get($Body-mobile, 'font-size');
+        line-height: map.get($Body-mobile, 'line-height');
+      }
+    }
+
+    &__footer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba($blue-primary, 0.08);
+    }
+
+    &--dark {
+      border-color: transparent;
+      background: $gradientButton;
+      box-shadow: 0 14px 40px rgba($blue-primary, 0.28);
+
+      .pa-card__stars {
+        color: $green;
+      }
+      .pa-card__quote p,
+      .rv-name {
+        color: rgba(255, 255, 255, 0.96);
+      }
+      .rv-date {
+        color: rgba(255, 255, 255, 0.72);
+      }
+      .pa-card__footer {
+        border-top-color: rgba(255, 255, 255, 0.16);
+      }
+      .pa-card__g {
+        padding: 2px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .rv-avatar {
+        background: $green;
+        color: $blue-dark;
+      }
+    }
+
+    &--pendiente {
+      border: 2px dashed rgba($blue-primary, 0.35);
+      background: rgba(255, 255, 255, 0.6);
+
+      .pa-card__quote p {
+        font-style: italic;
+        color: $text-bg-white;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pa__marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .pa__row {
+      overflow-x: auto;
+      padding-inline: 1.25rem;
+      scroll-snap-type: x mandatory;
+    }
+    .pa__track {
+      animation: none;
+    }
+    .pa__track[aria-hidden='true'] {
+      display: none;
+    }
+    .pa-card {
+      scroll-snap-align: start;
+    }
+    .pa__pause {
+      display: none;
+    }
+  }
+
+  /* =========================================================
+     PROPUESTA B · Reseña destacada que rota
+     ========================================================= */
+  .pb {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2rem 1.25rem var(--home-space);
+
+    @media (min-width: 48rem) {
+      padding-inline: 3rem;
+    }
+
+    @media (min-width: 64rem) {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding-inline: 0;
+    }
+
+    @media (min-width: 90rem) {
+      max-width: 70rem;
+    }
+
+    &__header {
+      margin-bottom: var(--home-head);
+      text-align: center;
+    }
+
+    &__layout {
+      display: grid;
+      gap: 1.25rem;
+
+      @media (min-width: 64rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+        gap: 1.5rem;
+      }
+    }
+
+    /* Panel de valoración (degradado, como la tarjeta «Destacada» actual) */
+    &__summary {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.75rem;
+      border-radius: 22px;
+      background: $gradientButton;
+      box-shadow: 0 18px 50px rgba($blue-primary, 0.3);
+      color: #fff;
+      font-family: $font-primary;
+      text-align: left;
+      overflow: hidden;
+
+      @media (min-width: 64rem) {
+        padding: 2.25rem;
+      }
+
+      .btnOnDark {
+        align-self: flex-start;
+        margin-top: auto;
+      }
+    }
+
+    &__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0.313rem 0.75rem 0.313rem 0.313rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: $fs-xs;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      img {
+        width: 1.25rem;
+        height: 1.25rem;
+        padding: 2px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        background: #fff;
+      }
+    }
+
+    &__score-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    &__score {
+      margin: 0;
+      font-size: $fs-7xl;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    &__stars {
+      margin: 0 0 0.25rem;
+      color: $green;
+      font-size: $fs-lg;
+      line-height: 1;
+      letter-spacing: 0.12em;
+    }
+
+    &__count {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: $fs-sm;
+    }
+
+    &__who {
+      margin: 0.75rem 0 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: $fs-xs;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    &__avatars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__avatar-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-family: $font-primary;
+      font-size: 0.813rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        color 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.26);
+      }
+
+      &.is-active {
+        background: $green;
+        box-shadow: none;
+        color: $blue-dark;
+        transform: scale(1.08);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+    }
+
+    /* Tarjeta grande con la reseña */
+    &__stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 1.75rem 1.75rem 2rem;
+      border: 1px solid rgba($blue-primary, 0.12);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 42px rgba($title-color, 0.12);
+      text-align: left;
+      overflow: hidden;
+
+      @media (min-width: 64rem) {
+        padding: 2.5rem 3rem 2.75rem;
+      }
+
+      &::before {
+        content: '\201C';
+        position: absolute;
+        top: -1.5rem;
+        right: 1.5rem;
+        color: rgba($blue-primary, 0.07);
+        font-family: Georgia, serif;
+        font-size: 14rem;
+        font-weight: 700;
+        line-height: 1;
+        pointer-events: none;
+      }
+    }
+
+    /* Todas las reseñas en la misma celda: la tarjeta mide lo que la más larga y no «salta» */
+    &__slides {
+      display: grid;
+      flex: 1;
+    }
+
+    &__slide {
+      grid-area: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(0.5rem);
+      transition:
+        opacity 0.5s ease,
+        transform 0.5s ease,
+        visibility 0s linear 0.5s;
+
+      &.is-active {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease,
+          visibility 0s;
+      }
+
+      &--pendiente .pb__quote p {
+        font-style: italic;
+        color: $text-bg-white;
+      }
+    }
+
+    &__slide-stars {
+      margin: 0;
+      color: #fbbc04;
+      font-size: $fs-lg;
+      line-height: 1;
+      letter-spacing: 0.12em;
+    }
+
+    &__quote {
+      margin: 0;
+
+      p {
+        margin: 0;
+        color: $text-bg-color;
+        font-family: $font-primary;
+        font-size: $fs-md;
+        line-height: 1.7;
+        text-wrap: pretty;
+
+        @media (min-width: 64rem) {
+          font-size: $fs-lg;
+          line-height: 1.75;
+        }
+      }
+    }
+
+    &__author {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-top: auto;
+    }
+
+    &__controls {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba($blue-primary, 0.08);
+    }
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 1px solid rgba($blue-primary, 0.25);
+      border-radius: 50%;
+      background: #fff;
+      color: $blue-primary;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+
+      svg {
+        width: 1.125rem;
+        height: 1.125rem;
+      }
+
+      &:hover {
+        background: $blue-primary;
+        color: #fff;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $blue-primary;
+        outline-offset: 2px;
+      }
+    }
+
+    &__counter {
+      margin: 0 0 0 auto;
+      color: $text-bg-white;
+      font-family: $font-primary;
+      font-size: $fs-sm;
+      font-variant-numeric: tabular-nums;
+
+      strong {
+        color: $title-color;
+        font-size: $fs-lg;
+      }
+    }
+
+    /* Barra de progreso: marca cuándo pasa a la siguiente */
+    &__progress {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: rgba($blue-primary, 0.08);
+
+      span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: $gradientButtonFlip;
+        transform: scaleX(0);
+        transform-origin: left;
+
+        &.is-running {
+          animation: pb-progress 8s linear forwards;
+        }
+      }
+    }
+
+    &.is-paused &__progress span,
+    &__layout:hover &__progress span,
+    &__layout:has(:focus-visible) &__progress span {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes pb-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pb__slide,
+    .pb__slide.is-active {
+      transition: none;
+      transform: none;
+    }
+    .pb__progress {
+      display: none;
+    }
+  }
+</style>
